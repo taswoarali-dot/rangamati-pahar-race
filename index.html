@@ -42,7 +42,7 @@ button.pedal.on{transform:scaleY(.9);filter:brightness(1.5)}
 </head>
 <body>
 <div id="hud"><span id="lap">রাঙামাটি → চট্টগ্রাম</span><span id="rank">🍌 ১০০%</span><span id="time">০.০ সে</span><span id="spd">০ কিমি/ঘ</span></div><div id="warn"></div>
-<div id="credits"><strong>Credits</strong><br>Truck model: Ural Truck Diorama Low Poly by thcyrax (CC BY) • Banana bunch model: Bananas for scale by Zoltanfood (CC BY) • Tree model: Low Poly Tree Scene Free by Nicholas-3D (CC BY) • Bird model: Bird Orange by Wen Yeh (CC BY-NC-SA) • Plane model: Mikoyan Gourevitch MiG 3 by helijah (Sketchfab Standard) • Cathedral model: Cathedral by patrix (CC BY-SA) • Mill model: The Mill by cotman sam (CC BY-NC) • Rival car models: Generic passenger car pack by Comrade1280 (CC BY) • Banana tree model: Banana Tree by Duznot (CC BY)</div>
+<div id="credits"><strong>Credits</strong><br>Truck model: Ural Truck Diorama Low Poly by thcyrax (CC BY) • Banana bunch model: Bananas for scale by Zoltanfood (CC BY) • Tree model: Low Poly Tree Scene Free by Nicholas-3D (CC BY) • Bird model: Bird Orange by Wen Yeh (CC BY-NC-SA) • Plane model: Mikoyan Gourevitch MiG 3 by helijah (Sketchfab Standard) • Cathedral model: Cathedral by patrix (CC BY-SA) • Mill model: The Mill by cotman sam (CC BY-NC) • Rival car models: Generic passenger car pack by Comrade1280 (CC BY) • Banana tree model: Banana Tree by Duznot (CC BY) • Pineapple model: Pineapple by vertexgrocer (CC BY)</div>
 <button id="creditsbtn" aria-expanded="true">Credits</button>
 <script>(()=>{const c=document.getElementById('credits'),b=document.getElementById('creditsbtn');let open=true;const show=v=>{open=v;c.classList.toggle('hide',!v);b.setAttribute('aria-expanded',String(v))};let timer=setTimeout(()=>show(false),3000);b.addEventListener('click',()=>{clearTimeout(timer);show(!open)})})();</script>
 <div id="wheel" aria-label="স্টিয়ারিং"><svg viewBox="0 0 100 100" width="100%" height="100%"><g fill="none" stroke="#161616"><circle cx="50" cy="50" r="43" stroke-width="12"/><path d="M8 50H92M50 50V92" stroke-width="9"/></g><circle cx="50" cy="50" r="49" fill="none" stroke="#fff8" stroke-width="1.5"/><circle cx="50" cy="50" r="17" fill="#2b2b2b" stroke="#ccc" stroke-width="2"/><text x="50" y="56" font-size="16" text-anchor="middle">📯</text><rect x="47" y="1" width="6" height="12" fill="#ffc235"/></svg></div>
@@ -656,6 +656,25 @@ new T.GLTFLoader().load('truck.glb',g=>{
    M.compose(Pv,Q,Sv);inst.setMatrixAt(i,M)});
   inst.castShadow=true;inst.receiveShadow=true;car.add(inst);
  },undefined,e=>{console.warn('Banana GLB load failed, crate cargo instead',e);makeCargo()});
+ // kichu anaros (Sketchfab 'Pineapple' by vertexgrocer, CC BY, halka kora
+ // offline): kola-r upore dariye, crown upore. Model Z-up: lomba z -.094
+ // (gora) theke .232 (crown-er matha), diameter .13; rotX-90 kore base y=0,
+ // scale ~1.7 => ~.55 ucha, .22 chowra.
+ new T.GLTFLoader().load('pineapple.glb',pg=>{
+  const meshes=[];pg.scene.traverse(o=>{if(o.isMesh)meshes.push(o)});
+  const spots=[[-.62,-2.25],[.6,-2.05],[-.15,-1.85],[.62,-1.4],[-.6,-1.2],[.12,-.95],[-.55,-.55],[.58,-.35]];
+  const M=new T.Matrix4(),Q=new T.Quaternion(),E=new T.Euler(),Pv=new V(),Sv=new V();
+  for(const mesh of meshes){
+   const geo=mesh.geometry.clone();
+   geo.applyMatrix4(new T.Matrix4().makeRotationX(-Math.PI/2));
+   geo.translate(0,.094,0);
+   const inst=new T.InstancedMesh(geo,mesh.material,spots.length);
+   spots.forEach((sp,i)=>{const sc=1.55+Math.random()*.35;
+    E.set((Math.random()-.5)*.45,Math.random()*6.283,(Math.random()-.5)*.45);Q.setFromEuler(E);
+    Pv.set(sp[0],1.52,sp[1]);Sv.setScalar(sc);
+    M.compose(Pv,Q,Sv);inst.setMatrixAt(i,M)});
+   inst.castShadow=true;inst.receiveShadow=true;car.add(inst)}
+ },undefined,e=>console.warn('Pineapple GLB load failed',e));
 },undefined,e=>console.warn('Truck GLB load failed, keeping procedural truck',e));
 // Real GLB trees (Sketchfab 'Low Poly Tree Scene Free' by Nicholas-3D, CC Attribution):
 // grove pruned to bark+leaves only, individual trees planted beside the road
