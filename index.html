@@ -49,6 +49,7 @@ button.pedal.on{transform:scaleY(.9);filter:brightness(1.5)}
 <div id="big"><canvas aria-label="রাঙামাটির ম্যাপ"></canvas><div id="bigbar"><button id="bigx">ফিরে যান</button><a id="gmap" target="_blank" rel="noopener">Google Maps-এ খুলুন</a></div></div>
 <script>onerror=(m,s,l)=>{document.body.insertAdjacentHTML("beforeend",'<div style="position:fixed;top:0;left:0;right:0;z-index:999;background:#000;color:#fff;padding:8px">Error: '+m+" (line "+l+")</div>")}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
 const T=THREE,V=T.Vector3,$=id=>document.getElementById(id);
 const bn=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
@@ -512,6 +513,15 @@ const exh=new T.Mesh(new T.CylinderGeometry(.07,.07,.55,12),chrome);exh.rotation
 const tank=new T.Mesh(new T.CylinderGeometry(.28,.28,1.05,18),chrome);tank.rotation.x=Math.PI/2;tank.position.set(-1.08,.62,.15);car.add(tank);
 car.traverse(o=>{if(o.isMesh)o.castShadow=true});
 car.rotation.order='YXZ';scene.add(car);
+// Real GLB car (Sketchfab 'Car Scene' by toivo, CC Attribution) replaces procedural truck when loaded
+new T.GLTFLoader().load('car_scene.glb',g=>{
+ const m=g.scene,hide=['chest_base','wheel_004','wheel_005','shadowplane','vintage_lantern_7_base'];
+ hide.forEach(n=>{const o=m.getObjectByName(n);if(o)o.parent.remove(o)});
+ m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+ const wrap=new T.Group();m.position.x=-42;wrap.add(m);wrap.rotation.y=Math.PI/2;wrap.scale.setScalar(.0158);
+ [...car.children].forEach(o=>car.remove(o));wheels.length=0;car.add(wrap);
+ const cr=document.createElement('div');cr.textContent='Car model: Car Scene by toivo (CC BY)';cr.style.cssText='position:fixed;right:8px;bottom:4px;font-size:10px;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;z-index:5';document.body.appendChild(cr);
+},undefined,e=>console.warn('GLB load failed, keeping procedural car',e));
 
 const D=P.map((_,i)=>dir(i)),S=P.map((_,i)=>side(i)),SEG=P.reduce((t,p,i)=>t+p.distanceTo(P[(i+1)%N]),0)/N,LEN=SEG*N;
 const wrap=d=>(((d+LEN/2)%LEN)+LEN)%LEN-LEN/2;
