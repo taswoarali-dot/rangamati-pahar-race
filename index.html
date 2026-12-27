@@ -587,7 +587,7 @@ box(2.4,.75,.14,red,0,1.35,-2.4);box(2.42,.14,.16,yel,0,1.78,-2.4);box(1.1,.25,.
 const ban=new T.SphereGeometry(.24,7,5).scale(1,1.6,1),bm=['#6f9e2c','#8fb533','#c9b92f'].map(c=>mat(c,{shininess:5}));
 for(let i=0;i<90;i++){const b=new T.Mesh(ban,bm[i%3]),lv=i%3;b.position.set((Math.random()-.5)*(2-lv*.4),1.45+lv*.33,-.95+(Math.random()-.5)*(2.5-lv*.5));b.rotation.set(Math.random()*3,Math.random()*3,Math.random());car.add(b)}
 const wheels=[],tyre=mat('#111111',{shininess:5}),tg=new T.TorusGeometry(.41,.17,10,24).rotateX(Math.PI/2).scale(1,1.3,1);for(const x of [-1.15,1.15])for(const z of [-1.5,1.6]){const w=new T.Mesh(tg,tyre);w.rotation.z=Math.PI/2;w.position.set(x,.58,z);
-w.add(new T.Mesh(new T.CylinderGeometry(.3,.3,.34,20),chrome),new T.Mesh(new T.BoxGeometry(.5,.4,.08),dark),new T.Mesh(new T.BoxGeometry(.08,.4,.5),dark),new T.Mesh(new T.CylinderGeometry(.11,.11,.46,8),chrome));car.add(w);wheels.push(w)}
+w.add(new T.Mesh(new T.CylinderGeometry(.3,.3,.34,20),chrome),new T.Mesh(new T.BoxGeometry(.5,.4,.08),dark),new T.Mesh(new T.BoxGeometry(.08,.4,.5),dark),new T.Mesh(new T.CylinderGeometry(.11,.11,.46,8),chrome));w.userData.steer=z>0;car.add(w);wheels.push(w)}
 const tail=mat('#ff3322',{emissive:'#661100'});for(const x of [-.85,.85])box(.3,.22,.1,tail,x,1.15,-2.5);
 const board=tex(256,g=>{g.fillStyle='#14382a';g.fillRect(0,80,256,96);g.fillStyle='#ffd45a';g.font='bold 40px sans-serif';g.textAlign='center';g.fillText('sakib+riana',128,122,240)});
 const sign=new T.Mesh(new T.PlaneGeometry(1.9,1.9),new T.MeshBasicMaterial({map:board,alphaTest:.5}));sign.position.set(0,1.42,-2.485);sign.rotation.y=Math.PI;car.add(sign);
@@ -633,6 +633,57 @@ new T.GLTFLoader().load('truck.glb',g=>{
  m.scale.setScalar(7);
  [...car.children].forEach(o=>car.remove(o));wheels.length=0;car.add(m);
  perch.set(0,1.94,1.35); // cab roof
+ // Spin the GLB wheels (model units below; m is scaled x7). The front pair
+ // are separate meshes modelled already steered ~27deg, so un-steer them
+ // and let the steering input yaw them. The rear four are merged with the
+ // axles into one mesh, so split its triangles by position into 4 wheel
+ // pivots + the static axle remainder. Spare wheel behind cab stays put.
+ const bakeGeo=o=>{o.updateMatrix();const g=o.geometry.clone();g.applyMatrix4(o.matrix);g.computeBoundingBox();return g};
+ m.children.slice().forEach(o=>{
+  if(!o.isMesh)return;
+  const g=bakeGeo(o),sz=g.boundingBox.getSize(new V()),ct=g.boundingBox.getCenter(new V());
+  if(sz.y>.11&&sz.y<.15&&sz.z<.17&&ct.y>.04&&ct.y<.08&&ct.z>.17&&Math.abs(ct.x)>.07){
+   // front wheel: diameter .129, centre y .062, z .251, |x| .105
+   const e=o.matrix.elements;
+   g.translate(-ct.x,-ct.y,-ct.z);g.rotateY(Math.atan2(e[2],e[0])); // undo baked steer, axle -> +X
+   const pivot=new T.Group();pivot.position.copy(ct);pivot.userData.steer=true;
+   const wm=new T.Mesh(g,o.material);wm.castShadow=true;wm.receiveShadow=true;
+   pivot.add(wm);m.remove(o);m.add(pivot);wheels.push(pivot);
+  }else if(sz.z>.5&&sz.y>.11&&sz.y<.15){
+   // merged rear wheels + axles: wheel centres x +-0.09, y .0616,
+   // z -.112 / -.254 (measured from tread extremes); triangles near the
+   // centre line stay static (axles)
+   const pos=g.attributes.position,idx=g.index?g.index.array:null;
+   const centers=[[-.09,-.112],[.09,-.112],[-.09,-.254],[.09,-.254]];
+   const buckets=[[],[],[],[],[]];
+   for(let t=0;t<(idx?idx.length:pos.count)/3;t++){
+    let cx=0,cz=0;const vs=[];
+    for(let k=0;k<3;k++){const vi=idx?idx[t*3+k]:t*3+k;vs.push(vi);cx+=pos.getX(vi);cz+=pos.getZ(vi)}
+    cx/=3;cz/=3;
+    let b=4;
+    if(cz<-.043&&Math.abs(cx)>.043)b=(cz<-.183?2:0)+(cx>0?1:0);
+    buckets[b].push(...vs);
+   }
+   const build=(list,center)=>{
+    if(!list.length)return null;
+    const ng=new T.BufferGeometry();
+    for(const name in g.attributes){
+     const at=g.attributes[name],arr=new at.array.constructor(list.length*at.itemSize);
+     list.forEach((vi,i)=>{for(let k=0;k<at.itemSize;k++)arr[i*at.itemSize+k]=at.array[vi*at.itemSize+k]});
+     ng.setAttribute(name,new T.BufferAttribute(arr,at.itemSize));
+    }
+    if(center)ng.translate(-center[0],-.0616,-center[1]);
+    const mesh=new T.Mesh(ng,o.material);mesh.castShadow=true;mesh.receiveShadow=true;return mesh;
+   };
+   const rest=build(buckets[4],null);if(rest)m.add(rest);
+   centers.forEach((c,i)=>{
+    const wm=build(buckets[i],c);if(!wm)return;
+    const pivot=new T.Group();pivot.position.set(c[0],.0616,c[1]);pivot.userData.steer=false;
+    pivot.add(wm);m.add(pivot);wheels.push(pivot);
+   });
+   m.remove(o);
+  }
+ });
  new T.GLTFLoader().load('banana_bunch.glb',bg=>{
   let mesh=null;bg.scene.traverse(o=>{if(o.isMesh&&!mesh)mesh=o});
   if(!mesh){makeCargo();return}
@@ -1157,7 +1208,7 @@ let lat=(x-P[k].x)*s.x+(z-P[k].z)*s.z;
 const d=dir(k),along=(x-P[k].x)*d.x+(z-P[k].z)*d.z;
 palong=along;plat=(x-P[k].x)*s.x+(z-P[k].z)*s.z;others(dt);if(run)bump(dt);
 car.position.set(x,P[k].y+d.y*along+.1+bumpY-danger*danger*.55,z);birdUpdate(dt);car.rotation.set(-Math.asin(d.y)*Math.cos(h-Math.atan2(d.x,d.z))-ax*.003,h,-wa*v*.00002-danger*.14*Math.sign(UP[k]));
-wheels.forEach((w,i)=>{w.rotation.order="YXZ";w.rotation.x+=v*dt*2;if(i%2)w.rotation.y=-wa/135*.5});wn.offset.x+=dt*.05;wn.offset.y+=dt*.03;wind.value+=dt;if(globalThis.peopleAnim)peopleAnim();for(const g of drops){const a=g.attributes.position;for(let i=0;i<a.count;i++){const p=(wind.value*.7+i*.618)%1,q=Math.sin(i*12.9);if(i%3===0){const f=face(q*3.5,1-p*p*.8);a.setXYZ(i,f[0],f[1],f[2]+1.8)}else a.setXYZ(i,q*(3.5+p*5),p*(1-p)*14*(.3+(i%7)/7)-.5,1+(i%5)*.5+p*4)}a.needsUpdate=true}
+wheels.forEach(w=>{w.rotation.order="YXZ";w.rotation.x+=v*dt*2.2;w.rotation.y=w.userData.steer?wa/135*.5:0});wn.offset.x+=dt*.05;wn.offset.y+=dt*.03;wind.value+=dt;if(globalThis.peopleAnim)peopleAnim();for(const g of drops){const a=g.attributes.position;for(let i=0;i<a.count;i++){const p=(wind.value*.7+i*.618)%1,q=Math.sin(i*12.9);if(i%3===0){const f=face(q*3.5,1-p*p*.8);a.setXYZ(i,f[0],f[1],f[2]+1.8)}else a.setXYZ(i,q*(3.5+p*5),p*(1-p)*14*(.3+(i%7)/7)-.5,1+(i%5)*.5+p*4)}a.needsUpdate=true}
 if(ac&&!roar){const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),o=b.getChannelData(0);for(let i=0;i<o.length;i++)o[i]=Math.random()*2-1;const src=ac.createBufferSource(),lp=ac.createBiquadFilter();src.buffer=b;src.loop=true;lp.frequency.value=900;roar=ac.createGain();src.connect(lp).connect(roar).connect(master);src.start()}
 if(roar)roar.gain.value=.3*Math.max(0,...FALLS.map(f=>1-Math.hypot(f.x-x,f.z-z)/120));spray.forEach((m,i)=>{const p=(wind.value*.8+i*.37)%1;m.scale.setScalar(2+p*5);m.position.y=m.userData.y+p*2.5-.5;m.material.opacity=.6*(1-p)});for(const m of clouds){m.position.x+=dt*.8;if(m.position.x>470)m.position.x=-470}
 cam.fov+=(62-cam.fov)*Math.min(1,dt*5);cam.updateProjectionMatrix();
