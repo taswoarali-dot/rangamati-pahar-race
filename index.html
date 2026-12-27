@@ -33,12 +33,16 @@ button.pedal.on{transform:scaleY(.9);filter:brightness(1.5)}
 #bigbar{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 #bigbar>*{font-size:14px;width:auto;height:auto;border-radius:20px;padding:9px 16px;background:#1a73e8;color:#fff;border:0;text-decoration:none;box-shadow:0 1px 5px #0006}
 #maps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}button.m{width:auto;height:auto;border-radius:10px;padding:8px 12px;font-size:15px}
-#credits{position:fixed;left:3px;bottom:calc(150px + env(safe-area-inset-bottom,0px));width:148px;font-size:6px;line-height:1.25;text-align:left;color:#fff;opacity:.5;text-shadow:0 1px 2px #000;z-index:4;pointer-events:none}
+#credits{position:fixed;left:50%;top:calc(48px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(680px,calc(100% - 32px));box-sizing:border-box;padding:10px 14px;border-radius:12px;background:#08150dd9;border:1px solid #fff6;font-size:12px;line-height:1.45;text-align:center;color:#fff;z-index:20;pointer-events:none;opacity:1;visibility:visible;transition:opacity .35s,visibility .35s}
+#credits.hide{opacity:0;visibility:hidden}
+#creditsbtn{position:fixed;left:12px;top:calc(124px + env(safe-area-inset-top,0px));width:auto;height:36px;border-radius:10px;padding:0 12px;font-size:14px;z-index:21}
 </style>
 </head>
 <body>
 <div id="hud"><span id="lap">ল্যাপ ১/৩</span><span id="rank"></span><span id="time">০.০ সে</span><span id="spd">০ কিমি/ঘ</span></div>
-<div id="credits">Car model: Car Scene by toivo (CC BY) • Tree model: Low Poly Tree Scene Free by Nicholas-3D (CC BY) • Bird model: Bird Orange by Wen Yeh (CC BY-NC-SA) • Plane model: Mikoyan Gourevitch MiG 3 by helijah (Sketchfab Standard) • Cathedral model: Cathedral by patrix (CC BY-SA) • Mill model: The Mill by cotman sam (CC BY-NC) • Rival car models: Generic passenger car pack by Comrade1280 (CC BY)</div>
+<div id="credits"><strong>Credits</strong><br>Car model: Car Scene by toivo (CC BY) • Tree model: Low Poly Tree Scene Free by Nicholas-3D (CC BY) • Bird model: Bird Orange by Wen Yeh (CC BY-NC-SA) • Plane model: Mikoyan Gourevitch MiG 3 by helijah (Sketchfab Standard) • Cathedral model: Cathedral by patrix (CC BY-SA) • Mill model: The Mill by cotman sam (CC BY-NC) • Rival car models: Generic passenger car pack by Comrade1280 (CC BY)</div>
+<button id="creditsbtn" aria-expanded="true">Credits</button>
+<script>(()=>{const c=document.getElementById('credits'),b=document.getElementById('creditsbtn');let open=true;const show=v=>{open=v;c.classList.toggle('hide',!v);b.setAttribute('aria-expanded',String(v))};let timer=setTimeout(()=>show(false),3000);b.addEventListener('click',()=>{clearTimeout(timer);show(!open)})})();</script>
 <div id="wheel" aria-label="স্টিয়ারিং"><svg viewBox="0 0 100 100" width="100%" height="100%"><g fill="none" stroke="#161616"><circle cx="50" cy="50" r="43" stroke-width="12"/><path d="M8 50H92M50 50V92" stroke-width="9"/></g><circle cx="50" cy="50" r="49" fill="none" stroke="#fff8" stroke-width="1.5"/><circle cx="50" cy="50" r="17" fill="#2b2b2b" stroke="#ccc" stroke-width="2"/><text x="50" y="56" font-size="16" text-anchor="middle">📯</text><rect x="47" y="1" width="6" height="12" fill="#ffc235"/></svg></div>
 <div class="pad" style="right:12px;gap:10px;align-items:flex-end"><button id="gear" aria-label="গিয়ার">D</button><button id="B" class="pedal">ব্রেক</button><button id="G" class="pedal">গ্যাস</button></div>
 <button id="cam">ক্যামেরা: পেছন</button>
