@@ -522,6 +522,34 @@ new T.GLTFLoader().load('car_scene.glb',g=>{
  [...car.children].forEach(o=>car.remove(o));wheels.length=0;car.add(wrap);
  const cr=document.createElement('div');cr.textContent='Car model: Car Scene by toivo (CC BY)';cr.style.cssText='position:fixed;right:8px;bottom:4px;font-size:10px;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;z-index:5';document.body.appendChild(cr);
 },undefined,e=>console.warn('GLB load failed, keeping procedural car',e));
+// Real GLB trees (Sketchfab 'Low Poly Tree Scene Free' by Nicholas-3D, CC Attribution):
+// grove pruned to bark+leaves only, individual trees planted beside the road
+new T.GLTFLoader().load('tree_scene.glb',g=>{
+ const root=g.scene;root.updateMatrixWorld(true);
+ const barks=[],leafs=[];
+ root.traverse(o=>{if(/^Bark/.test(o.name))barks.push(o);else if(/^Leaves/.test(o.name))leafs.push(o)});
+ const box=o=>new T.Box3().setFromObject(o),ctr=o=>box(o).getCenter(new V());
+ const used=new Set(),templates=barks.map(b=>{
+  const c=ctr(b);let best=null,bd=1e9;
+  for(const l of leafs){if(used.has(l))continue;const lc=ctr(l),dd=(lc.x-c.x)**2+(lc.z-c.z)**2;if(dd<bd){bd=dd;best=l}}
+  if(best&&bd<36)used.add(best);else best=null;
+  const bb=box(b),chain=b.parent.matrixWorld.clone();
+  const inner=new T.Group();inner.matrixAutoUpdate=false;
+  inner.matrix.copy(new T.Matrix4().makeTranslation(-c.x,-bb.min.y,-c.z).multiply(chain));
+  inner.add(b.clone());if(best)inner.add(best.clone());
+  inner.traverse(o=>{if(o.isMesh)o.castShadow=true});
+  return inner});
+ let placed=0;
+ for(let t=0;t<900&&placed<30;t++){
+  const k=Math.random()*N|0,o=(Math.random()<.5?-1:1)*(W+6+Math.random()*20),
+        p=P[k].clone().addScaledVector(side(k),o);
+  if(P.some((q,i)=>i%3==0&&(q.x-p.x)**2+(q.z-p.z)**2<(W+4)**2))continue;
+  const y=ground(p.x,p.z);if(y<-2||inTemple(p.x,p.z))continue;
+  const tree=new T.Group();tree.add(templates[Math.random()*templates.length|0].clone());
+  tree.position.set(p.x,y-.25,p.z);tree.rotation.y=Math.random()*6.283;
+  tree.scale.setScalar(.42+Math.random()*.26);scene.add(tree);placed++}
+ const cr=document.createElement('div');cr.textContent='Tree model: Low Poly Tree Scene Free by Nicholas-3D (CC BY)';cr.style.cssText='position:fixed;right:8px;bottom:16px;font-size:10px;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;z-index:5';document.body.appendChild(cr);
+},undefined,e=>console.warn('Tree GLB load failed, keeping procedural trees',e));
 
 const D=P.map((_,i)=>dir(i)),S=P.map((_,i)=>side(i)),SEG=P.reduce((t,p,i)=>t+p.distanceTo(P[(i+1)%N]),0)/N,LEN=SEG*N;
 const wrap=d=>(((d+LEN/2)%LEN)+LEN)%LEN-LEN/2;
