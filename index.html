@@ -633,6 +633,49 @@ new T.GLTFLoader().load('plane_mig3.glb',g=>{
  plane.scale.setScalar(1.7);plane.rotation.order='YXZ';plane.visible=false;scene.add(plane);
  const cr=document.createElement('div');cr.textContent='Plane model: Mikoyan Gourevitch MiG 3 by helijah (Sketchfab Standard)';cr.style.cssText='position:fixed;right:8px;bottom:40px;font-size:10px;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;z-index:5';document.body.appendChild(cr);
 },undefined,e=>console.warn('Plane GLB load failed, no plane',e));
+// Cathedral (Sketchfab 'Cathedral' by patrix, CC BY-SA): big landmark on a
+// hilltop beside the road. Original was 84 MB / 1M triangles, Z-up, with a
+// solid cropped box under the building; cathedral.glb is decimated to ~115k
+// triangles with the box cropped away (base at z=0, facade facing +Y).
+new T.GLTFLoader().load('cathedral.glb',g=>{
+ // find a high, fairly flat hilltop 52-135 units from the road (simulated
+ // for all 3 maps: ground height 27-57, road distance 74-92)
+ let best=null;
+ for(let x=-280;x<=280;x+=8)for(let z=-280;z<=280;z+=8){
+  let rd=1e9;for(let i=0;i<N;i+=3){const dx=P[i].x-x,dz=P[i].z-z,d=dx*dx+dz*dz;if(d<rd)rd=d}
+  rd=Math.sqrt(rd);if(rd<52||rd>135)continue;
+  if(inTemple(x,z)||FALLS.some(f=>Math.hypot(x-f.x,z-f.z)<45))continue;
+  const y=ground(x,z);if(y<8)continue;
+  const slope=Math.max(Math.abs(ground(x+15,z)-y),Math.abs(ground(x-15,z)-y),
+   Math.abs(ground(x,z+15)-y),Math.abs(ground(x,z-15)-y));
+  if(slope>11)continue;
+  const score=y-slope*1.2-Math.abs(rd-85)*.15;
+  if(!best||score>best.score)best={x,z,y,score}}
+ if(!best)best={x:160,z:-160,y:Math.max(ground(160,-160),10)};
+ let np=P[0],nd=1e18;for(const p of P){const d=(p.x-best.x)**2+(p.z-best.z)**2;if(d<nd){nd=d;np=p}}
+ const grp=new T.Group(),m=g.scene;
+ m.rotation.x=-Math.PI/2; // Z-up model -> Y-up; facade (+Y) ends up facing -Z
+ m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material)o.material.fog=false}});
+ grp.add(m);grp.scale.setScalar(.034); // ~28 tall, 30x36 footprint
+ grp.position.set(best.x,best.y-.6,best.z);
+ grp.rotation.y=Math.atan2(best.x-np.x,best.z-np.z); // facade toward the road
+ scene.add(grp);
+ // stone plinth so the building sits flat on the slope
+ const plinth=new T.Mesh(new T.CylinderGeometry(24,29,17,24),
+  new T.MeshLambertMaterial({color:'#7a6a52'}));
+ plinth.position.set(best.x,best.y-8.9,best.z);plinth.receiveShadow=true;scene.add(plinth);
+ const lawn=new T.Mesh(new T.CircleGeometry(24,24).rotateX(-Math.PI/2),
+  new T.MeshLambertMaterial({color:'#6f8c36'}));
+ lawn.position.set(best.x,best.y-.35,best.z);lawn.receiveShadow=true;scene.add(lawn);
+ // clear instanced hill trees that would poke through the building
+ for(let i=0;i<forest.count;i++){forest.getMatrixAt(i,dummy.matrix);
+  dummy.matrix.decompose(dummy.position,dummy.quaternion,dummy.scale);
+  if(Math.hypot(dummy.position.x-best.x,dummy.position.z-best.z)<29){
+   dummy.scale.setScalar(0);dummy.updateMatrix();forest.setMatrixAt(i,dummy.matrix)}}
+ forest.instanceMatrix.needsUpdate=true;
+ tag('ক্যাথেড্রাল',best.x,best.y+33,best.z);
+ const cr=document.createElement('div');cr.textContent='Cathedral model: Cathedral by patrix (CC BY-SA)';cr.style.cssText='position:fixed;right:8px;bottom:52px;font-size:10px;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;z-index:5';document.body.appendChild(cr);
+},undefined,e=>console.warn('Cathedral GLB load failed, no cathedral',e));
 let planeOsc=null,planeOsc2=null,planeVol=null,planeNoise=null;
 function planeAudio(){if(!ac||planeOsc)return;try{
  planeVol=ac.createGain();planeVol.gain.value=0;
