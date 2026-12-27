@@ -155,26 +155,26 @@ strip(-.15,.15,.13,'#ffd23f',true);
 const dummy=new T.Object3D();
 function scatter(g,color,n,lift,list){const m=new T.InstancedMesh(g,new T.MeshLambertMaterial({color}),n);
 list.forEach((s,i)=>{dummy.position.set(s.x,s.y+lift*s.s,s.z);dummy.scale.setScalar(!s.k&&FALLS.some(f=>{const dx=s.x-f.x,dz=s.z-f.z,lx=dx*Math.cos(f.a)-dz*Math.sin(f.a),lz=dx*Math.sin(f.a)+dz*Math.cos(f.a);return Math.abs(lx)<10&&lz>-45&&lz<f.c})?0:s.s);dummy.rotation.y=s.x;dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix)});m.castShadow=true;m.frustumCulled=false;scene.add(m);return m}
-const trees=[];while(trees.length<1100){const k=Math.random()*N|0,o=(Math.random()<.5?-1:1)*(W+5+Math.random()*60),p=P[k].clone().addScaledVector(side(k),o);
-if(P.some((q,i)=>i%3==0&&(q.x-p.x)**2+(q.z-p.z)**2<(W+4)**2))continue;
+const trees=[];while(trees.length<1100){const k=Math.random()*N|0,o=(Math.random()<.5?-1:1)*(W+10+Math.random()*55),p=P[k].clone().addScaledVector(side(k),o);
+if(P.some((q,i)=>i%2==0&&(q.x-p.x)**2+(q.z-p.z)**2<(W+9)**2))continue;
 const gy=ground(p.x,p.z);if(gy>-2&&!inTemple(p.x,p.z))trees.push({x:p.x,y:gy,z:p.z,s:.7+Math.random()*.8})}
 
 const wood=[new T.CylinderGeometry(.24,.4,3.6,9).translate(0,1.8,0),new T.CylinderGeometry(.4,.9,.7,9).translate(0,.35,0)],crown=[[3,2.3,0,6.4,0],[2.5,1.9,1.3,5.6,-1],[2.5,1.9,-1.2,5.7,1],[1.5,1,1.3,.5,.6],[1.2,.9,-1.1,.4,-.8]];
 for(const [x,y,z] of [[2,4.6,.3],[-1.9,4.4,-.4],[.4,4.5,1.9],[-.3,4.8,-1.9],[.2,6,0]]){const d=new V(x,y-2.6,z),len=d.length();wood.push(new T.CylinderGeometry(.07,.18,len,6).translate(0,len/2,0).applyMatrix4(new T.Matrix4().makeRotationFromQuaternion(new T.Quaternion().setFromUnitVectors(new V(0,1,0),d.normalize()))).translate(0,2.6,0));crown.push([2.8,2.1,x,y+.3,z])}
 crown.n=20;crown.s=.46;
-const close=near(300,4,16),distant=trees.slice(0,700);
+const close=near(300,7,16),distant=trees.slice(0,700);
 for(const t of [scatter(merge(wood),'#fff',300,0,close),scatter(new T.CylinderGeometry(.25,.4,3,7),'#fff',700,1.3,distant)])t.material.map=bark;
 for(const m of [bush(close,crown,300),bush(distant,[[4.4,3.8,0,4.2,0],[3,2.8,1.2,3.4,.5],[3,2.8,-1,5,-.6]],700)])for(let i=0;i<m.count;i++)m.setColorAt(i,new T.Color().setHSL(.19+Math.random()*.14,.55,.62+Math.random()*.3));
 function merge(list){const v=[],u=[];for(const g of list){const n=g.index?g.toNonIndexed():g;v.push(...n.attributes.position.array);u.push(...n.attributes.uv.array)}
 const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.computeVertexNormals();return g}
 function near(n,a,b){const l=[];while(l.length<n){const k=Math.random()*N|0,o=(Math.random()<.5?-1:1)*(W+a+Math.random()*b),p=P[k].clone().addScaledVector(side(k),o);
-if(P.some((q,i)=>i%3==0&&(q.x-p.x)**2+(q.z-p.z)**2<(W+2)**2))continue;const y=ground(p.x,p.z);if(y<-2.5)continue;l.push({x:p.x,y,z:p.z,s:.7+Math.random()*.7})}return l}
+if(P.some((q,i)=>i%2==0&&(q.x-p.x)**2+(q.z-p.z)**2<(W+a)**2))continue;const y=ground(p.x,p.z);if(y<-2.5)continue;l.push({x:p.x,y,z:p.z,s:.7+Math.random()*.7})}return l}
 const leaf=[];for(let i=0;i<9;i++){const g=new T.PlaneGeometry(1.3,3.6,2,8).rotateX(-Math.PI/2).translate(0,0,1.8),a=g.attributes.position,up=.5+(i%3)*.3;
 for(let k=0;k<a.count;k++){const z=a.getZ(k);a.setY(k,z*up-z*z*.2+Math.abs(a.getX(k))*.25)}leaf.push(g.rotateY(i*.75).translate(0,2.5,0))}
-const banana=near(260,1,12);foliage(scatter(merge(leaf),'#fff',260,0,banana),frond);scatter(new T.CylinderGeometry(.18,.3,2.8,6),'#7a8a3a',260,1.3,banana);
+const banana=near(260,6,12);foliage(scatter(merge(leaf),'#fff',260,0,banana),frond);scatter(new T.CylinderGeometry(.18,.3,2.8,6),'#7a8a3a',260,1.3,banana);
 const cane=[],tuft=[];for(let i=0;i<6;i++){const a=i*1.05,x=Math.cos(a)*.8,z=Math.sin(a)*.8,hh=6+i%3;cane.push(new T.CylinderGeometry(.07,.1,hh,5).translate(x,hh/2,z));
 tuft.push(new T.IcosahedronGeometry(.9,0).scale(1,.5,1).translate(x*1.5,hh,z*1.5))}
-const bam=near(160,3,30);scatter(merge(cane),'#a3a04a',160,0,bam);bush(bam,[[2.6,2,.8,6,0],[2.4,2,-.9,7,.5],[2,2,0,8,-.5]],160);
+const bam=near(160,5,30);scatter(merge(cane),'#a3a04a',160,0,bam);bush(bam,[[2.6,2,.8,6,0],[2.4,2,-.9,7,.5],[2,2,0,8,-.5]],160);
 foliage(scatter(cards([[1.8,1.3,0,.6,0]]),'#fff',1600,0,near(1600,.3,9)),grass);
 {const L=new V(60,80,25).normalize(),sky2=new T.Color('#a9c6d8'),ico=new T.IcosahedronGeometry(1,0),nn=ico.attributes.normal,ic=[];
 for(let i=0;i<nn.count;i++){const k=.62+.6*Math.max(0,nn.getX(i)*L.x+nn.getY(i)*L.y+nn.getZ(i)*L.z);ic.push(k,k,k)}ico.setAttribute('color',new T.Float32BufferAttribute(ic,3));
@@ -302,7 +302,7 @@ let got=0;const rings=[];for(let i=20;i<N;i+=20){const r=new T.Mesh(new T.TorusG
 
 const fr=[];for(let i=0;i<13;i++){const g=new T.PlaneGeometry(2.3,4.4,2,8).rotateX(-Math.PI/2).translate(0,0,2),a=g.attributes.position,up=.35+(i%3)*.35;
 for(let k=0;k<a.count;k++){const z=a.getZ(k);a.setY(k,z*up-z*z*.24)}fr.push(g.rotateY(i*.483).translate(0,9,0))}
-const palms=near(150,2,40);foliage(scatter(merge(fr),'#fff',150,0,palms),palmTex);scatter(merge([[-.28,0],[.28,.1],[0,-.3]].map(([x,z])=>new T.SphereGeometry(.26,7,6).translate(x,8.75,z))),'#7f8f2c',150,0,palms);scatter(new T.CylinderGeometry(.14,.25,9,7).translate(0,4.5,0),'#8b7d66',150,0,palms);
+const palms=near(150,7,40);foliage(scatter(merge(fr),'#fff',150,0,palms),palmTex);scatter(merge([[-.28,0],[.28,.1],[0,-.3]].map(([x,z])=>new T.SphereGeometry(.26,7,6).translate(x,8.75,z))),'#7f8f2c',150,0,palms);scatter(new T.CylinderGeometry(.14,.25,9,7).translate(0,4.5,0),'#8b7d66',150,0,palms);
 const stl=[];for(const x of [-2,0,2])for(const z of [-1.4,1.4])stl.push(new T.CylinderGeometry(.12,.14,4,6).translate(x,0,z));
 const homes=near(24,6,28).map(q=>({...q,s:.9}));
 scatter(merge(stl),'#6b4a2a',24,0,homes);
@@ -453,7 +453,7 @@ const puff=tex(128,(g,r)=>{for(let i=0;i<26;i++){const x=34+r()*60,y=50+r()*28,q
 const clouds=[];function cloud(x,y,z,w,o){const m=new T.Sprite(new T.SpriteMaterial({map:puff,opacity:o,depthWrite:false,fog:false}));m.position.set(x,y,z);m.scale.set(w,w*.45,1);scene.add(m);clouds.push(m)}
 for(let i=0;i<34;i++){const a=Math.random()*6.283,r=370+Math.random()*90;cloud(Math.cos(a)*r,90+Math.random()*90,Math.sin(a)*r,120+Math.random()*90,.95)}
 for(let i=0,n=0;n<40&&i<3000;i++){const x=(Math.random()-.5)*600,z=(Math.random()-.5)*600;if(ground(x,z)<-4){cloud(x,0,z,34+Math.random()*26,.4);n++}}
-const tall=near(110,3,36);scatter(new T.CylinderGeometry(.18,.38,9,8).translate(0,4.5,0),'#fff',110,0,tall).material.map=bark;
+const tall=near(110,7,36);scatter(new T.CylinderGeometry(.18,.38,9,8).translate(0,4.5,0),'#fff',110,0,tall).material.map=bark;
 const tl=bush(tall,[[2.4,1.7,.7,6.8,0],[2.8,2,-.5,8.6,.4],[2,1.8,0,10.4,-.3]],110);for(let i=0;i<110;i++)tl.setColorAt(i,new T.Color().setHSL(.22+Math.random()*.1,.5,.6+Math.random()*.25));
 const face=(x,v)=>{const e=(x/26)**2,t=Math.max(0,v-1),m=Math.min(v,1),k=Math.min(1,Math.max(0,Math.abs(x)-3)/4);return [x,-10+m*54*(1-.6*e)-t*t*130+(vn(x*.16,3.1)-.5)*18*m*k,-e*12-(m-Math.sin(m*18.85)*.045)*18-t*45+((vn(x*.45+9,v*13)-.5)*3.2+(fbm(x*.09+5,v*3)-.45)*11)*k]};
 function sheet(w,nx,ny,v0,v1,lift,off=0){const g=new T.PlaneGeometry(1,1,nx,ny),a=g.attributes.position,u=g.attributes.uv;for(let i=0;i<a.count;i++){const q=face((u.getX(i)-.5)*w*(lift?1.5-u.getY(i)*.7:1)+off,v0+(v1-v0)*u.getY(i));a.setXYZ(i,q[0],q[1],q[2]+lift)}g.computeVertexNormals();return g}
@@ -528,26 +528,34 @@ new T.GLTFLoader().load('tree_scene.glb',g=>{
  const root=g.scene;root.updateMatrixWorld(true);
  const barks=[],leafs=[];
  root.traverse(o=>{if(/^Bark/.test(o.name))barks.push(o);else if(/^Leaves/.test(o.name))leafs.push(o)});
- const box=o=>new T.Box3().setFromObject(o),ctr=o=>box(o).getCenter(new V());
- const used=new Set(),templates=barks.map(b=>{
-  const c=ctr(b);let best=null,bd=1e9;
-  for(const l of leafs){if(used.has(l))continue;const lc=ctr(l),dd=(lc.x-c.x)**2+(lc.z-c.z)**2;if(dd<bd){bd=dd;best=l}}
-  if(best&&bd<36)used.add(best);else best=null;
-  const bb=box(b),chain=b.parent.matrixWorld.clone();
-  const inner=new T.Group();inner.matrixAutoUpdate=false;
-  inner.matrix.copy(new T.Matrix4().makeTranslation(-c.x,-bb.min.y,-c.z).multiply(chain));
-  inner.add(b.clone());if(best)inner.add(best.clone());
+ // Pruned GLB lists each Leaves node under the scene root too, so the loader
+ // reparents it away from its Bark and world-space pairing fails (leaves were
+ // dropped / would be huge). Pair in file order instead: the first Bark has
+ // no Leaves, each following Bark matches the next Leaves. Leaves geometry is
+ // in Bark-local space, so re-apply the Bark transform to the Leaves clone.
+ const off=Math.max(0,barks.length-leafs.length),templates=leafs.map((best,i)=>{
+  const b=barks[i+off],chain=b.parent.matrixWorld.clone();
+  const inner=new T.Group();inner.matrixAutoUpdate=false;inner.matrix.copy(chain);
+  inner.add(b.clone());
+  const lc=best.clone();lc.matrixAutoUpdate=false;
+  lc.matrix.copy(b.matrix).multiply(best.matrix);inner.add(lc);
   inner.traverse(o=>{if(o.isMesh)o.castShadow=true});
-  return inner});
+  inner.updateMatrixWorld(true);
+  const bb=new T.Box3().setFromObject(inner),sz=bb.getSize(new V());
+  inner.matrix.premultiply(new T.Matrix4().makeTranslation(-(bb.min.x+bb.max.x)/2,-bb.min.y,-(bb.min.z+bb.max.z)/2));
+  return {inner,radius:Math.max(sz.x,sz.z)/2}});
  let placed=0;
- for(let t=0;t<900&&placed<30;t++){
-  const k=Math.random()*N|0,o=(Math.random()<.5?-1:1)*(W+6+Math.random()*20),
+ for(let t=0;t<6000&&placed<30;t++){
+  const tp=templates[Math.random()*templates.length|0],sc=.36+Math.random()*.22,
+        clear=W+3+tp.radius*sc,k=Math.random()*N|0,
+        o=(Math.random()<.5?-1:1)*(clear+2+Math.random()*18),
         p=P[k].clone().addScaledVector(side(k),o);
-  if(P.some((q,i)=>i%3==0&&(q.x-p.x)**2+(q.z-p.z)**2<(W+4)**2))continue;
+  // whole canopy must stay off the road, including the other leg of a hairpin
+  if(P.some(q=>(q.x-p.x)**2+(q.z-p.z)**2<clear*clear))continue;
   const y=ground(p.x,p.z);if(y<-2||inTemple(p.x,p.z))continue;
-  const tree=new T.Group();tree.add(templates[Math.random()*templates.length|0].clone());
+  const tree=new T.Group();tree.add(tp.inner.clone());
   tree.position.set(p.x,y-.25,p.z);tree.rotation.y=Math.random()*6.283;
-  tree.scale.setScalar(.42+Math.random()*.26);scene.add(tree);placed++}
+  tree.scale.setScalar(sc);scene.add(tree);placed++}
  const cr=document.createElement('div');cr.textContent='Tree model: Low Poly Tree Scene Free by Nicholas-3D (CC BY)';cr.style.cssText='position:fixed;right:8px;bottom:16px;font-size:10px;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;z-index:5';document.body.appendChild(cr);
 },undefined,e=>console.warn('Tree GLB load failed, keeping procedural trees',e));
 
