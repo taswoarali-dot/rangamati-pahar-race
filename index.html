@@ -280,19 +280,93 @@ for(const x of [-1.02,1.02])for(const z of [.6,2])box(.14,.78,.14,red,x,2.3,z);
 box(2.45,.22,.3,chrome,0,.82,2.68);
 for(const k of [-1,1]){box(.24,.05,.05,chrome,k*1.17,2,2);box(.1,.36,.24,dark,k*1.33,2.06,2);
 for(const z of [-1.5,1.6]){const f=new T.Mesh(new T.TorusGeometry(.7,.08,8,20,Math.PI).rotateY(Math.PI/2).scale(2.4,1,1),red);f.position.set(k*1.17,.6,z);car.add(f)}}
+// extra truck detail: grille, indicators, seams, steps, exhaust, mudflaps
+for(let i=-4;i<=4;i++)box(.05,.3,.04,chrome,i*.13,1.3,2.68);
+for(const q of [-1,1]){box(.28,.16,.07,mat('#ff8c1a',{emissive:'#552200'}),q*.92,1.08,2.64);
+box(.28,.14,.07,mat('#ff8c1a',{emissive:'#552200'}),q*.92,.92,-2.53);
+box(.05,.05,.36,dark,q*1.18,1.62,1.55);box(.05,.72,.04,dark,q*1.18,1.45,.92);box(.05,.72,.04,dark,q*1.18,1.45,1.92);
+box(.34,.08,1.05,chrome,q*1.28,.58,1.35);box(.42,.55,.06,dark,q*1.15,.38,-2.02);box(.42,.55,.06,dark,q*1.15,.38,1.08);
+box(.06,.5,.05,dark,q*.48,2.32,2.12).rotation.z=q*.5}
+box(2.32,.1,.08,yel,0,2.86,2.05);for(const q of [-.75,0,.75])box(.18,.1,.06,mat('#ffb020',{emissive:'#553300'}),q,2.9,2.08);
+const exh=new T.Mesh(new T.CylinderGeometry(.07,.07,.55,12),chrome);exh.rotation.x=Math.PI/2;exh.position.set(.82,.42,-2.68);car.add(exh);
+const tank=new T.Mesh(new T.CylinderGeometry(.28,.28,1.05,18),chrome);tank.rotation.x=Math.PI/2;tank.position.set(-1.08,.62,.15);car.add(tank);
 car.traverse(o=>{if(o.isMesh)o.castShadow=true});
 car.rotation.order='YXZ';scene.add(car);
 
 const D=P.map((_,i)=>dir(i)),S=P.map((_,i)=>side(i)),SEG=P.reduce((t,p,i)=>t+p.distanceTo(P[(i+1)%N]),0)/N,LEN=SEG*N;
 const wrap=d=>(((d+LEN/2)%LEN)+LEN)%LEN-LEN/2;
 const BEND=P.map((_,i)=>{const a=D[i],b=D[(i+10)%N];return Math.abs(Math.atan2(a.x*b.z-a.z*b.x,a.x*b.x+a.z*b.z))});
-function vehicle(build){const g=new T.Group();const put=(geo,color,x,y,z)=>{const q=new T.Mesh(geo,mat(color));q.position.set(x,y,z);q.castShadow=true;g.add(q);return q};
-build(put,(r,w,x,z)=>{put(new T.CylinderGeometry(r,r,w,12),'#151515',x,r,z).rotation.z=Math.PI/2});g.rotation.order='YXZ';scene.add(g);return g}
-const racer=color=>vehicle((put,tyre)=>{put(new T.BoxGeometry(2.1,.7,4.2),color,0,.95,0);put(new T.BoxGeometry(1.8,.75,1.8),'#1a2328',0,1.6,-.2);put(new T.BoxGeometry(1.9,.14,1.9),color,0,2.04,-.2);put(new T.BoxGeometry(2.1,.14,.5),'#222222',0,1.7,-1.95);for(const x of [-1.05,1.05])for(const z of [-1.35,1.35])tyre(.48,.4,x,z)});
-const cng=()=>vehicle((put,tyre)=>{put(new T.BoxGeometry(1.5,.8,2.3),'#1f8a4c',0,.9,0);put(new T.BoxGeometry(1.4,.75,1.6),'#23302a',0,1.65,-.2);put(new T.BoxGeometry(1.55,.18,1.85),'#1f8a4c',0,2.12,-.2);tyre(.32,.25,0,1.15);for(const x of [-.72,.72])tyre(.32,.25,x,-.8)});
-const bike=()=>vehicle((put,tyre)=>{put(new T.BoxGeometry(.28,.35,1.4),'#b3261e',0,.75,0);put(new T.BoxGeometry(.55,.75,.35),'#2d4f86',0,1.45,-.15);put(new T.SphereGeometry(.25,10,8),'#f4f4f4',0,2.05,-.1);for(const z of [-.75,.75])tyre(.38,.18,0,z)});
-const chander=()=>vehicle((put,tyre)=>{put(new T.BoxGeometry(2,.75,4),'#2364a8',0,1.05,0);put(new T.BoxGeometry(1.9,.9,1.3),'#2364a8',0,1.8,.7);put(new T.BoxGeometry(1.7,.5,.1),'#1a2328',0,1.95,1.38);
-['#c62f22','#e8a317','#2f7d4f'].forEach((c,i)=>{for(const z of [-.5,-1.5]){put(new T.BoxGeometry(.45,.6,.35),c,(i-1)*.65,1.7,z);put(new T.SphereGeometry(.2,8,6),'#b9855f',(i-1)*.65,2.2,z)}});for(const x of [-1,1])for(const z of [-1.35,1.35])tyre(.5,.4,x,z)});
+function vehicle(build){const g=new T.Group();
+const put=(geo,color,x,y,z,rx=0,ry=0,rz=0,o)=>{const q=new T.Mesh(geo,mat(color,o));q.position.set(x,y,z);q.rotation.set(rx,ry,rz);q.castShadow=true;g.add(q);return q};
+const rb=(w,h,l)=>rbox(w,h,l),glass='#16242e',chr='#cfd3d6',blk='#17191b';
+const tyre=(r,w,x,z)=>{const t=new T.Group();t.position.set(x,r,z);
+const add=(geo,c,px=0,py=0,pz=0,rx=0,ry=0,rz=0,o)=>{const q=new T.Mesh(geo,mat(c,o));q.position.set(px,py,pz);q.rotation.set(rx,ry,rz);q.castShadow=true;t.add(q);return q};
+add(new T.CylinderGeometry(r,r,w,24),blk,0,0,0,0,0,Math.PI/2,{shininess:5});
+add(new T.TorusGeometry(r*.82,r*.2,8,24),blk,0,0,0,0,Math.PI/2,0,{shininess:5});
+for(const sx of [-1,1]){add(new T.CylinderGeometry(r*.52,r*.52,.05,20),chr,sx*(w/2+.01),0,0,0,0,Math.PI/2,{metalness:1,roughness:.15});
+for(let i=0;i<5;i++){const a=i*Math.PI*2/5;add(new T.BoxGeometry(.04,r*.78,r*.16),blk,sx*(w/2+.045),Math.cos(a)*r*.24,Math.sin(a)*r*.24,a,0,0)}}
+add(new T.CylinderGeometry(r*.18,r*.18,w+.1,12),chr,0,0,0,0,0,Math.PI/2,{metalness:1,roughness:.15});
+g.add(t);return t};
+const lights=(w,y,z,front=true)=>{for(const x of [-w,w]){put(new T.CylinderGeometry(.16,.18,.09,16),chr,x,y,z,Math.PI/2);
+put(new T.CylinderGeometry(.12,.12,.1,16),front?'#fff3bd':'#ff2d20',x,y,z+(front?.02:-.02),Math.PI/2,0,0,{emissive:front?'#665522':'#660000'});
+put(rb(.2,.09,.06),'#ff8c1a',x*1.18,y-.02,z+(front?.03:-.03))}};
+const plate=(y,z)=>put(new T.BoxGeometry(.72,.2,.04),'#f2f2ee',0,y,z);
+build(put,tyre,{rb,glass,chr,blk,lights,plate});g.rotation.order='YXZ';scene.add(g);return g}
+const racer=color=>vehicle((put,tyre,{rb,glass,chr,blk,lights,plate})=>{
+put(rb(2.05,.55,4.25),color,0,.82,0);put(rb(1.95,.42,1.25),color,0,1.12,1.55,-.1);
+put(rb(1.82,.68,1.9),glass,0,1.52,-.25,0,0,0,{shininess:170});
+put(rb(1.88,.13,1.72),color,0,1.93,-.32);put(rb(1.7,.5,.08),glass,0,1.55,.72,-.42,0,0,{shininess:170});
+put(rb(1.66,.44,.08),glass,0,1.58,-1.22,.35,0,0,{shininess:170});
+for(const x of [-.94,.94]){put(rb(.07,.55,.1),color,x,1.55,.55,-.3);put(rb(.07,.55,.1),color,x,1.55,-1.05,.25);
+put(new T.BoxGeometry(.04,.05,.34),blk,x*1.02,1.18,-.15);put(new T.BoxGeometry(.04,.05,.34),blk,x*1.02,1.18,-.95);
+put(rb(.16,.24,.34),color,x*1.13,1.48,.62);put(new T.BoxGeometry(.05,.17,.26),glass,x*1.2,1.48,.62);
+put(rb(.1,.18,3.5),blk,x,.48,0)}
+put(rb(2.12,.3,.28),blk,0,.62,2.12);put(rb(2.12,.3,.28),blk,0,.62,-2.12);
+put(rb(1.15,.28,.08),blk,0,.98,2.16);for(let i=-3;i<=3;i++)put(new T.BoxGeometry(.05,.22,.04),chr,i*.15,.98,2.21);
+lights(.72,1.02,2.16,true);lights(.74,1.05,-2.16,false);plate(.62,-2.28);plate(.55,2.28);
+put(rb(2.05,.1,.48),blk,0,1.72,-2.05);for(const x of [-.72,.72])put(new T.BoxGeometry(.1,.34,.1),blk,x,1.5,-1.98,.25);
+put(new T.CylinderGeometry(.07,.07,.34,10),chr,.72,.42,-2.28,Math.PI/2);
+for(const x of [-1.02,1.02])for(const z of [-1.38,1.38])tyre(.5,.42,x,z)});
+const cng=()=>vehicle((put,tyre,{rb,glass,chr,blk,lights,plate})=>{
+put(rb(1.5,.72,2.35),'#1f8a4c',0,.88,-.1);put(rb(1.34,.62,.75),'#1f8a4c',0,.82,1.05,-.12);
+put(rb(1.36,.72,.08),glass,0,1.62,.72,-.28,0,0,{shininess:170});
+put(rb(1.5,.16,1.95),'#14663a',0,2.08,-.25);put(rb(1.42,.62,.08),'#23302a',0,1.62,-1.18);
+for(const x of [-.73,.73]){put(rb(.08,.78,.1),'#14663a',x,1.62,.62,-.2);put(rb(.08,.78,.1),'#14663a',x,1.62,-1.1);
+put(rb(.05,.48,1.35),'#1c2b24',x,1.6,-.25);put(rb(.12,.2,.28),'#14663a',x*1.12,1.55,.62)}
+put(rb(1.1,.42,.7),'#5b3a24',0,1.28,-.72);put(rb(.62,.55,.34),'#2d4f86',0,1.48,.18);
+put(new T.SphereGeometry(.24,14,10),'#b9855f',0,1.95,.18);put(new T.TorusGeometry(.3,.035,8,20),blk,0,1.42,.62,.9);
+lights(.42,.92,1.43,true);lights(.5,.95,-1.3,false);plate(.58,-1.32);
+put(rb(1.52,.2,.18),blk,0,.48,1.32);put(rb(1.52,.2,.18),blk,0,.48,-1.3);
+tyre(.34,.26,0,1.18);for(const x of [-.74,.74])tyre(.34,.26,x,-.82)});
+const bike=()=>vehicle((put,tyre,{rb,glass,chr,blk})=>{
+for(const z of [-.78,.78])tyre(.4,.17,0,z);
+put(new T.CylinderGeometry(.055,.055,1.25,10),'#8c1d18',0,.78,.05,Math.PI/2.35);
+put(rb(.42,.34,.78),'#c1271d',0,.98,.28,-.12);put(rb(.44,.16,.72),blk,0,1.08,-.38,.08);
+put(new T.CylinderGeometry(.045,.045,.95,10),chr,0,.95,.72,.55);
+put(new T.CylinderGeometry(.04,.04,.72,10),blk,0,1.34,.72,0,0,Math.PI/2);
+put(new T.CylinderGeometry(.13,.15,.12,16),chr,0,1.05,.9,Math.PI/2);
+put(new T.CylinderGeometry(.09,.09,.13,16),'#fff3bd',0,1.05,.93,Math.PI/2,0,0,{emissive:'#665522'});
+put(new T.CylinderGeometry(.06,.075,1.05,12),chr,.28,.48,-.25,Math.PI/2);
+put(rb(.5,.72,.36),'#2d4f86',0,1.58,-.18,-.22);
+for(const x of [-.3,.3]){put(new T.CylinderGeometry(.09,.09,.72,10),'#2d4f86',x,1.42,.28,1.05,0,x>0?-.35:.35);
+put(new T.CylinderGeometry(.11,.11,.78,10),'#263238',x*.72,1.02,-.05,1.25,0,x>0?-.18:.18)}
+put(new T.SphereGeometry(.27,18,14),'#f4f4f4',0,2.14,-.08);
+put(rb(.42,.18,.08),glass,0,2.16,.17,-.15,0,0,{shininess:170});
+put(rb(.46,.07,.3),'#c1271d',0,2.34,-.05)});
+const chander=()=>vehicle((put,tyre,{rb,glass,chr,blk,lights,plate})=>{
+put(rb(2,.72,4.05),'#2364a8',0,1.02,0);put(rb(1.86,.5,1.15),'#2364a8',0,1.28,1.45,-.06);
+put(rb(1.9,.86,1.25),'#1d5590',0,1.78,.72);put(rb(1.66,.52,.08),glass,0,1.92,1.38,-.12,0,0,{shininess:170});
+put(rb(1.94,.14,1.35),'#174a7d',0,2.28,.68);
+for(const x of [-.97,.97]){put(new T.BoxGeometry(.04,.05,.32),blk,x,1.55,.72);
+put(rb(.14,.24,.3),'#174a7d',x*1.12,1.9,1.28);put(rb(.1,.2,3.4),blk,x,.55,0)}
+put(rb(1.25,.5,.08),blk,0,1.08,2.06);for(let i=-4;i<=4;i++)put(new T.BoxGeometry(.05,.42,.04),chr,i*.13,1.08,2.11);
+lights(.78,1.18,2.08,true);lights(.78,1.12,-2.06,false);plate(.62,-2.16);
+put(rb(2.08,.28,.24),blk,0,.58,2.08);put(rb(2.08,.28,.24),blk,0,.58,-2.08);
+for(const z of [-.45,-1.45])put(rb(1.75,.16,.42),'#5b3a24',0,1.42,z);
+['#c62f22','#e8a317','#2f7d4f'].forEach((c,i)=>{for(const z of [-.5,-1.5]){
+put(rb(.45,.62,.36),c,(i-1)*.65,1.78,z);put(new T.SphereGeometry(.21,14,10),'#b9855f',(i-1)*.65,2.3,z);
+put(new T.SphereGeometry(.22,14,8,0,Math.PI*2,0,Math.PI/2),'#20242a',(i-1)*.65,2.34,z)}});
+tyre(.52,.3,0,-2.22);for(const x of [-1,1])for(const z of [-1.38,1.38])tyre(.52,.42,x,z)});
 const RIVALS=[['#1e63d6',0,-4,34],['#f0b323',0,4,30],['#f4f4f4',10,0,27]].map(([col,s0,l0,top])=>({g:racer(col),col,s0,l0,top,w:1.05,l:2.1,dirn:1}));
 // Bangladesh drives on the left: same-way traffic has a negative offset, oncoming a positive one
 const TRAFFIC=Array.from({length:8},(_,n)=>{const [make,w,l,sp]=[[cng,.75,1.3,11],[bike,.35,1,15],[chander,1,2,12]][n%3],dirn=n%2?-1:1;return {g:make(),w,l,sp,dirn,s0:70+(LEN-130)*n/8,lat:-3.4*dirn}});
