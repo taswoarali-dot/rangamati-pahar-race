@@ -205,8 +205,86 @@ const wn=tex(128,(g,r)=>{g.fillStyle='rgb(128,128,255)';g.fillRect(0,0,128,128);
 {const water=new T.Mesh(new T.PlaneGeometry(1100,1100).rotateX(-Math.PI/2),new T.MeshStandardMaterial({color:'#236b70',roughness:.12,metalness:.55,normalMap:wn,transparent:true,opacity:.93}));water.position.y=-3;water.receiveShadow=true;scene.add(water);
 const part=(g,geo,c,x,y,z)=>{const q=new T.Mesh(geo,new T.MeshLambertMaterial({color:c}));q.position.set(x,y,z);q.castShadow=true;g.add(q)};
 for(let n=0,made=0;made<12&&n<4000;n++){const x=(Math.random()-.5)*520,z=(Math.random()-.5)*520;if(ground(x,z)>-7)continue;const b=new T.Group();part(b,new T.SphereGeometry(1,10,6).scale(1.1,.6,4),'#6a4526',0,0,0);part(b,new T.CylinderGeometry(1,1,2.4,10).rotateX(Math.PI/2).scale(.95,.8,1),'#2d6fb0',0,.6,0);b.position.set(x,-2.8,z);b.rotation.y=Math.random()*6;scene.add(b);made++}
-const i=40,s=side(i),p=P[i],o=Math.hypot(p.x+s.x,p.z+s.z)>Math.hypot(p.x,p.z)?1:-1,br=new T.Group();part(br,new T.BoxGeometry(60,.3,3),'#a9773f',0,0,0);
-for(const z of [-1.7,1.7]){for(const x of [-24,24])part(br,new T.BoxGeometry(.8,14,.8),'#e0662a',x,1,z);part(br,new T.TubeGeometry(new T.CatmullRomCurve3([[-30,.5],[-24,8],[0,1.2],[24,8],[30,.5]].map(([x,y])=>new V(x,y,0))),40,.14,5),'#e0662a',0,0,z)}
+const i=40,s=side(i),p=P[i],o=Math.hypot(p.x+s.x,p.z+s.z)>Math.hypot(p.x,p.z)?1:-1,br=new T.Group();
+const deckY=x=>.18+.85*(1-(x/31)**2),cableY=x=>1.15+7.4*(x/24)**2;
+const beam=(x1,y1,z1,x2,y2,z2,r,c)=>{const a=new V(x1,y1,z1),b=new V(x2,y2,z2),d=b.clone().sub(a),q=new T.Mesh(new T.CylinderGeometry(r,r,d.length(),6),new T.MeshLambertMaterial({color:c}));q.position.copy(a).add(b).multiplyScalar(.5);q.quaternion.setFromUnitVectors(new V(0,1,0),d.normalize());q.castShadow=true;br.add(q);return q};
+// wooden plank deck with a gentle camber, steel edge beams underneath
+for(let x=-30;x<=30;x+=1.15){const q=part(br,new T.BoxGeometry(1.02,.14,3.3),['#a9773f','#96682f','#b5854a'][(x*7|0)%3<0?0:(x*7|0)%3],x,deckY(x),0);q.rotation.z=-1.7*x/961}
+for(const z of [-1.55,1.55])for(let x=-30;x<30;x+=3)beam(x,deckY(x)-.22,z,x+3,deckY(x+3)-.22,z,.13,'#7a3b1e');
+// railings: posts, top and mid rails following the camber
+for(const z of [-1.62,1.62]){for(let x=-30;x<=30;x+=3)part(br,new T.CylinderGeometry(.055,.055,1.15,6),'#c7511f',x,deckY(x)+.58,z);
+for(let x=-30;x<30;x+=3){beam(x,deckY(x)+1.16,z,x+3,deckY(x+3)+1.16,z,.06,'#e0662a');beam(x,deckY(x)+.62,z,x+3,deckY(x+3)+.62,z,.04,'#a8431a')}}
+// main suspension cables, vertical hangers, backstays to concrete anchors
+for(const z of [-1.7,1.7]){const pts=[];for(let x=-24;x<=24;x+=2)pts.push(new V(x,cableY(x),z));
+part(br,new T.TubeGeometry(new T.CatmullRomCurve3(pts),64,.13,6),'#d95d22',0,0,0);
+for(let x=-21;x<=21;x+=3)beam(x,cableY(x),z,x,deckY(x)+1.1,z,.028,'#5a4632');
+beam(-24,8.55,z,-36,.4,z,.11,'#d95d22');beam(24,8.55,z,36,.4,z,.11,'#d95d22');
+for(const x of [-36,36])part(br,new T.BoxGeometry(3.4,2.2,1.4),'#9a958c',x,-.6,z)}
+// orange steel towers with cross-bracing, top beam, concrete feet in the water
+for(const x of [-24,24]){for(const z of [-1.7,1.7]){part(br,new T.BoxGeometry(.85,15,.85),'#e0662a',x,1.2,z);part(br,new T.BoxGeometry(2.4,3.4,2.4),'#8f8a82',x,-4.6,z)}
+part(br,new T.BoxGeometry(.7,.8,4.6),'#c7511f',x,8.7,0);part(br,new T.BoxGeometry(.55,.6,4.2),'#c7511f',x,4.6,0);
+beam(x,-1,-1.7,x,4.6,1.7,.09,'#a8431a');beam(x,-1,1.7,x,4.6,-1.7,.09,'#a8431a');
+beam(x,4.6,-1.7,x,8.7,1.7,.09,'#a8431a');beam(x,4.6,1.7,x,8.7,-1.7,.09,'#a8431a')}
+// approach ramps and viewing platforms at both ends
+for(const k of [-1,1]){for(let n=0;n<7;n++){const x=k*(31+n*1.15);part(br,new T.BoxGeometry(1.05,.14,3.6),'#96682f',x,deckY(30)-n*.16,0)}
+part(br,new T.BoxGeometry(7,.3,7),'#8a6a42',k*39,-.85,0);
+for(const dx of [-3,3])for(const dz of [-3,3])part(br,new T.CylinderGeometry(.16,.2,3.4,7),'#6b4a2a',k*39+dx,-2.6,dz)}
+// lamp posts and small flags along the deck
+for(const x of [-18,-6,6,18]){part(br,new T.CylinderGeometry(.05,.07,3.2,6),'#3c4a42',x,deckY(x)+1.6,-1.62);
+part(br,new T.SphereGeometry(.17,10,8),'#ffe9a8',x,deckY(x)+3.3,-1.62);
+const fl=part(br,new T.PlaneGeometry(.95,.58),'#006a4e',x+.5,deckY(x)+2.95,1.62);fl.material.side=T.DoubleSide;
+const dot=part(br,new T.CircleGeometry(.17,14),'#f42a41',x+.5,deckY(x)+2.95,1.64);dot.material.side=T.DoubleSide}
+// --- people: detailed stylised figures, varied clothes, skin, hair, bags ---
+const PEOPLE=[];
+function person(o={}){const g=new T.Group(),skin=o.skin||'#8a5a3b',shirt=o.shirt||'#2f7d4f',pants=o.pants||'#2d4f86',sc=o.scale||1;
+const M=c=>new T.MeshLambertMaterial({color:c}),add=(geo,c,x,y,z,parent=g)=>{const q=new T.Mesh(geo,M(c));q.position.set(x,y,z);q.castShadow=true;parent.add(q);return q};
+// legs with hip pivots, shoes pointing forward (+x)
+const legs=[];for(const z of [-.11,.11]){const hip=new T.Group();hip.position.set(0,.88,z);g.add(hip);
+if(o.dress){add(new T.CylinderGeometry(.085,.07,.8,8),skin,0,-.42,0,hip)}else{add(new T.CylinderGeometry(.105,.085,.82,8),pants,0,-.42,0,hip)}
+add(new T.BoxGeometry(.27,.09,.13),o.shoe||'#33302c',.06,-.85,0,hip);legs.push(hip)}
+if(o.dress)add(new T.CylinderGeometry(.21,.42,.95,12),shirt,0,.72,0); // sari / long dress skirt
+if(o.lungi)add(new T.CylinderGeometry(.24,.27,.62,12),pants,0,.62,0);
+// torso, shoulders, neck, head with hair, eyes, nose
+const torso=add(new T.CylinderGeometry(.19,.24,.68,12),shirt,0,1.22,0);torso.scale.z=1.25;
+add(new T.SphereGeometry(.2,12,8),shirt,0,1.52,0).scale.set(.85,.55,1.35);
+add(new T.CylinderGeometry(.07,.08,.16,8),skin,0,1.62,0);
+add(new T.SphereGeometry(.165,16,12),skin,0,1.82,0).scale.set(.92,1.08,.95);
+for(const z of [-.06,.06])add(new T.SphereGeometry(.018,6,5),'#1c1410',.145,1.86,z);
+add(new T.ConeGeometry(.03,.09,6).rotateZ(-Math.PI/2),skin,.17,1.8,0);
+if(o.hijab){add(new T.SphereGeometry(.2,14,10),o.hijab,-.02,1.84,0).scale.set(.95,1.12,1);add(new T.CylinderGeometry(.2,.3,.5,12),o.hijab,-.03,1.42,0)}
+else{const hair=add(new T.SphereGeometry(.175,14,10),o.hair||'#191410',-.025,1.88,0);hair.scale.set(.95,.82,.98);
+if(o.longHair)add(new T.BoxGeometry(.12,.55,.3),o.hair||'#191410',-.17,1.55,0);
+if(o.beard)add(new T.SphereGeometry(.13,10,8),o.hair||'#191410',.07,1.7,0).scale.set(.8,.9,.9);
+if(o.cap){add(new T.SphereGeometry(.18,12,6,0,6.3,0,1.35),o.cap,0,1.9,0);add(new T.BoxGeometry(.24,.03,.2),o.cap,.2,1.92,0)}}
+// arms with shoulder pivots, hands
+const arms=[];for(const z of [-.27,.27]){const sh=new T.Group();sh.position.set(0,1.5,z);g.add(sh);
+add(new T.CylinderGeometry(.075,.06,.62,8),o.sleeve?shirt:skin,0,-.3,0,sh);add(new T.SphereGeometry(.065,8,6),skin,0,-.65,0,sh);arms.push(sh)}
+if(o.bag)add(new T.BoxGeometry(.16,.42,.34),o.bag,-.3,1.28,0); // backpack
+if(o.handbag){add(new T.BoxGeometry(.1,.3,.36),o.handbag,.05,.82,-.36)} 
+if(o.phone){arms[1].rotation.z=-2.25;add(new T.BoxGeometry(.03,.24,.13),'#14181c',.62,1.95,.27)}
+g.scale.setScalar(sc);g.userData={legs,arms};return g}
+const looks=[{shirt:'#c62f22',pants:'#26324a',cap:'#f0b323',bag:'#2d6fb0'},{shirt:'#e8a317',pants:'#3c5a3a',beard:1},{shirt:'#d94f7a',dress:1,hijab:'#7a4fa3',skin:'#9c6a44'},{shirt:'#2f9e8f',dress:1,longHair:1,skin:'#7a4a2e'},{shirt:'#f4f1e8',pants:'#7a4a2e',lungi:1,beard:1},{shirt:'#2d6fb0',pants:'#1e2a3a',cap:'#c62f22',bag:'#e0662a'},{shirt:'#7a4fa3',dress:1,hijab:'#f0b323',skin:'#8a5a3b'},{shirt:'#3c8a4a',pants:'#4a3a2a',skin:'#6e452a'},{shirt:'#f2762e',pants:'#26324a',cap:'#2f7d4f'},{shirt:'#e8e3d5',dress:1,longHair:1,skin:'#a8744c'}];
+function addPerson(x,z,ry,opt,walk){const q=person(opt);q.position.set(x,deckY(Math.max(-30,Math.min(30,x)))+.08,z);q.rotation.y=ry;br.add(q);
+PEOPLE.push({g:q,x,z,ry,walk,phase:Math.random()*6.28,...q.userData});return q}
+// walkers crossing the bridge both ways
+for(let n=0;n<9;n++)addPerson(-22+n*5.2,(n%2?.75:-.75),0,looks[n%looks.length],{c:-14+(n%4)*8,r:9+(n%3)*4,sp:.16+((n*37)%10)/90});
+// standing visitors: selfies, looking at the lake, a couple, a child holding a hand
+addPerson(-3,1.05,-1.35,{...looks[3],phone:1});addPerson(4.5,-1.05,1.5,{...looks[0],phone:1});
+addPerson(11,.95,-1.5,looks[6]);addPerson(11.7,.55,-1.4,looks[1]);
+addPerson(-12,-1,1.45,looks[4]);addPerson(-12.6,-.55,1.3,{shirt:'#f0b323',pants:'#c62f22',scale:.62,cap:'#2d6fb0'});
+addPerson(19,1,-1.45,looks[8]);addPerson(-19,-1,1.5,{...looks[2],phone:1});
+// people gathered on the end platforms
+for(let n=0;n<8;n++){const k=n<4?-1:1,x=k*39+((n%4)-1.5)*1.7,z=(n%2?2.1:-2.1);
+const q=person(looks[(n+3)%looks.length]);q.position.set(x,-.62,z);q.rotation.y=k>0?Math.PI+((n%3)-1)*.5:((n%3)-1)*.5;br.add(q);
+PEOPLE.push({g:q,x,z,ry:q.rotation.y,phase:n*1.7,...q.userData})}
+globalThis.peopleAnim=()=>{const t=wind.value;br.rotation.x=Math.sin(t*.7)*.004;
+for(const q of PEOPLE){if(q.walk){const ph=t*q.walk.sp*6.28+q.phase,xx=q.walk.c+Math.sin(ph)*q.walk.r;
+q.g.position.x=xx;q.g.position.y=deckY(xx)+.08+Math.abs(Math.sin(ph*7))*.05;
+q.g.rotation.y=Math.cos(ph)>=0?0:Math.PI;
+const sw=Math.sin(ph*7)*.55;q.legs[0].rotation.z=sw;q.legs[1].rotation.z=-sw;
+if(!q.g.children.some(c=>c.geometry&&c.geometry.type==='BoxGeometry'&&c.position.x>.5)){q.arms[0].rotation.z=-sw*.8;q.arms[1].rotation.z=sw*.8}}
+else{q.g.position.y+=(Math.sin(t*1.6+q.phase)*.012-(q.bob||0));q.bob=Math.sin(t*1.6+q.phase)*.012;
+q.g.rotation.y=q.ry+Math.sin(t*.5+q.phase)*.08}}};
 br.position.copy(p).addScaledVector(s,o*44);br.position.y=0;br.rotation.y=Math.atan2(dir(i).x,dir(i).z)+Math.PI/2;
 if(GEO&&MAP===0){const q=at3(22.6266,92.1902);br.position.set(q.x,0,q.z);br.rotation.y=Math.PI/2;br.scale.setScalar(1.3);tag('ঝুলন্ত ব্রিজ',q.x,19,q.z)}
 if(MAP!==1)scene.add(br)}
@@ -451,7 +529,7 @@ const d=dir(k),along=(x-P[k].x)*d.x+(z-P[k].z)*d.z;
 palong=along;plat=(x-P[k].x)*s.x+(z-P[k].z)*s.z;others(dt);if(run)bump(dt);
 if(Math.floor(prog/N)>lapSeen){lapSeen=Math.floor(prog/N);rings.forEach(r=>r.visible=true)}
 car.position.set(x,P[k].y+d.y*along+.1,z);car.rotation.set(-Math.asin(d.y)*Math.cos(h-Math.atan2(d.x,d.z))-ax*.003,h,-wa*v*.00002);
-wheels.forEach((w,i)=>{w.rotation.order="YXZ";w.rotation.x+=v*dt*2;if(i%2)w.rotation.y=-wa/135*.5});wn.offset.x+=dt*.05;wn.offset.y+=dt*.03;wind.value+=dt;for(const g of drops){const a=g.attributes.position;for(let i=0;i<a.count;i++){const p=(wind.value*.7+i*.618)%1,q=Math.sin(i*12.9);if(i%3===0){const f=face(q*3.5,1-p*p*.8);a.setXYZ(i,f[0],f[1],f[2]+1.8)}else a.setXYZ(i,q*(3.5+p*5),p*(1-p)*14*(.3+(i%7)/7)-.5,1+(i%5)*.5+p*4)}a.needsUpdate=true}
+wheels.forEach((w,i)=>{w.rotation.order="YXZ";w.rotation.x+=v*dt*2;if(i%2)w.rotation.y=-wa/135*.5});wn.offset.x+=dt*.05;wn.offset.y+=dt*.03;wind.value+=dt;if(globalThis.peopleAnim)peopleAnim();for(const g of drops){const a=g.attributes.position;for(let i=0;i<a.count;i++){const p=(wind.value*.7+i*.618)%1,q=Math.sin(i*12.9);if(i%3===0){const f=face(q*3.5,1-p*p*.8);a.setXYZ(i,f[0],f[1],f[2]+1.8)}else a.setXYZ(i,q*(3.5+p*5),p*(1-p)*14*(.3+(i%7)/7)-.5,1+(i%5)*.5+p*4)}a.needsUpdate=true}
 if(ac&&!roar){const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),o=b.getChannelData(0);for(let i=0;i<o.length;i++)o[i]=Math.random()*2-1;const src=ac.createBufferSource(),lp=ac.createBiquadFilter();src.buffer=b;src.loop=true;lp.frequency.value=900;roar=ac.createGain();src.connect(lp).connect(roar).connect(master);src.start()}
 if(roar)roar.gain.value=.3*Math.max(0,...FALLS.map(f=>1-Math.hypot(f.x-x,f.z-z)/120));spray.forEach((m,i)=>{const p=(wind.value*.8+i*.37)%1;m.scale.setScalar(2+p*5);m.position.y=m.userData.y+p*2.5-.5;m.material.opacity=.6*(1-p)});for(const m of clouds){m.position.x+=dt*.8;if(m.position.x>470)m.position.x=-470}
 for(const r of rings){r.rotation.y+=dt*3;if(run&&r.visible&&Math.hypot(r.position.x-x,r.position.z-z)<2.5){r.visible=false;got++;if(got%4===0){boost=2.5;beep([660,990],.3,'sine',.18)}else beep([880],.1,'sine',.08)}}
