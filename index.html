@@ -9,13 +9,13 @@
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;overflow:hidden;background:#9fc3dc;font-family:system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
 canvas{position:fixed;inset:0;display:block}
-#hud{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:12px;right:12px;display:flex;justify-content:space-between;font-weight:700;font-size:18px;text-shadow:0 1px 4px #000}
+#hud{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:12px;right:128px;display:flex;justify-content:space-between;font-weight:700;font-size:18px;text-shadow:0 1px 4px #000}
 button{font:inherit;color:#fff;background:#10251b88;border:1px solid #fff6;border-radius:50%;width:66px;height:66px;font-size:24px;touch-action:none}
 button.on{background:#e8a317}
 .pad{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:14px}
 #msg{position:fixed;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:flex-end;background:linear-gradient(#0000 40%,#08150de6);text-align:center;padding:16px}
 #msg h1{margin:0;font-size:52px;color:#ffc235;text-shadow:0 2px 0 #b9661a,0 4px 0 #7a3a10,0 8px 14px #000a}#msg p{margin:0}
-#snd{position:fixed;top:calc(82px + env(safe-area-inset-top,0px));right:12px;width:44px;height:36px;border-radius:10px;padding:0;font-size:18px}
+#snd{position:fixed;top:calc(170px + env(safe-area-inset-top,0px));right:8px;width:44px;height:36px;border-radius:10px;padding:0;font-size:18px}
 #acts{display:flex;gap:10px;justify-content:center}#resume{display:none;width:auto;height:auto;border-radius:10px;padding:12px 24px;background:#1a73e8}
 #cd{position:fixed;top:26%;width:100%;text-align:center;font-size:72px;font-weight:800;color:#ffc235;text-shadow:0 4px 0 #7a3a10;pointer-events:none}
 #go{width:auto;height:auto;border-radius:10px;padding:12px 30px;background:#c62f22}
@@ -24,9 +24,9 @@ button.on{background:#e8a317}
 button.pedal{width:56px;height:112px;padding:0;border-radius:12px;font-size:15px;text-shadow:0 1px 3px #000;background:repeating-linear-gradient(#2c2c2c 0 9px,#777 9px 12px)}
 #B{width:64px;height:80px}
 button.pedal.on{transform:scaleY(.9);filter:brightness(1.5)}
-#cam{position:fixed;top:calc(40px + env(safe-area-inset-top,0px));right:12px;width:auto;height:36px;border-radius:10px;padding:0 12px;font-size:14px}
+#cam{position:fixed;top:calc(128px + env(safe-area-inset-top,0px));right:8px;width:auto;height:36px;border-radius:10px;padding:0 12px;font-size:14px}
 #rot{position:fixed;top:calc(40px + env(safe-area-inset-top,0px));left:12px;width:auto;height:36px;border-radius:10px;padding:0 12px;font-size:14px}
-#mm{inset:auto;top:calc(80px + env(safe-area-inset-top,0px));left:calc(50% - 56px);width:112px;height:112px;border-radius:12px;border:2px solid #fff}
+#mm{inset:auto;top:calc(8px + env(safe-area-inset-top,0px));right:8px;width:112px;height:112px;border-radius:12px;border:2px solid #fff}
 #mapbtn{position:fixed;top:calc(82px + env(safe-area-inset-top,0px));left:12px;width:auto;height:36px;border-radius:10px;padding:0 12px;font-size:14px}
 #big{position:fixed;inset:0;display:none;background:#f2efe9}
 #big canvas{position:absolute;inset:0;width:100%;height:100%}
