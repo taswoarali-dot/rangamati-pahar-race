@@ -42,7 +42,7 @@ button.pedal.on{transform:scaleY(.9);filter:brightness(1.5)}
 </head>
 <body>
 <div id="hud"><span id="lap">রাঙামাটি → চট্টগ্রাম</span><span id="rank">🍌 ১০০%</span><span id="time">০.০ সে</span><span id="spd">০ কিমি/ঘ</span></div><div id="warn"></div>
-<div id="credits"><strong>Credits</strong><br>Pickup model: Pickup Truck by 00amza (CC BY) • Banana bunch model: Bananas for scale by Zoltanfood (CC BY) • Tree model: Low Poly Tree Scene Free by Nicholas-3D (CC BY) • Bird model: Bird Orange by Wen Yeh (CC BY-NC-SA) • Plane model: Mikoyan Gourevitch MiG 3 by helijah (Sketchfab Standard) • Cathedral model: Cathedral by patrix (CC BY-SA) • Mill model: The Mill by cotman sam (CC BY-NC) • Rival car models: Generic passenger car pack by Comrade1280 (CC BY) • Banana tree model: Banana Tree by Duznot (CC BY) • Pineapple model: Pineapple by vertexgrocer (CC BY)</div>
+<div id="credits"><strong>Credits</strong><br>Pickup model: Pickup Truck by 00amza (CC BY) • Banana crate model: Banana crate by Zacxophone (Sketchfab Standard) • Tree model: Low Poly Tree Scene Free by Nicholas-3D (CC BY) • Bird model: Bird Orange by Wen Yeh (CC BY-NC-SA) • Plane model: Mikoyan Gourevitch MiG 3 by helijah (Sketchfab Standard) • Cathedral model: Cathedral by patrix (CC BY-SA) • Mill model: The Mill by cotman sam (CC BY-NC) • Rival car models: Generic passenger car pack by Comrade1280 (CC BY) • Banana tree model: Banana Tree by Duznot (CC BY) • Pineapple model: Pineapple by vertexgrocer (CC BY)</div>
 <button id="creditsbtn" aria-expanded="true">Credits</button>
 <script>(()=>{const c=document.getElementById('credits'),b=document.getElementById('creditsbtn');let open=true;const show=v=>{open=v;c.classList.toggle('hide',!v);b.setAttribute('aria-expanded',String(v))};let timer=setTimeout(()=>show(false),3000);b.addEventListener('click',()=>{clearTimeout(timer);show(!open)})})();</script>
 <div id="wheel" aria-label="স্টিয়ারিং"><svg viewBox="0 0 100 100" width="100%" height="100%"><g fill="none" stroke="#161616"><circle cx="50" cy="50" r="43" stroke-width="12"/><path d="M8 50H92M50 50V92" stroke-width="9"/></g><circle cx="50" cy="50" r="49" fill="none" stroke="#fff8" stroke-width="1.5"/><circle cx="50" cy="50" r="17" fill="#2b2b2b" stroke="#ccc" stroke-width="2"/><text x="50" y="56" font-size="16" text-anchor="middle">📯</text><rect x="47" y="1" width="6" height="12" fill="#ffc235"/></svg></div>
@@ -625,43 +625,49 @@ let perch=new V(0,2.92,1.4); // bird perch point on the roof (procedural truck)
 // halka kore pickup.glb (427KB, texture 1024px) — body/windows/wheel alada
 // mesh, wheel pivot node-e bosano jate chakka ghore + samner gula steering-e
 // bake. Front +Z; lomba 5.29, chowra 1.91, cab chhad ~1.81, bed floor y .80,
-// rail top 1.16, bed z -2.75..-.74. Kola chora + anaros bed-e boshe.
+// rail top 1.16, bed z -2.75..-.74. Kola crate + anaros bed-e boshe.
 new T.GLTFLoader().load('pickup.glb',g=>{
  const m=g.scene;
  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
  [...car.children].forEach(o=>car.remove(o));wheels.length=0;car.add(m);
  perch.set(0,1.85,0); // cab roof
  m.traverse(o=>{if(/^wheel_/.test(o.name)){o.userData.steer=o.name[6]==='F';wheels.push(o)}});
- new T.GLTFLoader().load('banana_bunch.glb',bg=>{
+ // Kola crate (Sketchfab 'Banana crate' by Zacxophone, Sketchfab Standard):
+ // 262k-tri photogrammetry model halka kore banana_crate.glb (46k tri,
+ // 1.5MB), diagonal theke ghuiye soja kora. Map 1.90 lomba x 1.24 chowra x
+ // .50 ucha, base y=0, label side -Z. Sajano: niche 4ta crate lomba borabor
+ // (label dui pashe), upore majhkhane 1ta boro crate label pichone — mot
+ // 5 box, pyramid-er moto bed bhora.
+ new T.GLTFLoader().load('banana_crate.glb',bg=>{
   let mesh=null;bg.scene.traverse(o=>{if(o.isMesh&&!mesh)mesh=o});
-  if(!mesh){makeCargo();return}
-  // bunch model: y .06..221 (stem at top), x/z centred near (-.01,.01);
-  // scale ~6.4 makes a chora ~1.03 tall, ~0.58 wide
-  // ripe-yellow bunches (texture recolored offline), spaced + fanned outward
-  // and heaped only just above the rail, so each chora reads as bananas,
-  // not one green bush tower
-  const spots=[];
-  for(const bx of [-.5,0,.5])for(let r=0;r<3;r++)
-   spots.push([bx+(Math.random()-.5)*.1,.8,-2.42+r*.62+(Math.random()-.5)*.08]);
-  for(const bx of [-.26,.26])for(let r=0;r<2;r++)
-   spots.push([bx+(Math.random()-.5)*.08,1.16,-2.12+r*.62+(Math.random()-.5)*.08]); // second layer
-  const bmat=mesh.material.clone();
-  if(bmat.emissive)bmat.emissive.set('#2a1e00'); // slight warm lift in shade
-  const inst=new T.InstancedMesh(mesh.geometry,bmat,spots.length);
+  if(!mesh){const f=makeCargo();f.position.set(0,-.35,-.3);return}
+  const spots=[
+   [-.36,.80,-2.30,.55,.70,.55,1.5708],[.36,.80,-2.30,.55,.70,.55,-1.5708],
+   [-.36,.80,-1.25,.55,.70,.55,-1.5708],[.36,.80,-1.25,.55,.70,.55,1.5708],
+   [0,1.13,-1.78,.80,.70,.80,-.05]];
+  const cmat=mesh.material.clone();
+  if(cmat.emissive)cmat.emissive.set('#1c1206'); // slight warm lift in shade
+  const inst=new T.InstancedMesh(mesh.geometry,cmat,spots.length);
+  // cardboard core inside each crate: photogrammetry holes diye bhetor
+  // dekha jabe na, box solid lagbe
+  const coreGeo=new T.BoxGeometry(1.78,.16,1.12);coreGeo.translate(0,.08,0);
+  const core=new T.InstancedMesh(coreGeo,mat('#5d4630',{shininess:5}),spots.length);
   const M=new T.Matrix4(),Q=new T.Quaternion(),E=new T.Euler(),Pv=new V(),Sv=new V();
-  spots.forEach((sp,i)=>{const sc=5.1+Math.random()*.5;
-   E.set((Math.random()-.5)*.5,Math.random()*6.283,(sp[0]<0?-.28:sp[0]>0?.28:0)+(Math.random()-.5)*.3);Q.setFromEuler(E);
-   Pv.set(sp[0]+.01*sc,sp[1]-.06*sc,sp[2]-.01*sc);Sv.setScalar(sc);
-   M.compose(Pv,Q,Sv);inst.setMatrixAt(i,M)});
+  spots.forEach((sp,i)=>{
+   E.set(0,sp[6],0);Q.setFromEuler(E);
+   Pv.set(sp[0],sp[1],sp[2]);Sv.set(sp[3],sp[4],sp[5]);
+   M.compose(Pv,Q,Sv);inst.setMatrixAt(i,M);core.setMatrixAt(i,M)});
   inst.castShadow=true;inst.receiveShadow=true;car.add(inst);
- },undefined,e=>{console.warn('Banana GLB load failed, crate cargo instead',e);makeCargo()});
+  core.castShadow=true;core.receiveShadow=true;car.add(core);
+ },undefined,e=>{console.warn('Banana crate GLB load failed, procedural cargo instead',e);
+  const f=makeCargo();f.position.set(0,-.35,-.3)});
  // kichu anaros (Sketchfab 'Pineapple' by vertexgrocer, CC BY, halka kora
- // offline): kola-r upore dariye, crown upore. Model Z-up: lomba z -.094
+ // offline): crate-er pashe dariye, crown upore. Model Z-up: lomba z -.094
  // (gora) theke .232 (crown-er matha), diameter .13; rotX-90 kore base y=0,
  // scale ~1.7 => ~.55 ucha, .22 chowra.
  new T.GLTFLoader().load('pineapple.glb',pg=>{
   const meshes=[];pg.scene.traverse(o=>{if(o.isMesh)meshes.push(o)});
-  const spots=[[-.58,-2.5],[.56,-2.3],[-.12,-2.1],[.58,-1.72],[-.56,-1.5],[.1,-1.28],[-.5,-1.02],[.54,-.92]];
+  const spots=[[-.55,-2.55],[.55,-2.55],[-.55,-1.0],[.55,-1.0]];
   const M=new T.Matrix4(),Q=new T.Quaternion(),E=new T.Euler(),Pv=new V(),Sv=new V();
   for(const mesh of meshes){
    const geo=mesh.geometry.clone();
@@ -670,7 +676,7 @@ new T.GLTFLoader().load('pickup.glb',g=>{
    const inst=new T.InstancedMesh(geo,mesh.material,spots.length);
    spots.forEach((sp,i)=>{const sc=1.55+Math.random()*.35;
     E.set((Math.random()-.5)*.45,Math.random()*6.283,(Math.random()-.5)*.45);Q.setFromEuler(E);
-    Pv.set(sp[0],1.24,sp[1]);Sv.setScalar(sc);
+    Pv.set(sp[0],1.13,sp[1]);Sv.setScalar(sc);
     M.compose(Pv,Q,Sv);inst.setMatrixAt(i,M)});
    inst.castShadow=true;inst.receiveShadow=true;car.add(inst)}
  },undefined,e=>console.warn('Pineapple GLB load failed',e));
