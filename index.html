@@ -33,10 +33,12 @@ button.pedal.on{transform:scaleY(.9);filter:brightness(1.5)}
 #bigbar{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 #bigbar>*{font-size:14px;width:auto;height:auto;border-radius:20px;padding:9px 16px;background:#1a73e8;color:#fff;border:0;text-decoration:none;box-shadow:0 1px 5px #0006}
 #maps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}button.m{width:auto;height:auto;border-radius:10px;padding:8px 12px;font-size:15px}
+#credits{position:fixed;left:3px;bottom:calc(150px + env(safe-area-inset-bottom,0px));width:148px;font-size:6px;line-height:1.25;text-align:left;color:#fff;opacity:.5;text-shadow:0 1px 2px #000;z-index:4;pointer-events:none}
 </style>
 </head>
 <body>
 <div id="hud"><span id="lap">ল্যাপ ১/৩</span><span id="rank"></span><span id="time">০.০ সে</span><span id="spd">০ কিমি/ঘ</span></div>
+<div id="credits">Car model: Car Scene by toivo (CC BY) • Tree model: Low Poly Tree Scene Free by Nicholas-3D (CC BY) • Bird model: Bird Orange by Wen Yeh (CC BY-NC-SA) • Plane model: Mikoyan Gourevitch MiG 3 by helijah (Sketchfab Standard) • Cathedral model: Cathedral by patrix (CC BY-SA) • Mill model: The Mill by cotman sam (CC BY-NC) • Rival car models: Generic passenger car pack by Comrade1280 (CC BY)</div>
 <div id="wheel" aria-label="স্টিয়ারিং"><svg viewBox="0 0 100 100" width="100%" height="100%"><g fill="none" stroke="#161616"><circle cx="50" cy="50" r="43" stroke-width="12"/><path d="M8 50H92M50 50V92" stroke-width="9"/></g><circle cx="50" cy="50" r="49" fill="none" stroke="#fff8" stroke-width="1.5"/><circle cx="50" cy="50" r="17" fill="#2b2b2b" stroke="#ccc" stroke-width="2"/><text x="50" y="56" font-size="16" text-anchor="middle">📯</text><rect x="47" y="1" width="6" height="12" fill="#ffc235"/></svg></div>
 <div class="pad" style="right:12px;gap:10px;align-items:flex-end"><button id="gear" aria-label="গিয়ার">D</button><button id="B" class="pedal">ব্রেক</button><button id="G" class="pedal">গ্যাস</button></div>
 <button id="cam">ক্যামেরা: পেছন</button>
@@ -521,7 +523,6 @@ new T.GLTFLoader().load('car_scene.glb',g=>{
  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
  const wrap=new T.Group();m.position.x=-42;wrap.add(m);wrap.rotation.y=Math.PI/2;wrap.scale.setScalar(.0158);
  [...car.children].forEach(o=>car.remove(o));wheels.length=0;car.add(wrap);perch.set(0,2.32,-.3); // GLB vintage car roof
- const cr=document.createElement('div');cr.textContent='Car model: Car Scene by toivo (CC BY)';cr.style.cssText='position:fixed;right:8px;bottom:4px;font-size:10px;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;z-index:5';document.body.appendChild(cr);
 },undefined,e=>console.warn('GLB load failed, keeping procedural car',e));
 // Real GLB trees (Sketchfab 'Low Poly Tree Scene Free' by Nicholas-3D, CC Attribution):
 // grove pruned to bark+leaves only, individual trees planted beside the road
@@ -557,7 +558,6 @@ new T.GLTFLoader().load('tree_scene.glb',g=>{
   const tree=new T.Group();tree.add(tp.inner.clone());
   tree.position.set(p.x,y-.25,p.z);tree.rotation.y=Math.random()*6.283;
   tree.scale.setScalar(sc);scene.add(tree);placed++}
- const cr=document.createElement('div');cr.textContent='Tree model: Low Poly Tree Scene Free by Nicholas-3D (CC BY)';cr.style.cssText='position:fixed;right:8px;bottom:16px;font-size:10px;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;z-index:5';document.body.appendChild(cr);
 },undefined,e=>console.warn('Tree GLB load failed, keeping procedural trees',e));
 // Bird (Sketchfab 'Bird Orange' by Wen Yeh, CC BY-NC-SA): flies in and perches
 // on the car roof when the car is slow, flies off when it speeds up.
@@ -574,7 +574,6 @@ new T.GLTFLoader().load('bird_orange.glb',g=>{
  bird.rotation.order='YXZ';bird.visible=false;scene.add(bird);
  if(g.animations&&g.animations.length){birdMix=new T.AnimationMixer(m);
   birdMix.clipAction(g.animations[0]).play()}
- const cr=document.createElement('div');cr.textContent='Bird model: Bird Orange by Wen Yeh (CC BY-NC-SA)';cr.style.cssText='position:fixed;right:8px;bottom:28px;font-size:10px;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;z-index:5';document.body.appendChild(cr);
 },undefined,e=>console.warn('Bird GLB load failed, no bird',e));
 function birdFlyOff(){birdState='off';birdT=0;
  const side=Math.random()<.5?-1:1;
@@ -631,7 +630,6 @@ new T.GLTFLoader().load('plane_mig3.glb',g=>{
   new T.MeshBasicMaterial({color:'#dfe8ee',transparent:true,opacity:.16,side:T.DoubleSide,depthWrite:false,fog:false}));
  disc.position.set(0,.45,4.25);plane.add(disc); // blurred propeller disc at the nose
  plane.scale.setScalar(1.7);plane.rotation.order='YXZ';plane.visible=false;scene.add(plane);
- const cr=document.createElement('div');cr.textContent='Plane model: Mikoyan Gourevitch MiG 3 by helijah (Sketchfab Standard)';cr.style.cssText='position:fixed;right:8px;bottom:40px;font-size:10px;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;z-index:5';document.body.appendChild(cr);
 },undefined,e=>console.warn('Plane GLB load failed, no plane',e));
 // Cathedral (Sketchfab 'Cathedral' by patrix, CC BY-SA): big landmark on a
 // hilltop beside the road. Original was 84 MB / 1M triangles, Z-up, with a
@@ -674,7 +672,6 @@ new T.GLTFLoader().load('cathedral.glb',g=>{
    dummy.scale.setScalar(0);dummy.updateMatrix();forest.setMatrixAt(i,dummy.matrix)}}
  forest.instanceMatrix.needsUpdate=true;
  tag('ক্যাথেড্রাল',best.x,best.y+33,best.z);
- const cr=document.createElement('div');cr.textContent='Cathedral model: Cathedral by patrix (CC BY-SA)';cr.style.cssText='position:fixed;right:8px;bottom:52px;font-size:10px;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;z-index:5';document.body.appendChild(cr);
 },undefined,e=>console.warn('Cathedral GLB load failed, no cathedral',e));
 // Mill (Sketchfab 'The Mill' by cotman sam, CC BY-NC): one copy on every
 // water patch (each LAKES lake; on Sajek, which has no lake patches, four
@@ -717,7 +714,6 @@ new T.GLTFLoader().load('mill.glb',g=>{
   const np=roadDist(s.x,s.z).np;
   grp.rotation.y=Math.atan2(np.z-s.z,-(np.x-s.x))+(i%2?.18:-.18); // pier toward road
   scene.add(grp)});
- const cr=document.createElement('div');cr.textContent='Mill model: The Mill by cotman sam (CC BY-NC)';cr.style.cssText='position:fixed;right:8px;bottom:76px;font-size:10px;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;z-index:5';document.body.appendChild(cr);
 },undefined,e=>console.warn('Mill GLB load failed, no mills',e));
 let planeOsc=null,planeOsc2=null,planeVol=null,planeNoise=null;
 function planeAudio(){if(!ac||planeOsc)return;try{
@@ -875,7 +871,6 @@ new T.GLTFLoader().load('car_pack.glb',g=>{
   const wrap=new T.Group();wrap.rotation.x=-Math.PI/2;wrap.scale.setScalar(sc);
   wrap.add(inner);
   [...r.g.children].forEach(o=>r.g.remove(o));r.g.add(wrap);seat(r)});
- const cr=document.createElement('div');cr.textContent='Rival car models: Generic passenger car pack by Comrade1280 (CC BY)';cr.style.cssText='position:fixed;right:8px;bottom:64px;font-size:10px;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;z-index:5';document.body.appendChild(cr);
 },undefined,e=>console.warn('Car pack GLB load failed, keeping procedural rivals',e));
 function others(dt){const me={s:idx*SEG+palong,lat:plat,w:1.15,l:2.3,dirn:1},mine=prog*SEG+palong;
 for(const t of TRAFFIC){t.s+=t.sp*t.dirn*dt;t.hit=Math.max(0,t.hit-dt);seat(t)}
