@@ -42,7 +42,7 @@ button.pedal.on{transform:scaleY(.9);filter:brightness(1.5)}
 </head>
 <body>
 <div id="hud"><span id="lap">রাঙামাটি → চট্টগ্রাম</span><span id="rank">🍌 ১০০%</span><span id="time">০.০ সে</span><span id="spd">০ কিমি/ঘ</span></div><div id="warn"></div>
-<div id="credits"><strong>Credits</strong><br>Truck model: Ural Truck Diorama Low Poly by thcyrax (CC BY) • Banana bunch model: Bananas for scale by Zoltanfood (CC BY) • Tree model: Low Poly Tree Scene Free by Nicholas-3D (CC BY) • Bird model: Bird Orange by Wen Yeh (CC BY-NC-SA) • Plane model: Mikoyan Gourevitch MiG 3 by helijah (Sketchfab Standard) • Cathedral model: Cathedral by patrix (CC BY-SA) • Mill model: The Mill by cotman sam (CC BY-NC) • Rival car models: Generic passenger car pack by Comrade1280 (CC BY) • Banana tree model: Banana Tree by Duznot (CC BY) • Pineapple model: Pineapple by vertexgrocer (CC BY)</div>
+<div id="credits"><strong>Credits</strong><br>Pickup model: Pickup Truck by 00amza (CC BY) • Banana bunch model: Bananas for scale by Zoltanfood (CC BY) • Tree model: Low Poly Tree Scene Free by Nicholas-3D (CC BY) • Bird model: Bird Orange by Wen Yeh (CC BY-NC-SA) • Plane model: Mikoyan Gourevitch MiG 3 by helijah (Sketchfab Standard) • Cathedral model: Cathedral by patrix (CC BY-SA) • Mill model: The Mill by cotman sam (CC BY-NC) • Rival car models: Generic passenger car pack by Comrade1280 (CC BY) • Banana tree model: Banana Tree by Duznot (CC BY) • Pineapple model: Pineapple by vertexgrocer (CC BY)</div>
 <button id="creditsbtn" aria-expanded="true">Credits</button>
 <script>(()=>{const c=document.getElementById('credits'),b=document.getElementById('creditsbtn');let open=true;const show=v=>{open=v;c.classList.toggle('hide',!v);b.setAttribute('aria-expanded',String(v))};let timer=setTimeout(()=>show(false),3000);b.addEventListener('click',()=>{clearTimeout(timer);show(!open)})})();</script>
 <div id="wheel" aria-label="স্টিয়ারিং"><svg viewBox="0 0 100 100" width="100%" height="100%"><g fill="none" stroke="#161616"><circle cx="50" cy="50" r="43" stroke-width="12"/><path d="M8 50H92M50 50V92" stroke-width="9"/></g><circle cx="50" cy="50" r="49" fill="none" stroke="#fff8" stroke-width="1.5"/><circle cx="50" cy="50" r="17" fill="#2b2b2b" stroke="#ccc" stroke-width="2"/><text x="50" y="56" font-size="16" text-anchor="middle">📯</text><rect x="47" y="1" width="6" height="12" fill="#ffc235"/></svg></div>
@@ -621,69 +621,17 @@ function makeCargo(){const g=new T.Group();
  car.add(g);return g}
 makeCargo();
 let perch=new V(0,2.92,1.4); // bird perch point on the roof (procedural truck)
-// Ural truck (Sketchfab 'Ural Truck Diorama Low Poly' by thcyrax, CC BY):
-// diorama scenery (ground + trees) pruned offline into truck.glb. Front is +Z;
-// at scale 7 the truck is 5.3 long, 2.06 wide, cab roof 1.9, open bed
-// z -2.65..0.24, floor y~1.0, rail top 1.8. Banana bunches (Sketchfab
-// 'Bananas for scale' by Zoltanfood, CC BY, decimated offline) are instanced
-// standing in the bed, two layers, so the box is full of kola chora.
-new T.GLTFLoader().load('truck.glb',g=>{
+// Pickup truck (Sketchfab 'Pickup Truck' by 00amza, CC BY): 13MB original
+// halka kore pickup.glb (427KB, texture 1024px) — body/windows/wheel alada
+// mesh, wheel pivot node-e bosano jate chakka ghore + samner gula steering-e
+// bake. Front +Z; lomba 5.29, chowra 1.91, cab chhad ~1.81, bed floor y .80,
+// rail top 1.16, bed z -2.75..-.74. Kola chora + anaros bed-e boshe.
+new T.GLTFLoader().load('pickup.glb',g=>{
  const m=g.scene;
  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
- m.scale.setScalar(7);
  [...car.children].forEach(o=>car.remove(o));wheels.length=0;car.add(m);
- perch.set(0,1.94,1.35); // cab roof
- // Spin the GLB wheels (model units below; m is scaled x7). The front pair
- // are separate meshes modelled already steered ~27deg, so un-steer them
- // and let the steering input yaw them. The rear four are merged with the
- // axles into one mesh, so split its triangles by position into 4 wheel
- // pivots + the static axle remainder. Spare wheel behind cab stays put.
- const bakeGeo=o=>{o.updateMatrix();const g=o.geometry.clone();g.applyMatrix4(o.matrix);g.computeBoundingBox();return g};
- m.children.slice().forEach(o=>{
-  if(!o.isMesh)return;
-  const g=bakeGeo(o),sz=g.boundingBox.getSize(new V()),ct=g.boundingBox.getCenter(new V());
-  if(sz.y>.11&&sz.y<.15&&sz.z<.17&&ct.y>.04&&ct.y<.08&&ct.z>.17&&Math.abs(ct.x)>.07){
-   // front wheel: diameter .129, centre y .062, z .251, |x| .105
-   const e=o.matrix.elements;
-   g.translate(-ct.x,-ct.y,-ct.z);g.rotateY(Math.atan2(e[2],e[0])); // undo baked steer, axle -> +X
-   const pivot=new T.Group();pivot.position.copy(ct);pivot.userData.steer=true;
-   const wm=new T.Mesh(g,o.material);wm.castShadow=true;wm.receiveShadow=true;
-   pivot.add(wm);m.remove(o);m.add(pivot);wheels.push(pivot);
-  }else if(sz.z>.5&&sz.y>.11&&sz.y<.15){
-   // merged rear wheels + axles: wheel centres x +-0.09, y .0616,
-   // z -.112 / -.254 (measured from tread extremes); triangles near the
-   // centre line stay static (axles)
-   const pos=g.attributes.position,idx=g.index?g.index.array:null;
-   const centers=[[-.09,-.112],[.09,-.112],[-.09,-.254],[.09,-.254]];
-   const buckets=[[],[],[],[],[]];
-   for(let t=0;t<(idx?idx.length:pos.count)/3;t++){
-    let cx=0,cz=0;const vs=[];
-    for(let k=0;k<3;k++){const vi=idx?idx[t*3+k]:t*3+k;vs.push(vi);cx+=pos.getX(vi);cz+=pos.getZ(vi)}
-    cx/=3;cz/=3;
-    let b=4;
-    if(cz<-.043&&Math.abs(cx)>.043)b=(cz<-.183?2:0)+(cx>0?1:0);
-    buckets[b].push(...vs);
-   }
-   const build=(list,center)=>{
-    if(!list.length)return null;
-    const ng=new T.BufferGeometry();
-    for(const name in g.attributes){
-     const at=g.attributes[name],arr=new at.array.constructor(list.length*at.itemSize);
-     list.forEach((vi,i)=>{for(let k=0;k<at.itemSize;k++)arr[i*at.itemSize+k]=at.array[vi*at.itemSize+k]});
-     ng.setAttribute(name,new T.BufferAttribute(arr,at.itemSize));
-    }
-    if(center)ng.translate(-center[0],-.0616,-center[1]);
-    const mesh=new T.Mesh(ng,o.material);mesh.castShadow=true;mesh.receiveShadow=true;return mesh;
-   };
-   const rest=build(buckets[4],null);if(rest)m.add(rest);
-   centers.forEach((c,i)=>{
-    const wm=build(buckets[i],c);if(!wm)return;
-    const pivot=new T.Group();pivot.position.set(c[0],.0616,c[1]);pivot.userData.steer=false;
-    pivot.add(wm);m.add(pivot);wheels.push(pivot);
-   });
-   m.remove(o);
-  }
- });
+ perch.set(0,1.85,0); // cab roof
+ m.traverse(o=>{if(/^wheel_/.test(o.name)){o.userData.steer=o.name[6]==='F';wheels.push(o)}});
  new T.GLTFLoader().load('banana_bunch.glb',bg=>{
   let mesh=null;bg.scene.traverse(o=>{if(o.isMesh&&!mesh)mesh=o});
   if(!mesh){makeCargo();return}
@@ -693,15 +641,15 @@ new T.GLTFLoader().load('truck.glb',g=>{
   // and heaped only just above the rail, so each chora reads as bananas,
   // not one green bush tower
   const spots=[];
-  for(const bx of [-.55,0,.55])for(let r=0;r<4;r++)
-   spots.push([bx+(Math.random()-.5)*.1,.98,-2.3+r*.68+(Math.random()-.5)*.08]);
-  for(const bx of [-.28,.28])for(let r=0;r<3;r++)
-   spots.push([bx+(Math.random()-.5)*.08,1.38,-1.96+r*.68+(Math.random()-.5)*.08]); // second layer
+  for(const bx of [-.5,0,.5])for(let r=0;r<3;r++)
+   spots.push([bx+(Math.random()-.5)*.1,.8,-2.42+r*.62+(Math.random()-.5)*.08]);
+  for(const bx of [-.26,.26])for(let r=0;r<2;r++)
+   spots.push([bx+(Math.random()-.5)*.08,1.16,-2.12+r*.62+(Math.random()-.5)*.08]); // second layer
   const bmat=mesh.material.clone();
   if(bmat.emissive)bmat.emissive.set('#2a1e00'); // slight warm lift in shade
   const inst=new T.InstancedMesh(mesh.geometry,bmat,spots.length);
   const M=new T.Matrix4(),Q=new T.Quaternion(),E=new T.Euler(),Pv=new V(),Sv=new V();
-  spots.forEach((sp,i)=>{const sc=6.1+Math.random()*.6;
+  spots.forEach((sp,i)=>{const sc=5.1+Math.random()*.5;
    E.set((Math.random()-.5)*.5,Math.random()*6.283,(sp[0]<0?-.28:sp[0]>0?.28:0)+(Math.random()-.5)*.3);Q.setFromEuler(E);
    Pv.set(sp[0]+.01*sc,sp[1]-.06*sc,sp[2]-.01*sc);Sv.setScalar(sc);
    M.compose(Pv,Q,Sv);inst.setMatrixAt(i,M)});
@@ -713,7 +661,7 @@ new T.GLTFLoader().load('truck.glb',g=>{
  // scale ~1.7 => ~.55 ucha, .22 chowra.
  new T.GLTFLoader().load('pineapple.glb',pg=>{
   const meshes=[];pg.scene.traverse(o=>{if(o.isMesh)meshes.push(o)});
-  const spots=[[-.62,-2.25],[.6,-2.05],[-.15,-1.85],[.62,-1.4],[-.6,-1.2],[.12,-.95],[-.55,-.55],[.58,-.35]];
+  const spots=[[-.58,-2.5],[.56,-2.3],[-.12,-2.1],[.58,-1.72],[-.56,-1.5],[.1,-1.28],[-.5,-1.02],[.54,-.92]];
   const M=new T.Matrix4(),Q=new T.Quaternion(),E=new T.Euler(),Pv=new V(),Sv=new V();
   for(const mesh of meshes){
    const geo=mesh.geometry.clone();
@@ -722,11 +670,11 @@ new T.GLTFLoader().load('truck.glb',g=>{
    const inst=new T.InstancedMesh(geo,mesh.material,spots.length);
    spots.forEach((sp,i)=>{const sc=1.55+Math.random()*.35;
     E.set((Math.random()-.5)*.45,Math.random()*6.283,(Math.random()-.5)*.45);Q.setFromEuler(E);
-    Pv.set(sp[0],1.52,sp[1]);Sv.setScalar(sc);
+    Pv.set(sp[0],1.24,sp[1]);Sv.setScalar(sc);
     M.compose(Pv,Q,Sv);inst.setMatrixAt(i,M)});
    inst.castShadow=true;inst.receiveShadow=true;car.add(inst)}
  },undefined,e=>console.warn('Pineapple GLB load failed',e));
-},undefined,e=>console.warn('Truck GLB load failed, keeping procedural truck',e));
+},undefined,e=>console.warn('Pickup GLB load failed, keeping procedural truck',e));
 // Real GLB trees (Sketchfab 'Low Poly Tree Scene Free' by Nicholas-3D, CC Attribution):
 // grove pruned to bark+leaves only, individual trees planted beside the road
 new T.GLTFLoader().load('tree_scene.glb',g=>{
@@ -1314,7 +1262,7 @@ head.intensity=lampOn*2.7;
 head.position.set(x+fx*2.2,car.position.y+1.05,z+fz*2.2);
 head.target.position.set(x+fx*27,car.position.y-.6,z+fz*27);
 lampGlow.forEach(sp=>{sp.material.opacity=lampOn*.85;
-sp.position.set(x+fx*2.72+cx*sp.userData.o,car.position.y+.74,z+fz*2.72+cz*sp.userData.o)})}
+sp.position.set(x+fx*2.42+cx*sp.userData.o*1.2,car.position.y+.92,z+fz*2.42+cz*sp.userData.o*1.2)})}
 rain.visible=envWet>.04;
 if(rain.visible){rain.position.set(cam.position.x,cam.position.y-4,cam.position.z);
 const fall=(27+envWet*13)*dt,drift=envWet*5*dt;
