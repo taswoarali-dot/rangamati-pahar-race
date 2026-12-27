@@ -638,16 +638,20 @@ new T.GLTFLoader().load('truck.glb',g=>{
   if(!mesh){makeCargo();return}
   // bunch model: y .06..221 (stem at top), x/z centred near (-.01,.01);
   // scale ~6.4 makes a chora ~1.03 tall, ~0.58 wide
+  // ripe-yellow bunches (texture recolored offline), spaced + fanned outward
+  // and heaped only just above the rail, so each chora reads as bananas,
+  // not one green bush tower
   const spots=[];
-  for(const bx of [-.52,0,.52])for(let r=0;r<4;r++)
-   spots.push([bx+(Math.random()-.5)*.12,1.12,-2.28+r*.66+(Math.random()-.5)*.1]);
-  for(const bx of [-.27,.27])for(let r=0;r<3;r++)
-   spots.push([bx+(Math.random()-.5)*.1,1.68,-1.95+r*.66+(Math.random()-.5)*.1]); // second layer, heaped
-  for(let r=0;r<3;r++)spots.push([(Math.random()-.5)*.14,1.92,-1.95+r*.66]); // top of the heap
-  const inst=new T.InstancedMesh(mesh.geometry,mesh.material,spots.length);
+  for(const bx of [-.55,0,.55])for(let r=0;r<4;r++)
+   spots.push([bx+(Math.random()-.5)*.1,.98,-2.3+r*.68+(Math.random()-.5)*.08]);
+  for(const bx of [-.28,.28])for(let r=0;r<3;r++)
+   spots.push([bx+(Math.random()-.5)*.08,1.38,-1.96+r*.68+(Math.random()-.5)*.08]); // second layer
+  const bmat=mesh.material.clone();
+  if(bmat.emissive)bmat.emissive.set('#2a1e00'); // slight warm lift in shade
+  const inst=new T.InstancedMesh(mesh.geometry,bmat,spots.length);
   const M=new T.Matrix4(),Q=new T.Quaternion(),E=new T.Euler(),Pv=new V(),Sv=new V();
-  spots.forEach((sp,i)=>{const sc=6.6+Math.random()*.8;
-   E.set((Math.random()-.5)*.22,Math.random()*6.283,(Math.random()-.5)*.22);Q.setFromEuler(E);
+  spots.forEach((sp,i)=>{const sc=6.1+Math.random()*.6;
+   E.set((Math.random()-.5)*.5,Math.random()*6.283,(sp[0]<0?-.28:sp[0]>0?.28:0)+(Math.random()-.5)*.3);Q.setFromEuler(E);
    Pv.set(sp[0]+.01*sc,sp[1]-.06*sc,sp[2]-.01*sc);Sv.setScalar(sc);
    M.compose(Pv,Q,Sv);inst.setMatrixAt(i,M)});
   inst.castShadow=true;inst.receiveShadow=true;car.add(inst);
