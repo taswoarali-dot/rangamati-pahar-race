@@ -676,6 +676,49 @@ new T.GLTFLoader().load('cathedral.glb',g=>{
  tag('ক্যাথেড্রাল',best.x,best.y+33,best.z);
  const cr=document.createElement('div');cr.textContent='Cathedral model: Cathedral by patrix (CC BY-SA)';cr.style.cssText='position:fixed;right:8px;bottom:52px;font-size:10px;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;z-index:5';document.body.appendChild(cr);
 },undefined,e=>console.warn('Cathedral GLB load failed, no cathedral',e));
+// Mill (Sketchfab 'The Mill' by cotman sam, CC BY-NC): one copy on every
+// water patch (each LAKES lake; on Sajek, which has no lake patches, four
+// open-water spots beside the road). The model's own water plane sits at
+// y=-.44 and is hidden so the island sits in the game water (y=-3); the
+// pier is on local -X and is turned toward the road.
+new T.GLTFLoader().load('mill.glb',g=>{
+ const roadDist=(x,z)=>{let d=1e9,np=P[0];for(const p of P){const q=(p.x-x)**2+(p.z-z)**2;if(q<d){d=q;np=p}}return{d:Math.sqrt(d),np}};
+ const spots=[];
+ if(LAKES.length)for(const l of LAKES){
+  let best=null;
+  for(let dx=-l.r*.72;dx<=l.r*.72;dx+=4)for(let dz=-l.r*.72;dz<=l.r*.72;dz+=4){
+   const dc=Math.hypot(dx,dz);if(dc>l.r*.72)continue;
+   const x=l.x+dx,z=l.z+dz;
+   if(ground(x,z)>-5.5)continue; // must be open water, not the shore
+   const rd=roadDist(x,z);if(rd.d<24)continue; // island clear of the road
+   if(GEO&&MAP===0){const q=at3(22.6266,92.1902); // suspension bridge deck segment
+    const cz=Math.max(q.z-47,Math.min(q.z+47,z));
+    if(Math.hypot(x-q.x,z-cz)<20)continue}
+   const score=Math.min(rd.d,55)-dc*.45;
+   if(!best||score>best.score)best={x,z,score}}
+  spots.push(best?{x:best.x,z:best.z,r:l.r}:{x:l.x,z:l.z,r:l.r})}
+ else{ // Sajek: no lake patches, find open water beside the road
+  const cand=[];
+  for(let x=-300;x<=300;x+=10)for(let z=-300;z<=300;z+=10){
+   if(ground(x,z)>-7)continue;
+   const rd=roadDist(x,z);if(rd.d>30&&rd.d<95)cand.push({x,z,d:rd.d})}
+  while(spots.length<4&&cand.length){
+   let bi=0,bs=-1e9;
+   cand.forEach((c,i)=>{const md=spots.length?Math.min(...spots.map(s=>Math.hypot(c.x-s.x,c.z-s.z))):120;
+    const sc=Math.min(md,120)-Math.abs(c.d-55)*.3;if(sc>bs){bs=sc;bi=i}});
+   const c=cand.splice(bi,1)[0];spots.push({x:c.x,z:c.z,r:36})}}
+ spots.forEach((s,i)=>{
+  const m=g.scene.clone(true);
+  const w=m.getObjectByName('m_Water');if(w)w.visible=false;
+  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+  const sc=Math.max(2.2,Math.min(3.4,s.r/13));
+  const grp=new T.Group();grp.add(m);grp.scale.setScalar(sc);
+  grp.position.set(s.x,-3+.44*sc+.02,s.z); // model waterline on game water
+  const np=roadDist(s.x,s.z).np;
+  grp.rotation.y=Math.atan2(np.z-s.z,-(np.x-s.x))+(i%2?.18:-.18); // pier toward road
+  scene.add(grp)});
+ const cr=document.createElement('div');cr.textContent='Mill model: The Mill by cotman sam (CC BY-NC)';cr.style.cssText='position:fixed;right:8px;bottom:76px;font-size:10px;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;z-index:5';document.body.appendChild(cr);
+},undefined,e=>console.warn('Mill GLB load failed, no mills',e));
 let planeOsc=null,planeOsc2=null,planeVol=null,planeNoise=null;
 function planeAudio(){if(!ac||planeOsc)return;try{
  planeVol=ac.createGain();planeVol.gain.value=0;
