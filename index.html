@@ -42,7 +42,7 @@ button.pedal.on{transform:scaleY(.9);filter:brightness(1.5)}
 </head>
 <body>
 <div id="hud"><span id="lap">রাঙামাটি → চট্টগ্রাম</span><span id="rank">🍌 ১০০%</span><span id="time">০.০ সে</span><span id="spd">০ কিমি/ঘ</span></div><div id="warn"></div>
-<div id="credits"><strong>Credits</strong><br>Pickup model: Pickup Truck by 00amza (CC BY) • Banana crate model: Banana crate by Zacxophone (Sketchfab Standard) • Tree model: Low Poly Tree Scene Free by Nicholas-3D (CC BY) • Bird model: Bird Orange by Wen Yeh (CC BY-NC-SA) • Plane model: Mikoyan Gourevitch MiG 3 by helijah (Sketchfab Standard) • Cathedral model: Cathedral by patrix (CC BY-SA) • Mill model: The Mill by cotman sam (CC BY-NC) • Rival car models: Generic passenger car pack by Comrade1280 (CC BY) • Banana tree model: Banana Tree by Duznot (CC BY) • Pineapple model: Pineapple by vertexgrocer (CC BY)</div>
+<div id="credits"><strong>Credits</strong><br>Pickup model: Pickup Truck by 00amza (CC BY) • Banana crate model: Banana crate by Zacxophone (Sketchfab Standard) • Tree model: Low Poly Tree Scene Free by Nicholas-3D (CC BY) • Bird model: Bird Orange by Wen Yeh (CC BY-NC-SA) • Plane model: Mikoyan Gourevitch MiG 3 by helijah (Sketchfab Standard) • Cathedral model: Cathedral by patrix (CC BY-SA) • Mill model: The Mill by cotman sam (CC BY-NC) • Taxi model: Animal Crossing Taxi - Fan Art by Trey Brown (CC BY) • Bus model: Japanese bus &quot;Nagoya City Bus&quot; (Aichi) by VRC-IW (CC BY-NC) • Farm truck model: Farm Truck (Free Raw Scan) by Renafox (CC BY) • Banana tree model: Banana Tree by Duznot (CC BY) • Pineapple model: Pineapple by vertexgrocer (CC BY)</div>
 <button id="creditsbtn" aria-expanded="true">Credits</button>
 <script>(()=>{const c=document.getElementById('credits'),b=document.getElementById('creditsbtn');let open=true;const show=v=>{open=v;c.classList.toggle('hide',!v);b.setAttribute('aria-expanded',String(v))};let timer=setTimeout(()=>show(false),3000);b.addEventListener('click',()=>{clearTimeout(timer);show(!open)})})();</script>
 <div id="wheel" aria-label="স্টিয়ারিং"><svg viewBox="0 0 100 100" width="100%" height="100%"><g fill="none" stroke="#161616"><circle cx="50" cy="50" r="43" stroke-width="12"/><path d="M8 50H92M50 50V92" stroke-width="9"/></g><circle cx="50" cy="50" r="49" fill="none" stroke="#fff8" stroke-width="1.5"/><circle cx="50" cy="50" r="17" fill="#2b2b2b" stroke="#ccc" stroke-width="2"/><text x="50" y="56" font-size="16" text-anchor="middle">📯</text><rect x="47" y="1" width="6" height="12" fill="#ffc235"/></svg></div>
@@ -964,85 +964,43 @@ function planeUpdate(dt){
 const D=P.map((_,i)=>dir(i)),S=P.map((_,i)=>side(i)),SEG=P.reduce((t,p,i)=>t+p.distanceTo(P[(i+1)%N]),0)/N,LEN=SEG*N;
 const wrap=d=>(((d+LEN/2)%LEN)+LEN)%LEN-LEN/2;
 const BEND=P.map((_,i)=>{const a=D[i],b=D[(i+10)%N];return Math.abs(Math.atan2(a.x*b.z-a.z*b.x,a.x*b.x+a.z*b.z))});
-function vehicle(build){const g=new T.Group();
-const put=(geo,color,x,y,z,rx=0,ry=0,rz=0,o)=>{const q=new T.Mesh(geo,mat(color,o));q.position.set(x,y,z);q.rotation.set(rx,ry,rz);q.castShadow=true;g.add(q);return q};
-const rb=(w,h,l)=>rbox(w,h,l),glass='#16242e',chr='#cfd3d6',blk='#17191b';
-const tyre=(r,w,x,z)=>{const t=new T.Group();t.position.set(x,r,z);
-const add=(geo,c,px=0,py=0,pz=0,rx=0,ry=0,rz=0,o)=>{const q=new T.Mesh(geo,mat(c,o));q.position.set(px,py,pz);q.rotation.set(rx,ry,rz);q.castShadow=true;t.add(q);return q};
-add(new T.CylinderGeometry(r,r,w,24),blk,0,0,0,0,0,Math.PI/2,{shininess:5});
-add(new T.TorusGeometry(r*.82,r*.2,8,24),blk,0,0,0,0,Math.PI/2,0,{shininess:5});
-for(const sx of [-1,1]){add(new T.CylinderGeometry(r*.52,r*.52,.05,20),chr,sx*(w/2+.01),0,0,0,0,Math.PI/2,{metalness:1,roughness:.15});
-for(let i=0;i<5;i++){const a=i*Math.PI*2/5;add(new T.BoxGeometry(.04,r*.78,r*.16),blk,sx*(w/2+.045),Math.cos(a)*r*.24,Math.sin(a)*r*.24,a,0,0)}}
-add(new T.CylinderGeometry(r*.18,r*.18,w+.1,12),chr,0,0,0,0,0,Math.PI/2,{metalness:1,roughness:.15});
-g.add(t);return t};
-const lights=(w,y,z,front=true)=>{for(const x of [-w,w]){put(new T.CylinderGeometry(.16,.18,.09,16),chr,x,y,z,Math.PI/2);
-put(new T.CylinderGeometry(.12,.12,.1,16),front?'#fff3bd':'#ff2d20',x,y,z+(front?.02:-.02),Math.PI/2,0,0,{emissive:front?'#665522':'#660000'});
-put(rb(.2,.09,.06),'#ff8c1a',x*1.18,y-.02,z+(front?.03:-.03))}};
-const plate=(y,z)=>put(new T.BoxGeometry(.72,.2,.04),'#f2f2ee',0,y,z);
-build(put,tyre,{rb,glass,chr,blk,lights,plate});g.rotation.order='YXZ';scene.add(g);return g}
-const racer=color=>vehicle((put,tyre,{rb,glass,chr,blk,lights,plate})=>{
-put(rb(2.05,.55,4.25),color,0,.82,0);put(rb(1.95,.42,1.25),color,0,1.12,1.55,-.1);
-put(rb(1.82,.68,1.9),glass,0,1.52,-.25,0,0,0,{shininess:170});
-put(rb(1.88,.13,1.72),color,0,1.93,-.32);put(rb(1.7,.5,.08),glass,0,1.55,.72,-.42,0,0,{shininess:170});
-put(rb(1.66,.44,.08),glass,0,1.58,-1.22,.35,0,0,{shininess:170});
-for(const x of [-.94,.94]){put(rb(.07,.55,.1),color,x,1.55,.55,-.3);put(rb(.07,.55,.1),color,x,1.55,-1.05,.25);
-put(new T.BoxGeometry(.04,.05,.34),blk,x*1.02,1.18,-.15);put(new T.BoxGeometry(.04,.05,.34),blk,x*1.02,1.18,-.95);
-put(rb(.16,.24,.34),color,x*1.13,1.48,.62);put(new T.BoxGeometry(.05,.17,.26),glass,x*1.2,1.48,.62);
-put(rb(.1,.18,3.5),blk,x,.48,0)}
-put(rb(2.12,.3,.28),blk,0,.62,2.12);put(rb(2.12,.3,.28),blk,0,.62,-2.12);
-put(rb(1.15,.28,.08),blk,0,.98,2.16);for(let i=-3;i<=3;i++)put(new T.BoxGeometry(.05,.22,.04),chr,i*.15,.98,2.21);
-lights(.72,1.02,2.16,true);lights(.74,1.05,-2.16,false);plate(.62,-2.28);plate(.55,2.28);
-put(rb(2.05,.1,.48),blk,0,1.72,-2.05);for(const x of [-.72,.72])put(new T.BoxGeometry(.1,.34,.1),blk,x,1.5,-1.98,.25);
-put(new T.CylinderGeometry(.07,.07,.34,10),chr,.72,.42,-2.28,Math.PI/2);
-for(const x of [-1.02,1.02])for(const z of [-1.38,1.38])tyre(.5,.42,x,z)});
-const cng=()=>vehicle((put,tyre,{rb,glass,chr,blk,lights,plate})=>{
-put(rb(1.5,.72,2.35),'#1f8a4c',0,.88,-.1);put(rb(1.34,.62,.75),'#1f8a4c',0,.82,1.05,-.12);
-put(rb(1.36,.72,.08),glass,0,1.62,.72,-.28,0,0,{shininess:170});
-put(rb(1.5,.16,1.95),'#14663a',0,2.08,-.25);put(rb(1.42,.62,.08),'#23302a',0,1.62,-1.18);
-for(const x of [-.73,.73]){put(rb(.08,.78,.1),'#14663a',x,1.62,.62,-.2);put(rb(.08,.78,.1),'#14663a',x,1.62,-1.1);
-put(rb(.05,.48,1.35),'#1c2b24',x,1.6,-.25);put(rb(.12,.2,.28),'#14663a',x*1.12,1.55,.62)}
-put(rb(1.1,.42,.7),'#5b3a24',0,1.28,-.72);put(rb(.62,.55,.34),'#2d4f86',0,1.48,.18);
-put(new T.SphereGeometry(.24,14,10),'#b9855f',0,1.95,.18);put(new T.TorusGeometry(.3,.035,8,20),blk,0,1.42,.62,.9);
-lights(.42,.92,1.43,true);lights(.5,.95,-1.3,false);plate(.58,-1.32);
-put(rb(1.52,.2,.18),blk,0,.48,1.32);put(rb(1.52,.2,.18),blk,0,.48,-1.3);
-tyre(.34,.26,0,1.18);for(const x of [-.74,.74])tyre(.34,.26,x,-.82)});
-const bike=()=>vehicle((put,tyre,{rb,glass,chr,blk})=>{
-for(const z of [-.78,.78])tyre(.4,.17,0,z);
-put(new T.CylinderGeometry(.055,.055,1.25,10),'#8c1d18',0,.78,.05,Math.PI/2.35);
-put(rb(.42,.34,.78),'#c1271d',0,.98,.28,-.12);put(rb(.44,.16,.72),blk,0,1.08,-.38,.08);
-put(new T.CylinderGeometry(.045,.045,.95,10),chr,0,.95,.72,.55);
-put(new T.CylinderGeometry(.04,.04,.72,10),blk,0,1.34,.72,0,0,Math.PI/2);
-put(new T.CylinderGeometry(.13,.15,.12,16),chr,0,1.05,.9,Math.PI/2);
-put(new T.CylinderGeometry(.09,.09,.13,16),'#fff3bd',0,1.05,.93,Math.PI/2,0,0,{emissive:'#665522'});
-put(new T.CylinderGeometry(.06,.075,1.05,12),chr,.28,.48,-.25,Math.PI/2);
-put(rb(.5,.72,.36),'#2d4f86',0,1.58,-.18,-.22);
-for(const x of [-.3,.3]){put(new T.CylinderGeometry(.09,.09,.72,10),'#2d4f86',x,1.42,.28,1.05,0,x>0?-.35:.35);
-put(new T.CylinderGeometry(.11,.11,.78,10),'#263238',x*.72,1.02,-.05,1.25,0,x>0?-.18:.18)}
-put(new T.SphereGeometry(.27,18,14),'#f4f4f4',0,2.14,-.08);
-put(rb(.42,.18,.08),glass,0,2.16,.17,-.15,0,0,{shininess:170});
-put(rb(.46,.07,.3),'#c1271d',0,2.34,-.05)});
-const chander=()=>vehicle((put,tyre,{rb,glass,chr,blk,lights,plate})=>{
-put(rb(2,.72,4.05),'#2364a8',0,1.02,0);put(rb(1.86,.5,1.15),'#2364a8',0,1.28,1.45,-.06);
-put(rb(1.9,.86,1.25),'#1d5590',0,1.78,.72);put(rb(1.66,.52,.08),glass,0,1.92,1.38,-.12,0,0,{shininess:170});
-put(rb(1.94,.14,1.35),'#174a7d',0,2.28,.68);
-for(const x of [-.97,.97]){put(new T.BoxGeometry(.04,.05,.32),blk,x,1.55,.72);
-put(rb(.14,.24,.3),'#174a7d',x*1.12,1.9,1.28);put(rb(.1,.2,3.4),blk,x,.55,0)}
-put(rb(1.25,.5,.08),blk,0,1.08,2.06);for(let i=-4;i<=4;i++)put(new T.BoxGeometry(.05,.42,.04),chr,i*.13,1.08,2.11);
-lights(.78,1.18,2.08,true);lights(.78,1.12,-2.06,false);plate(.62,-2.16);
-put(rb(2.08,.28,.24),blk,0,.58,2.08);put(rb(2.08,.28,.24),blk,0,.58,-2.08);
-for(const z of [-.45,-1.45])put(rb(1.75,.16,.42),'#5b3a24',0,1.42,z);
-['#c62f22','#e8a317','#2f7d4f'].forEach((c,i)=>{for(const z of [-.5,-1.5]){
-put(rb(.45,.62,.36),c,(i-1)*.65,1.78,z);put(new T.SphereGeometry(.21,14,10),'#b9855f',(i-1)*.65,2.3,z);
-put(new T.SphereGeometry(.22,14,8,0,Math.PI*2,0,Math.PI/2),'#20242a',(i-1)*.65,2.34,z)}});
-tyre(.52,.3,0,-2.22);for(const x of [-1,1])for(const z of [-1.38,1.38])tyre(.52,.42,x,z)});
 const RIVALS=[]; // delivery mode: no rival racers, only road traffic
+// Asepaser traffic ekhon 3ta GLB: taxi / bus / farm truck. Ager procedural
+// CNG, bike ar Chander jeep sorano hoise. Model gula halka kore alada file-e
+// rakha (taxi.glb 459KB, bus.glb 238KB, farm_truck.glb 737KB), front +Z,
+// ground y=0, majhkhane center kora — tai seat() ager motoi kaj kore.
+// Map: taxi 1.42 chowra x 3.7 lomba, bus 2.19 x 8.2, farm truck 2.13 x 5.1.
+const TRAFFIC_TYPES=[
+ {file:'taxi.glb',w:.71,l:1.85,sp:13,h:2.45,ly:1.0,color:'#e8a317'},
+ {file:'bus.glb',w:1.09,l:4.1,sp:8.5,h:2.35,ly:.62,color:'#2456a6'},
+ {file:'farm_truck.glb',w:1.07,l:2.55,sp:10.5,h:1.9,ly:.85,color:'#9a8f7d'}];
+function trafficLights(g,t){
+ for(const x of [-t.w*.65,t.w*.65]){
+  const f=new T.Mesh(new T.SphereGeometry(.09,10,8),mat('#fff3bd',{emissive:'#776633'}));
+  f.position.set(x,t.ly,t.l-.02);g.add(f);
+  const r=new T.Mesh(new T.SphereGeometry(.07,10,8),mat('#ff2d20',{emissive:'#660000'}));
+  r.position.set(x,t.ly,-t.l+.02);g.add(r)}}
+// GLB load na hole sada-mata box gari thakbe, game atkabe na
+function trafficFallback(t){const g=new T.Group();
+ const body=new T.Mesh(rbox(t.w*2,t.h*.72,t.l*2),mat(t.color,{shininess:20}));
+ body.position.y=t.h*.46;body.castShadow=true;g.add(body);
+ const glass=new T.Mesh(rbox(t.w*1.7,t.h*.34,.08),mat('#16242e',{shininess:170}));
+ glass.position.set(0,t.h*.72,t.l-.04);g.add(glass);
+ trafficLights(g,t);g.rotation.order='YXZ';scene.add(g);return g}
 // Bangladesh drives on the left: same-way traffic has a negative offset, oncoming a positive one
-const TRAFFIC=Array.from({length:8},(_,n)=>{const [make,w,l,sp]=[[cng,.75,1.3,11],[bike,.35,1,15],[chander,1,2,12]][n%3],dirn=n%2?-1:1;return {g:make(),w,l,sp,dirn,s0:70+(LEN-130)*n/8,lat:-2.55*dirn}});
+const TRAFFIC=Array.from({length:9},(_,n)=>{const type=TRAFFIC_TYPES[n%3],dirn=n%2?-1:1;
+ return {g:trafficFallback(type),type,w:type.w,l:type.l,sp:type.sp,dirn,s0:70+(LEN-130)*n/9,lat:-2.55*dirn}});
+for(const type of TRAFFIC_TYPES)new T.GLTFLoader().load(type.file,g=>{
+ for(const t of TRAFFIC)if(t.type===type){
+  [...t.g.children].forEach(o=>t.g.remove(o));
+  const m=g.scene.clone(true);
+  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+  t.g.add(m);trafficLights(t.g,type)}
+},undefined,e=>console.warn(type.file+' load failed, fallback traffic instead',e));
 function seat(o){const u=((o.s/SEG)%N+N)%N,i=u|0,j=(i+1)%N,f=u-i,mix=(a,b)=>a+(b-a)*f;
 o.g.position.set(mix(P[i].x,P[j].x)+mix(S[i].x,S[j].x)*o.lat,mix(P[i].y,P[j].y)+.1,mix(P[i].z,P[j].z)+mix(S[i].z,S[j].z)*o.lat);
 o.g.rotation.set(-Math.asin(D[i].y)*o.dirn,Math.atan2(D[i].x,D[i].z)+(o.dirn<0?Math.PI:0),0)}
 function resetOthers(){for(const r of RIVALS)Object.assign(r,{s:r.s0,lat:r.l0,want:r.l0,v:0,fin:false,hit:0});for(const t of TRAFFIC)Object.assign(t,{s:t.s0,hit:0});[...RIVALS,...TRAFFIC].forEach(seat)}
-// delivery mode: rival car pack not loaded
 function others(dt){for(const t of TRAFFIC){t.s+=t.sp*t.dirn*dt;t.hit=Math.max(0,t.hit-dt);seat(t)}}
 function bump(dt){const ps=idx*SEG+palong;for(const o of TRAFFIC){const ds=wrap(o.s-ps),dl=o.lat-plat,ow=o.w+1.15,ol=o.l+2.3;
 if(Math.abs(ds)>=ol||Math.abs(dl)>=ow)continue;
