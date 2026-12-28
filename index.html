@@ -6,7 +6,7 @@
 <meta name="claude:search" content="A 3D banana delivery driving game in Bengali. Drive slowly from Rangamati to Chittagong over a winding mountain road with a load of bananas; overspeeding on bends makes the car slide and fall off the hill. On-screen steering wheel and pedals or keyboard, Rangamati scenery, minimap.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<script>if(!/[?&]v=/.test(location.search))location.replace(location.pathname+"?v=20261228b"+location.hash)</script>
+<script>if(!/[?&]v=20261228c/.test(location.search))location.replace(location.pathname+"?v=20261228c"+location.hash)</script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;overflow:hidden;background:#9fc3dc;font-family:system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -1141,7 +1141,8 @@ thr+=(((key.G&&pend===null)?1:0)-thr)*Math.min(1,dt*4);brk+=(((key.B||pend!==nul
 if(run){time+=dt;const rd=dir(idx),slope=rd.y*Math.cos(h-Math.atan2(rd.x,rd.z));
 v+=(thr*(rev?-5.2:10.5*(1-Math.max(0,v)/26))-7.8*slope)*dt;
 const wet01=Math.min(1,(typeof envWet!=='undefined'?envWet:0));
-const res=(.4+v*v*.004+brk*28*(1-wet01*.28))*dt; // brishti-te brake kom dhorev=Math.abs(v)<=res?0:v-Math.sign(v)*res;
+const res=(.4+v*v*.004+brk*28*(1-wet01*.28))*dt; // brishti-te brake kom dhore
+v=Math.abs(v)<=res?0:v-Math.sign(v)*res;
 if(thr<.05&&Math.abs(v)<1.5)v=0;v=Math.max(-4.5,Math.min(v,Math.max(24,ov-14*dt)));
 if(rev&&thr>.2&&v<-.2){revBeep-=dt;if(revBeep<=0){beep([950],.12,'square',.045);revBeep=.65}}else revBeep=0;
 // Grip sobsomoy thake: overspeed holeo steering bite kore, jor kore baire fele na.
