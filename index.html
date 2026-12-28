@@ -6,7 +6,7 @@
 <meta name="claude:search" content="A 3D banana delivery driving game in Bengali. Drive slowly from Rangamati to Chittagong over a winding mountain road with a load of bananas; overspeeding on bends makes the car slide and fall off the hill. On-screen steering wheel and pedals or keyboard, Rangamati scenery, minimap.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<script>if(!/[?&]v=20261228k/.test(location.search))location.replace(location.pathname+"?v=20261228k"+location.hash)</script>
+<script>if(!/[?&]v=20261228l/.test(location.search))location.replace(location.pathname+"?v=20261228l"+location.hash)</script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;overflow:hidden;background:#9fc3dc;font-family:system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -1452,15 +1452,18 @@ b.onpointerup=off;b.onpointercancel=off;b.onlostpointercapture=off}
 const map={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'G',ArrowDown:'B'};
 addEventListener('keydown',e=>{if(map[e.key]){key[map[e.key]]=true;e.preventDefault()}});addEventListener('keyup',e=>{if(map[e.key])key[map[e.key]]=false});
 
-let x,z,h,v,idx,prog,time,run=false,first=true,intro=true,done=false,boost=0,lapSeen=0,palong=0,plat=0,cdLeft=0,goT=0,wa=0,sa=0,grab=null,thr=0,brk=0,rev=false,pend=null,rc=0,revBeep=0,ax=0,cargo=100,danger=0,fall=0,fallVy=0,fallVx=0,fallVz=0,safeKmh=55,slideX=0,slideZ=0,bumpY=0,bumpCd=0,wallCd=0,rollS=0,pitchS=0,fallTilt=0,camH=0,paused=false,cpSeen=0,cpMsgT=0;
+let x,z,h,v,idx,prog,time,run=false,first=true,intro=true,done=false,boost=0,lapSeen=0,palong=0,plat=0,cdLeft=0,goT=0,wa=0,sa=0,waT=0,waVel=0,waTVel=0,saVel=0,kdVel=0,yawVel=0,accS=0,carYS=null,camDistS=9,camHgtS=4.2,shakeT=0,grab=null,thr=0,brk=0,rev=false,pend=null,rc=0,revBeep=0,ax=0,cargo=100,danger=0,fall=0,fallVy=0,fallVx=0,fallVz=0,safeKmh=55,slideX=0,slideZ=0,bumpY=0,bumpCd=0,wallCd=0,rollS=0,pitchS=0,fallTilt=0,camH=0,paused=false,cpSeen=0,cpMsgT=0;
+const damp=(a,b,r,dt)=>a+(b-a)*(1-Math.exp(-r*dt));
+const spring=(a,b,vel,om,dt)=>{const e=Math.exp(-om*dt),ch=a-b,t=(vel+om*ch)*dt;return[b+(ch+t)*e,(vel-om*t)*e]}; // critically damped: overshoot/dol nai
+const camLook=new V();
 let sensIdx=1;try{sensIdx=Math.min(2,Math.max(0,+localStorage.getItem('sens')||1))}catch(e){}
 const SENS=[.62,.85,1.12];
-function reset(){birdReset();planeReset();idx=0;prog=0;time=0;v=0;cargo=100;danger=0;fall=0;fallVy=0;slideX=slideZ=bumpY=bumpCd=wallCd=rollS=pitchS=fallTilt=0;$('warn').textContent='';x=P[0].x;z=P[0].z;const d=dir(0);h=Math.atan2(d.x,d.z);first=true;wa=sa=thr=brk=ax=0;rev=false;pend=null;rc=0;revBeep=0;done=false;car.rotation.order='YXZ';car.rotation.set(0,h,0);boost=lapSeen=palong=plat=cdLeft=goT=0;camH=h;cpSeen=0;cpMsgT=0;paused=false;$('paused').style.display='none';cpGates.forEach(g=>g.color.set('#ffc235'));$('cd').textContent='';resetOthers();setGear()}
+function reset(){birdReset();planeReset();idx=0;prog=0;time=0;v=0;cargo=100;danger=0;fall=0;fallVy=0;slideX=slideZ=bumpY=bumpCd=wallCd=rollS=pitchS=fallTilt=0;$('warn').textContent='';x=P[0].x;z=P[0].z;const d=dir(0);h=Math.atan2(d.x,d.z);first=true;wa=sa=waT=waVel=waTVel=saVel=kdVel=yawVel=accS=thr=brk=ax=0;carYS=null;camDistS=9;camHgtS=4.2;shakeT=0;rev=false;pend=null;rc=0;revBeep=0;done=false;car.rotation.order='YXZ';car.rotation.set(0,h,0);boost=lapSeen=palong=plat=cdLeft=goT=0;camH=h;cpSeen=0;cpMsgT=0;paused=false;$('paused').style.display='none';cpGates.forEach(g=>g.color.set('#ffc235'));$('cd').textContent='';resetOthers();setGear()}
 const wl=$('wheel'),ang=e=>{const r=wl.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};let pa;
 wl.onpointerdown=e=>{e.preventDefault();if(grab!==null)return;const b=wl.getBoundingClientRect();
 if(Math.hypot(e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2)<wl.offsetWidth*.19){horn();return}grab=e.pointerId;pa=ang(e);try{wl.setPointerCapture(grab)}catch(_){}};
-wl.onpointermove=e=>{if(e.pointerId!==grab)return;const n=ang(e),d=((n-pa+540)%360)-180;pa=n;wa=Math.max(-135,Math.min(135,wa+d*.78*SENS[sensIdx]))};
-const wlOff=e=>{if(e.pointerId===grab)grab=null};
+wl.onpointermove=e=>{if(e.pointerId!==grab)return;const n=ang(e),d=((n-pa+540)%360)-180;pa=n;waT=Math.max(-135,Math.min(135,waT+d*.78*SENS[sensIdx]))};
+const wlOff=e=>{if(e.pointerId===grab){grab=null;waTVel=waVel}}; // chharar muhurte velocity miliye smooth return
 wl.onpointerup=wlOff;wl.onpointercancel=wlOff;wl.onlostpointercapture=wlOff;
 let view=0,roar;
 $('cam').onpointerdown=e=>{e.preventDefault();view=(view+1)%6;first=true;$('cam').textContent='ক্যামেরা: '+['পেছন','বাম পাশ','ডান পাশ','সামনে','চালক','ঝর্ণা'][view]};
@@ -1504,7 +1507,7 @@ if(fall>0){fall+=dt;fallVy-=22*dt;x+=fallVx*dt;z+=fallVz*dt;
  car.position.set(x,car.position.y+fallVy*dt,z);car.rotation.order='YXZ';car.rotation.z+=(fallTilt-car.rotation.z)*Math.min(1,dt*2.2);car.rotation.x+=(.12-car.rotation.x)*Math.min(1,dt*1.4);car.rotation.z=Math.max(-.32,Math.min(.32,car.rotation.z));car.rotation.x=Math.max(-.15,Math.min(.15,car.rotation.x)); // pore geleo pashe ultabe na, halka kata hoyei pore, hard clamp
  if(vol)vol.gain.value=0;birdUpdate(dt);map2d();
  const want=new V(x-Math.sin(h)*11,car.position.y+6,z-Math.cos(h)*11);
- cam.position.lerp(want,1-Math.exp(-3*dt));cam.lookAt(x,car.position.y,z);
+ cam.position.lerp(want,1-Math.exp(-2.6*dt));camLook.lerp(new V(x,car.position.y,z),1-Math.exp(-4*dt));cam.lookAt(camLook);
  sky.position.copy(cam.position);
  if(fall>2.4&&!done){done=true;$('warn').textContent='';
   $('info').textContent='গাড়ি পাহাড় থেকে পড়ে গেছে! কলা বাঁচল '+bn(Math.round(cargo))+'%। রাস্তার ভেতরে থাকলে পড়তেন না — খাদের দিকে বাইরে গেলেই পড়ে। বাঁকে আস্তে চালান।';menu()}
@@ -1513,17 +1516,23 @@ if(cdLeft>0){cdLeft-=dt;$('cd').textContent=cdLeft>0?bn(Math.ceil(cdLeft/.8)):'�
 boost=Math.max(0,boost-dt);
 if(vol){osc.frequency.value+=(45+Math.abs(v)*6.5+thr*22-osc.frequency.value)*Math.min(1,dt*7);vol.gain.value=run?.09:0}
 const kd=(key.R?1:0)-(key.L?1:0);
-if(grab===null)wa=kd?Math.max(-135,Math.min(135,wa+kd*190*SENS[sensIdx]*dt)):wa*Math.exp(-(1.05+Math.abs(v)*.07)*dt); // chharle aste aste soja, bak-e angul slip korleo hothat soja hobe na
-sa+=(wa-sa)*Math.min(1,dt*9.5); // steering druto bite kore, kintu smooth
+if(grab===null){
+ if(kd){kdVel=damp(kdVel,kd*165*SENS[sensIdx],6.5,dt);waT=Math.max(-135,Math.min(135,waT+kdVel*dt));waTVel=kdVel;if(Math.abs(waT)>=135)kdVel=0}
+ else{kdVel=damp(kdVel,0,8,dt);[waT,waTVel]=spring(waT,0,waTVel,Math.min(4.6,3.2+Math.abs(v)*.07),dt);if(Math.abs(waT)<.02&&Math.abs(waTVel)<.5){waT=0;waTVel=0}}
+}else kdVel=0;
+[wa,waVel]=spring(wa,waT,waVel,20,dt); // wheel visual: angul follow kore, jhakuni nai
+[sa,saVel]=spring(sa,wa,saVel,14,dt); // asol steer angle aro norom, Dr Driving-er moto
 wl.style.transform='rotate('+wa+'deg)';
 if(pend!==null&&Math.abs(v)<.45){rev=pend;pend=null;v=0;setGear();beep([rev?880:660],.14,'square',.06)}
-thr+=(((key.G&&pend===null)?1:0)-thr)*Math.min(1,dt*4);brk+=(((key.B||pend!==null)?1:0)-brk)*Math.min(1,dt*9);const ov=v;
+{const tt=(key.G&&pend===null)?1:0,bt=(key.B||pend!==null)?1:0;
+thr=damp(thr,tt,tt>thr?3.4:5.5,dt);brk=damp(brk,bt,bt>brk?8:6,dt)}const ov=v;
 if(run){time+=dt;const rd=dir(idx),slope=rd.y*Math.cos(h-Math.atan2(rd.x,rd.z));
-v+=(thr*(rev?-5.2:10.5*(1-Math.max(0,v)/26))-7.8*slope)*dt;
+accS=damp(accS,thr*(rev?-5.2:10.5*(1-Math.max(0,v)/26))-7.8*slope,5,dt); // jerk kom: gas dile hothat laph nai
+v+=accS*dt;
 const wet01=Math.min(1,(typeof envWet!=='undefined'?envWet:0));
-const res=(.4+v*v*.004+brk*28*(1-wet01*.28))*dt; // brishti-te brake kom dhore
+const res=(.28+v*v*.0032+brk*28*(1-wet01*.28))*dt; // brishti-te brake kom dhore
 v=Math.abs(v)<=res?0:v-Math.sign(v)*res;
-if(thr<.05&&Math.abs(v)<1.5)v=0;v=Math.max(-4.5,Math.min(v,Math.max(24,ov-14*dt)));
+if(thr<.05&&brk<.05&&Math.abs(v)<.35)v=damp(v,0,6,dt);v=Math.max(-4.5,Math.min(v,Math.max(24,ov-14*dt)));
 if(rev&&thr>.2&&v<-.2){revBeep-=dt;if(revBeep<=0){beep([950],.12,'square',.045);revBeep=.65}}else revBeep=0;
 // Grip sobsomoy thake: overspeed holeo steering bite kore, jor kore baire fele na.
 // Bicycle model: majhari tan-ei bak ghore (60deg tan-e ~17 unit radius),
@@ -1532,7 +1541,8 @@ if(rev&&thr>.2&&v<-.2){revBeep-=dt;if(revBeep<=0){beep([950],.12,'square',.045);
 const sf=Math.abs(sa)<2?0:Math.sign(sa)*Math.pow(Math.min(1,Math.abs(sa)/135),1.05);
 const spd=Math.abs(v),maxSteer=.62/(1+spd*.05);
 const yawRate=Math.min(1.3,spd/3.1*Math.tan(Math.abs(sf)*maxSteer))*(1-Math.min(1,(typeof envWet!=='undefined'?envWet:0))*.16); // brishti-te grip kom
-h-=Math.sign(v)*Math.sign(sf)*yawRate*dt;
+yawVel=damp(yawVel,Math.sign(v)*Math.sign(sf)*yawRate,6.5,dt); // bak-e dhoka/bera smooth, matha ghore na
+h-=yawVel*dt;
 x+=(Math.sin(h)*v+slideX)*dt;z+=(Math.cos(h)*v+slideZ)*dt}
 ax+=((v-ov)/Math.max(dt,.001)-ax)*Math.min(1,dt*6);
 let best=1e9,k=idx;for(let o=-12;o<=12;o++){const i=(idx+o+N)%N,d=(P[i].x-x)**2+(P[i].z-z)**2;if(d<best){best=d;k=i}}
@@ -1587,27 +1597,28 @@ let lat=(x-P[k].x)*s.x+(z-P[k].z)*s.z;
    if(bumpCd<=0&&kmh>16){cargo=Math.max(0,cargo-(kmh-16)*.055);thud();bumpCd=.45;
     slideX+=(Math.random()-.5)*kmh*.004;slideZ+=(Math.random()-.5)*kmh*.004}
    v*=Math.max(0,1-.55*dt);break}}
- bumpY+=(targetBump-bumpY)*Math.min(1,dt*8)}
+ bumpY=damp(bumpY,targetBump,targetBump<bumpY?11:5.5,dt)}
 const d=dir(k),along=(x-P[k].x)*d.x+(z-P[k].z)*d.z;
 palong=along;plat=(x-P[k].x)*s.x+(z-P[k].z)*s.z;others(dt);if(run)bump(dt);
-car.position.set(x,P[k].y+d.y*along+.1+bumpY-danger*danger*.08,z);birdUpdate(dt);const tRoll=Math.max(-.018,Math.min(.018,-sa*Math.min(Math.abs(v),12)*.00012)),tPitch=Math.max(-.13,Math.min(.13,-Math.asin(Math.max(-1,Math.min(1,d.y)))*Math.cos(h-Math.atan2(d.x,d.z))-Math.max(-.03,Math.min(.03,ax*.0015))));rollS+=(tRoll-rollS)*Math.min(1,dt*5);pitchS+=(tPitch-pitchS)*Math.min(1,dt*4);rollS=Math.max(-.018,Math.min(.018,rollS));pitchS=Math.max(-.13,Math.min(.13,pitchS));car.rotation.order='YXZ';car.rotation.set(pitchS,h,rollS);car.rotation.z=Math.max(-.018,Math.min(.018,car.rotation.z));car.rotation.x=Math.max(-.13,Math.min(.13,car.rotation.x)); // ROLL HARD LOCK: rastay thakle gari kokhono pashe ultabe na, auto soja
+{const ty=P[k].y+d.y*along+.1+bumpY-danger*danger*.08;carYS=carYS===null?ty:damp(carYS,ty,14,dt);car.position.set(x,carYS,z)};birdUpdate(dt);const tRoll=Math.max(-.018,Math.min(.018,-sa*Math.min(Math.abs(v),12)*.00012)),tPitch=Math.max(-.13,Math.min(.13,-Math.asin(Math.max(-1,Math.min(1,d.y)))*Math.cos(h-Math.atan2(d.x,d.z))-Math.max(-.03,Math.min(.03,ax*.0015))));rollS=damp(rollS,tRoll,3.6,dt);pitchS=damp(pitchS,tPitch,3.1,dt);rollS=Math.max(-.018,Math.min(.018,rollS));pitchS=Math.max(-.13,Math.min(.13,pitchS));car.rotation.order='YXZ';car.rotation.set(pitchS,h,rollS);car.rotation.z=Math.max(-.018,Math.min(.018,car.rotation.z));car.rotation.x=Math.max(-.13,Math.min(.13,car.rotation.x)); // ROLL HARD LOCK: rastay thakle gari kokhono pashe ultabe na, auto soja
 wheels.forEach(w=>{w.rotation.order="YXZ";w.rotation.x+=v*dt*2.2;w.rotation.y=w.userData.steer?sa/135*.48:0});wn.offset.x+=dt*.05;wn.offset.y+=dt*.03;wind.value+=dt;if(globalThis.peopleAnim)peopleAnim();for(const g of drops){const a=g.attributes.position;for(let i=0;i<a.count;i++){const p=(wind.value*.7+i*.618)%1,q=Math.sin(i*12.9);if(i%3===0){const f=face(q*3.5,1-p*p*.8);a.setXYZ(i,f[0],f[1],f[2]+1.8)}else a.setXYZ(i,q*(3.5+p*5),p*(1-p)*14*(.3+(i%7)/7)-.5,1+(i%5)*.5+p*4)}a.needsUpdate=true}
 if(ac&&!roar){const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),o=b.getChannelData(0);for(let i=0;i<o.length;i++)o[i]=Math.random()*2-1;const src=ac.createBufferSource(),lp=ac.createBiquadFilter();src.buffer=b;src.loop=true;lp.frequency.value=900;roar=ac.createGain();src.connect(lp).connect(roar).connect(master);src.start()}
 if(roar)roar.gain.value=.3*Math.max(0,...FALLS.map(f=>1-Math.hypot(f.x-x,f.z-z)/120));spray.forEach((m,i)=>{const p=(wind.value*.8+i*.37)%1;m.scale.setScalar(2+p*5);m.position.y=m.userData.y+p*2.5-.5;m.material.opacity=.6*(1-p)});for(const m of clouds){m.position.x+=dt*.8;if(m.position.x>470)m.position.x=-470}
-cam.fov+=((62+Math.min(8,Math.abs(v)*.35))-cam.fov)*Math.min(1,dt*3);cam.updateProjectionMatrix();
+cam.fov=damp(cam.fov,62+Math.min(8,Math.abs(v)*.35),2.1,dt);cam.updateProjectionMatrix();
 if(v>6&&brk>.3)for(const o of [-1.15,1.15]){const d=dust[dn++%40],s=Math.sin(h),c=Math.cos(h);d.life=1;d.position.set(x-1.5*s+o*c,car.position.y+.3,z-1.5*c-o*s);d.material.color.set('#d0d0d0');}
 for(const d of dust){d.life=Math.max(0,d.life-dt*1.6);d.material.opacity=d.life*.35;d.scale.setScalar(2-d.life);d.position.y+=dt}
 sky.position.copy(cam.position);sun.target.position.copy(car.position);sun.position.set(x+72,car.position.y+58,z+60) // akasher surjer diker sathe milano;
-{let dh=((h-camH+Math.PI*3)%(Math.PI*2))-Math.PI;camH+=dh*Math.min(1,dt*3.2)} // camera aste aste garir pichone centre hoy
-camSideS+=((Math.max(-1,Math.min(1,TURN[idx]*7))-sa/135*.55)-camSideS)*Math.min(1,dt*2.4); // scenic camera: bak-er dike halka sore, drishyo dekha jay
-const camDist=9+Math.min(2.2,Math.abs(v)*.09),camHgt=4.2+Math.min(1.1,Math.abs(v)*.045);
-const want=new V(x-Math.sin(camH)*camDist+Math.cos(camH)*camSideS*1.7,car.position.y+camHgt,z-Math.cos(camH)*camDist-Math.sin(camH)*camSideS*1.7);
-rc+=(((rev&&v<-.4&&view===0&&!intro)?1:0)-rc)*Math.min(1,dt*2.2); // reverse-e camera shamne giye pichon dekhay
+{let dh=((h-camH+Math.PI*3)%(Math.PI*2))-Math.PI;camH+=dh*(1-Math.exp(-2.65*dt))} // camera aste aste garir pichone centre hoy
+camSideS=damp(camSideS,Math.max(-1,Math.min(1,TURN[idx]*7))-sa/135*.45,1.8,dt); // scenic camera: bak-er dike halka sore, drishyo dekha jay
+camDistS=damp(camDistS,9+Math.min(2.2,Math.abs(v)*.09),2.2,dt);camHgtS=damp(camHgtS,4.2+Math.min(1.1,Math.abs(v)*.045),2.2,dt);
+const want=new V(x-Math.sin(camH)*camDistS+Math.cos(camH)*camSideS*1.35,car.position.y+camHgtS,z-Math.cos(camH)*camDistS-Math.sin(camH)*camSideS*1.35);
+rc=damp(rc,(rev&&v<-.4&&view===0&&!intro)?1:0,2,dt); // reverse-e camera shamne giye pichon dekhay
 if(rc>.01)want.lerp(new V(x+Math.sin(h)*10.5,car.position.y+5,z+Math.cos(h)*10.5),rc);
-if(first){cam.position.copy(want);first=false}else cam.position.lerp(want,1-Math.exp(-7*dt));
 const lookAhead=6*(1-2*rc);
-cam.lookAt(x+Math.sin(h)*lookAhead+Math.cos(h)*camSideS*3.2,car.position.y+1.15+7*Math.max(...FALLS.map(f=>Math.max(0,1-Math.hypot(f.x-x,f.z-z)/110))),z+Math.cos(h)*lookAhead-Math.sin(h)*camSideS*3.2);
-if(danger>.25){const k=danger*.09;cam.position.x+=(Math.random()-.5)*k;cam.position.y+=(Math.random()-.5)*k;}
+const lookWant=new V(x+Math.sin(h)*lookAhead+Math.cos(h)*camSideS*2.4,car.position.y+1.15+7*Math.max(...FALLS.map(f=>Math.max(0,1-Math.hypot(f.x-x,f.z-z)/110))),z+Math.cos(h)*lookAhead-Math.sin(h)*camSideS*2.4);
+if(first){cam.position.copy(want);camLook.copy(lookWant);first=false}else{cam.position.lerp(want,1-Math.exp(-5.2*dt));camLook.lerp(lookWant,1-Math.exp(-6*dt))}
+cam.lookAt(camLook);
+if(danger>.25){shakeT+=dt*(16+danger*12);const k=(danger-.25)*.055;cam.position.x+=Math.sin(shakeT)*k;cam.position.y+=Math.sin(shakeT*1.37+1.2)*k*.7;} // random jhakuni na, norom kapuni
 if(view&&!intro){const sx=Math.sin(h),sz=Math.cos(h),cy=car.position.y;
 if(view===5){const f=FALLS.reduce((m,f)=>Math.hypot(f.x-x,f.z-z)<Math.hypot(m.x-x,m.z-z)?f:m);cam.position.set(f.x+Math.sin(f.a)*55,f.y+20,f.z+Math.cos(f.a)*55);cam.lookAt(f.x,f.y+17,f.z)}
 else{const [fw,rt,up,look,ly]=[[0,-8,3.8,0,1.5],[0,8,3.8,0,1.5],[11,0,3.8,0,1.5],[2.1,0,3.3,16,1.8]][view-1];cam.position.set(x+sx*fw-sz*rt,cy+up,z+sz*fw+sx*rt);cam.lookAt(x+sx*look,cy+ly,z+sz*look)}}
@@ -1750,7 +1761,7 @@ $('pausebtn').onpointerdown=e=>{e.preventDefault();if(!intro&&!done)setPaused(!p
 addEventListener('keydown',e=>{if((e.key==='p'||e.key==='P'||e.key==='Escape')&&!intro&&!done)setPaused(!paused)});
 // respawn: rastay fire asha
 function respawn(){if(intro||(done&&prog>=N))return;const i=idx,d=dir(i);
- x=P[i].x;z=P[i].z;h=Math.atan2(d.x,d.z);camH=h;v=0;slideX=slideZ=0;wa=sa=0;rev=false;pend=null;setGear();
+ x=P[i].x;z=P[i].z;h=Math.atan2(d.x,d.z);camH=h;v=0;slideX=slideZ=0;wa=sa=waT=waVel=waTVel=saVel=kdVel=yawVel=accS=thr=brk=0;carYS=null;rev=false;pend=null;setGear();
  if(fall>0||done){fall=0;done=false;run=true;car.rotation.set(0,h,0);
   $('msg').style.display='none';$('mm').style.visibility=''}
  first=true;$('warn').textContent='↩ রাস্তায় ফিরে এসেছেন';cpMsgT=1.6}
