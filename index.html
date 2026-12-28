@@ -6,7 +6,7 @@
 <meta name="claude:search" content="A 3D banana delivery driving game in Bengali. Drive slowly from Rangamati to Chittagong over a winding mountain road with a load of bananas; overspeeding on bends makes the car slide and fall off the hill. On-screen steering wheel and pedals or keyboard, Rangamati scenery, minimap.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<script>if(!/[?&]v=20261228t/.test(location.search))location.replace(location.pathname+"?v=20261228t"+location.hash)</script>
+<script>if(!/[?&]v=20261228u/.test(location.search))location.replace(location.pathname+"?v=20261228u"+location.hash)</script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;overflow:hidden;background:#9fc3dc;font-family:system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -77,15 +77,30 @@ button.pedal{width:50px;height:96px}#B{width:56px;height:72px}
 #pausebtn{top:calc(208px + env(safe-area-inset-top,0px))}
 #respawnbtn{top:calc(250px + env(safe-area-inset-top,0px))}
 }
+
+#steerind{position:fixed;left:calc(10px + min(44vw,184px)/2);bottom:calc(16px + min(44vw,184px) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:16;background:#08150dcc;border:1px solid #fff6;border-radius:20px;padding:3px 12px;font-weight:800;font-size:14px;pointer-events:none;text-shadow:0 1px 3px #000;white-space:nowrap}
+#revcam{position:fixed;top:calc(88px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:16;background:#c62f22d9;border:1px solid #ffd2a8;border-radius:20px;padding:3px 14px;font-weight:800;font-size:14px;pointer-events:none;display:none}
+body.menuon #wheel,body.menuon .pad,body.menuon #steerind,body.menuon #hud,body.menuon #prog,body.menuon #score{display:none!important}
+#msg{z-index:30;background:linear-gradient(#0003 30%,#08150df2)}
+@media (orientation:portrait){
+#hud{right:8px;top:calc(116px + env(safe-area-inset-top,0px));font-size:12px;gap:6px;background:#08150d99;border-radius:10px;padding:4px 8px}
+#hud span{white-space:nowrap}
+#prog{top:calc(146px + env(safe-area-inset-top,0px));width:70vw}
+#score{top:calc(162px + env(safe-area-inset-top,0px))}
+#warn{right:8px;top:calc(190px + env(safe-area-inset-top,0px));font-size:15px}
+#steerind{left:calc(10px + min(38vw,152px)/2);bottom:calc(16px + min(38vw,152px) + env(safe-area-inset-bottom,0px));font-size:13px}
+#revcam{top:calc(216px + env(safe-area-inset-top,0px))}
+#rot,#mapbtn,#creditsbtn,#setbtn,#pausebtn,#respawnbtn{font-size:12px;height:32px;padding:0 9px}
+}
 </style>
 </head>
-<body>
+<body class="menuon">
 <div id="hud"><span id="lap">রাঙামাটি → চট্টগ্রাম</span><span id="rank">🍌 ১০০%</span><span id="time">০.০ সে</span><span id="spd">০ কিমি/ঘ</span></div><div id="warn"></div>
 <div id="credits"><strong>Credits</strong><br>Pickup model: Pickup Truck by 00amza (CC BY) • Banana crate model: Banana crate by Zacxophone (Sketchfab Standard) • Tree model: Low Poly Tree Scene Free by Nicholas-3D (CC BY) • Bird model: Bird Orange by Wen Yeh (CC BY-NC-SA) • Plane model: Mikoyan Gourevitch MiG 3 by helijah (Sketchfab Standard) • Cathedral model: Cathedral by patrix (CC BY-SA) • Mill model: The Mill by cotman sam (CC BY-NC) • Jeep model: Jeep by rajibkc (CC BY) • Hilux model: Toyota Hilux Low Poly by sebodeweb (CC BY) • Hiace model: Low Poly 2013 Toyota Hiace by Alvin.Woodly (CC BY) • Truck model: LCT 3000 95 - Low Poly Model by Daniel Zhabotinsky (CC BY) • Banana tree model: Banana Tree by Duznot (CC BY) • Pineapple model: Pineapple by vertexgrocer (CC BY) • House model: old village house - indian game asset by nayan pachori (CC BY) • Cow model: Cow by kenchoo (Sketchfab Standard) • Rocks model: Low Poly Rocks by m53studio (CC BY) • Banana plants model: Banana Plants FREE Low Poly by Lady Lion Studios (CC BY) • Market stall model: Low poly Market Stall pack by assetfactory (Sketchfab Standard) • Farmer model: Low Poly Farmer Man by chroma3d (Sketchfab Standard) • Waterfall model: Waterfall Paradise FREE by DEDROX (CC BY) • Goat model: Goat by sambasivarao (CC BY) • Tea garden model: Tea Garden by Metazeon (CC BY) • Boat model: Boat with Oars by Kitaec312 (CC BY) • Wooden bridge model: Simple Wooden Bridge by Memorie (CC BY)</div>
 <button id="creditsbtn" aria-expanded="true">Credits</button>
 <script>(()=>{const c=document.getElementById('credits'),b=document.getElementById('creditsbtn');let open=true;const show=v=>{open=v;c.classList.toggle('hide',!v);b.setAttribute('aria-expanded',String(v))};let timer=setTimeout(()=>show(false),3000);b.addEventListener('click',()=>{clearTimeout(timer);show(!open)})})();</script>
 <div id="wheel" aria-label="স্টিয়ারিং"><svg viewBox="0 0 100 100" width="100%" height="100%"><g fill="none" stroke="#161616"><circle cx="50" cy="50" r="43" stroke-width="12"/><path d="M8 50H92M50 50V92" stroke-width="9"/></g><circle cx="50" cy="50" r="49" fill="none" stroke="#fff8" stroke-width="1.5"/><circle cx="50" cy="50" r="17" fill="#2b2b2b" stroke="#ccc" stroke-width="2"/><text x="50" y="56" font-size="16" text-anchor="middle">📯</text><rect x="47" y="1" width="6" height="12" fill="#ffc235"/></svg></div>
-<div class="pad" style="right:12px;flex-direction:column;gap:8px;align-items:flex-end"><button id="gear" aria-label="পেছনে যাওয়ার গিয়ার">↩ পেছনে (R)</button><div style="display:flex;gap:10px;align-items:flex-end"><button id="B" class="pedal">ব্রেক</button><button id="G" class="pedal">গ্যাস</button></div></div>
+<div id="steerind">⬆ সোজা ০°</div><div id="revcam">↩ পেছনের ক্যামেরা</div><div class="pad" style="right:12px;flex-direction:column;gap:8px;align-items:flex-end"><button id="gear" aria-label="পেছনে যাওয়ার গিয়ার">↩ পেছনে (R)</button><div style="display:flex;gap:10px;align-items:flex-end"><button id="B" class="pedal">ব্রেক</button><button id="G" class="pedal">গ্যাস</button></div></div>
 <button id="cam">ক্যামেরা: পেছন</button>
 <div id="cd"></div>
 <canvas id="mm" width="195" height="195" aria-label="ম্যাপ"></canvas>
@@ -266,17 +281,17 @@ strip(-W+.18,-W+.48,.012,null,false,edgeLine);strip(W-.48,W-.18,.012,null,false,
 strip(-.16,.16,.014,null,true,new T.MeshLambertMaterial({color:'#f5c542',transparent:true,opacity:.95,side:T.DoubleSide})); // holud dashed centre line
 // vanga rasta: potholes + cracked patches + loose stones, same list drives the bump physics
 const HOLES=[];{let seed=987654321;const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
-for(let n=0;n<135;n++){const i=24+Math.floor(rnd()*(N-40)),lat=(rnd()*2-1)*(W-1.15),r=.75+rnd()*1.15,
+for(let n=0;n<80;n++){const i=24+Math.floor(rnd()*(N-40)),lat=(rnd()*2-1)*(W-1.15),r=.75+rnd()*1.15,
 q=P[i].clone().addScaledVector(side(i),lat);q.y+=roadY(i,lat);
 HOLES.push({x:q.x,y:q.y,z:q.z,r,depth:.14+rnd()*.2,rot:Math.atan2(dir(i).x,dir(i).z)+(rnd()-.5)*1.2})}
 const gd2=new T.Object3D();
 const patch=new T.InstancedMesh(new T.CircleGeometry(1,9).rotateX(-Math.PI/2),
-new T.MeshStandardMaterial({map:dirtTex,color:'#6d6f70',roughness:1,polygonOffset:true,polygonOffsetFactor:-2}),HOLES.length);
+new T.MeshStandardMaterial({map:dirtTex,color:'#8a8d8e',transparent:true,opacity:.55,roughness:1,polygonOffset:true,polygonOffsetFactor:-2}),HOLES.length);
 const hole=new T.InstancedMesh(new T.CircleGeometry(1,8).rotateX(-Math.PI/2),
-new T.MeshStandardMaterial({map:dirtTex,color:'#333638',roughness:1,polygonOffset:true,polygonOffsetFactor:-3}),HOLES.length);
+new T.MeshStandardMaterial({map:dirtTex,color:'#55595b',transparent:true,opacity:.6,roughness:1,polygonOffset:true,polygonOffsetFactor:-3}),HOLES.length);
 HOLES.forEach((o,i)=>{gd2.rotation.set(0,o.rot,0);gd2.position.set(o.x,o.y+.015,o.z);
-gd2.scale.set(o.r*1.45,1,o.r);gd2.updateMatrix();patch.setMatrixAt(i,gd2.matrix);
-gd2.position.y+=.012;gd2.scale.set(o.r,1,o.r*.68);gd2.updateMatrix();hole.setMatrixAt(i,gd2.matrix)});
+gd2.scale.set(o.r*.95,1,o.r*.7);gd2.updateMatrix();patch.setMatrixAt(i,gd2.matrix);
+gd2.position.y+=.012;gd2.scale.set(o.r*.6,1,o.r*.45);gd2.updateMatrix();hole.setMatrixAt(i,gd2.matrix)});
 patch.receiveShadow=hole.receiveShadow=true;patch.frustumCulled=hole.frustumCulled=false;scene.add(patch,hole);
 const stones=new T.InstancedMesh(new T.DodecahedronGeometry(.16,0),
 new T.MeshLambertMaterial({color:'#8b7d68'}),170);
@@ -1334,8 +1349,8 @@ inst(new T.BoxGeometry(1.9,.14,.14).translate(0,7.05,0),lam('#5d5348'),poles);
  scene.add(new T.LineSegments(wg,new T.LineBasicMaterial({color:'#26313a',transparent:true,opacity:.72})))}
 const flowers=[];
 for(let n=0;n<520;n++){const i=Math.random()*N|0,sd=side(i),sg=Math.random()<.5?-1:1;
- const px=P[i].x+sd.x*sg*R(W+.7,W+3.4),pz=P[i].z+sd.z*sg*R(W+.7,W+3.4),py=ground(px,pz);
- if(py<-2||!clearOfRoad(px,pz,W+.45))continue;
+ const px=P[i].x+sd.x*sg*R(W+1.8,W+4.2),pz=P[i].z+sd.z*sg*R(W+1.8,W+4.2),py=ground(px,pz);
+ if(py<-2||!clearOfRoad(px,pz,W+1.4))continue;
  flowers.push({x:px,y:py+.28,z:pz,s:R(.16,.34),c:pick(['#ff5a7a','#ffd23f','#ffffff','#ff8ac2','#b388ff'])})}
 inst(new T.IcosahedronGeometry(1,0),new T.MeshLambertMaterial({color:'#ffffff'}),flowers);
 const tea=[];
@@ -1460,7 +1475,7 @@ function others(dt){const ps=idx*SEG+palong;
 function bump(dt){const ps=idx*SEG+palong;for(const o of TRAFFIC){const ds=wrap(o.s-ps),dl=o.lat-plat,ow=o.w+1.15,ol=o.l+2.3;
 if(Math.abs(ds)>=ol||Math.abs(dl)>=ow)continue;
 const push=(dl>0?-1:1)*(ow-Math.abs(dl))*Math.min(1,dt*9);x+=S[idx].x*push;z+=S[idx].z*push;
-if(!o.hit&&(o.dirn<0||ds>0)){v*=o.dirn<0?.35:.65;o.hit=1;thud();cargo=Math.max(0,cargo-6)}
+if(!o.hit&&(o.dirn<0||ds>0)){v*=o.dirn<0?.35:.65;o.hit=1;thud();hurt(3,'ধাক্কায় কলা নষ্ট')}
 if(o.dirn>0&&ds>0)v=Math.min(v,Math.max(4,o.cur??o.sp))}}
 const place=()=>1;
 
@@ -1472,13 +1487,14 @@ b.onpointerup=off;b.onpointercancel=off;b.onlostpointercapture=off}
 const map={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'G',ArrowDown:'B'};
 addEventListener('keydown',e=>{if(map[e.key]){key[map[e.key]]=true;e.preventDefault()}});addEventListener('keyup',e=>{if(map[e.key])key[map[e.key]]=false});
 
-let x,z,h,v,idx,prog,time,run=false,first=true,intro=true,done=false,boost=0,lapSeen=0,palong=0,plat=0,cdLeft=0,goT=0,wa=0,sa=0,waT=0,waVel=0,waTVel=0,saVel=0,kdVel=0,yawVel=0,accS=0,carYS=null,camDistS=9,camHgtS=4.2,shakeT=0,grab=null,thr=0,brk=0,rev=false,pend=null,rc=0,revBeep=0,ax=0,cargo=100,danger=0,fall=0,fallVy=0,fallVx=0,fallVz=0,safeKmh=55,slideX=0,slideZ=0,bumpY=0,bumpCd=0,wallCd=0,rollS=0,pitchS=0,fallTilt=0,camH=0,paused=false,cpSeen=0,cpMsgT=0;
+let x,z,h,v,idx,prog,time,run=false,first=true,intro=true,done=false,boost=0,lapSeen=0,palong=0,plat=0,cdLeft=0,goT=0,wa=0,sa=0,waT=0,waVel=0,waTVel=0,saVel=0,kdVel=0,yawVel=0,accS=0,carYS=null,camDistS=9,camHgtS=4.2,shakeT=0,grab=null,thr=0,brk=0,rev=false,pend=null,rc=0,revBeep=0,ax=0,cargo=100,danger=0,fall=0,fallVy=0,fallVx=0,fallVz=0,safeKmh=55,slideX=0,slideZ=0,bumpY=0,bumpCd=0,wallCd=0,rollS=0,pitchS=0,fallTilt=0,camH=0,paused=false,cpSeen=0,cpMsgT=0,cargoWhy='',cargoWhyT=0;
 const damp=(a,b,r,dt)=>a+(b-a)*(1-Math.exp(-r*dt));
 const spring=(a,b,vel,om,dt)=>{const e=Math.exp(-om*dt),ch=a-b,t=(vel+om*ch)*dt;return[b+(ch+t)*e,(vel-om*t)*e]}; // critically damped: overshoot/dol nai
 const camLook=new V();
 let sensIdx=1;try{sensIdx=Math.min(2,Math.max(0,+localStorage.getItem('sens')||1))}catch(e){}
 const SENS=[.36,.52,.75]; // kom sensitive: chhoto tan-e gari dure sore na
-function reset(){birdReset();planeReset();idx=0;prog=0;time=0;v=0;cargo=100;danger=0;fall=0;fallVy=0;slideX=slideZ=bumpY=bumpCd=wallCd=rollS=pitchS=fallTilt=0;$('warn').textContent='';x=P[0].x;z=P[0].z;const d=dir(0);h=Math.atan2(d.x,d.z);first=true;wa=sa=waT=waVel=waTVel=saVel=kdVel=yawVel=accS=thr=brk=ax=0;carYS=null;camDistS=9;camHgtS=4.2;shakeT=0;rev=false;pend=null;rc=0;revBeep=0;done=false;car.rotation.order='YXZ';car.rotation.set(0,h,0);boost=lapSeen=palong=plat=cdLeft=goT=0;camH=h;cpSeen=0;cpMsgT=0;paused=false;$('paused').style.display='none';cpGates.forEach(g=>g.color.set('#ffc235'));$('cd').textContent='';resetOthers();setGear()}
+function hurt(amt,why){if(amt<=0)return;cargo=Math.max(0,cargo-amt);cargoWhy=why;cargoWhyT=2.2}
+function reset(){birdReset();planeReset();idx=0;prog=0;time=0;v=0;cargo=100;danger=0;fall=0;fallVy=0;slideX=slideZ=bumpY=bumpCd=wallCd=rollS=pitchS=fallTilt=0;$('warn').textContent='';x=P[0].x;z=P[0].z;const d=dir(0);h=Math.atan2(d.x,d.z);first=true;wa=sa=waT=waVel=waTVel=saVel=kdVel=yawVel=accS=thr=brk=ax=0;carYS=null;camDistS=9;camHgtS=4.2;shakeT=0;rev=false;pend=null;rc=0;revBeep=0;done=false;car.rotation.order='YXZ';car.rotation.set(0,h,0);boost=lapSeen=palong=plat=cdLeft=goT=0;camH=h;cpSeen=0;cpMsgT=0;cargoWhy='';cargoWhyT=0;paused=false;$('paused').style.display='none';cpGates.forEach(g=>g.color.set('#ffc235'));$('cd').textContent='';resetOthers();setGear()}
 const wl=$('wheel'),ang=e=>{const r=wl.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};let pa;
 wl.onpointerdown=e=>{e.preventDefault();if(grab!==null)return;const b=wl.getBoundingClientRect();
 if(Math.hypot(e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2)<wl.offsetWidth*.19){horn();return}grab=e.pointerId;pa=ang(e);try{wl.setPointerCapture(grab)}catch(_){}};
@@ -1505,10 +1521,10 @@ const sndIcon=()=>$('snd').textContent=muted?'🔇':'🔊';sndIcon();
 $('snd').onpointerdown=e=>{e.preventDefault();muted=!muted;try{localStorage.setItem('mute',muted?'1':'0')}catch(e){}if(master)master.gain.value=muted?0:1;sndIcon()};
 addEventListener('keydown',e=>{if((e.key==='h'||e.key==='H')&&!e.repeat)horn()});
 const INFO=$('info').innerHTML;
-function menu(){const mid=!intro&&!done;$('resume').style.display=mid?'block':'none';$('go').textContent=done?'আবার খেলুন':mid?'নতুন করে শুরু':'শুরু করুন';$('mm').style.visibility='hidden';$('msg').style.display='flex'}
+function menu(){document.body.classList.add('menuon');const mid=!intro&&!done;$('resume').style.display=mid?'block':'none';$('go').textContent=done?'আবার খেলুন':mid?'নতুন করে শুরু':'শুরু করুন';$('mm').style.visibility='hidden';$('msg').style.display='flex'}
 const frozen=()=>paused||$('big').style.display==='block'||(!intro&&$('msg').style.display!=='none');
-$('resume').onclick=()=>{audio();$('mm').style.visibility='';$('msg').style.display='none'};
-$('go').onclick=()=>{lockLandscape();audio();$('mm').style.visibility='';reset();got=0;intro=false;run=false;cdLeft=2.4;$('cd').textContent=bn(3);$('info').innerHTML=INFO;$('msg').style.display='none'};
+$('resume').onclick=()=>{document.body.classList.remove('menuon');audio();$('mm').style.visibility='';$('msg').style.display='none'};
+$('go').onclick=()=>{document.body.classList.remove('menuon');lockLandscape();audio();$('mm').style.visibility='';reset();got=0;intro=false;run=false;cdLeft=2.4;$('cd').textContent=bn(3);$('info').innerHTML=INFO;$('msg').style.display='none'};
 const mg=$('mm').getContext('2d');$('mm').onpointerdown=()=>{if(!run)menu()};
 function map2d(){mg.setTransform(1.5,0,0,1.5,0,0);const at=(x,z)=>[65+x*.25,65+z*.25],dot=(x,z,col,r)=>{mg.fillStyle=col;mg.beginPath();mg.arc(...at(x,z),r,0,7);mg.fill()};
 mg.fillStyle='#9cc9ea';mg.fillRect(0,0,130,130);mg.beginPath();for(let i=0;i<N;i+=4)mg.lineTo(...at(P[i].x,P[i].z));mg.closePath();
@@ -1546,8 +1562,8 @@ wl.style.transform='rotate('+wa+'deg)';
 if(pend!==null&&Math.abs(v)<.45){rev=pend;pend=null;v=0;setGear();beep([rev?880:660],.14,'square',.06)}
 {const tt=(key.G&&pend===null)?1:0,bt=(key.B||pend!==null)?1:0;
 thr=damp(thr,tt,tt>thr?3.4:5.5,dt);brk=damp(brk,bt,bt>brk?8:6,dt)}const ov=v;
-if(run){time+=dt;const rd=dir(idx),slope=rd.y*Math.cos(h-Math.atan2(rd.x,rd.z));
-accS=damp(accS,thr*(rev?-5.2:10.5*(1-Math.max(0,v)/26))-7.8*slope,5,dt); // jerk kom: gas dile hothat laph nai
+if(run){if(Math.abs(v)>.6||thr>.2)time+=dt;const rd=dir(idx),slope=rd.y*Math.cos(h-Math.atan2(rd.x,rd.z));
+accS=damp(accS,thr*(rev?-4.2:7.2*(1-Math.max(0,v)/24))-7.8*slope,5,dt); // jerk kom: gas dile hothat laph nai
 v+=accS*dt;
 const wet01=Math.min(1,(typeof envWet!=='undefined'?envWet:0));
 const res=(.28+v*v*.0032+brk*28*(1-wet01*.28))*dt; // brishti-te brake kom dhore
@@ -1580,7 +1596,7 @@ let lat=(x-P[k].x)*s.x+(z-P[k].z)*s.z;
  // Onek beshi overspeed holei khub halka baire tan, steering diyei samlano jay.
  if(run&&over>18&&v>0){const out=Math.sign(TURN[k])||1,acc=Math.min(.28,(over-18)*.006*(0.5+bend)*(1+Math.min(1,(typeof envWet!=='undefined'?envWet:0))*.7)); // bheja rastay beshi slide
   slideX+=s.x*out*acc*dt;slideZ+=s.z*out*acc*dt}
- if(run&&over>0&&v>0){cargo=Math.max(0,cargo-over*dt*.02);
+ if(run&&over>0&&v>0){hurt(over*dt*.006,'বেশি গতিতে কলা নষ্ট');
   if(Math.random()<dt*1.5)beep([740],.09,'square',.04)}
  const gripDecay=Math.exp(-(Math.abs(lat)>W?5:7)*(1-Math.min(1,(typeof envWet!=='undefined'?envWet:0))*.35)*dt);slideX*=gripDecay;slideZ*=gripDecay;
  lat=(x-P[k].x)*s.x+(z-P[k].z)*s.z;
@@ -1596,17 +1612,17 @@ let lat=(x-P[k].x)*s.x+(z-P[k].z)*s.z;
    x-=s.x*(-UP[k])*pull;z-=s.z*(-UP[k])*pull;dropLat-=pull;lat-=(-UP[k])*pull}}
  if(run&&dropLat>W-.25){ // chaka dhare gele norom mati speed komay, kintu baire thele fele na;
   v*=Math.exp(-.25*dt); // steering ghuiye rastay fera jay
-  if(kmh>25)cargo=Math.max(0,cargo-dt*1.2)}
+  if(kmh>25)hurt(dt*.4,'রাস্তার বাইরে কলা নষ্ট')}
  wallCd=Math.max(0,wallCd-dt);
  if(upLat>W+.95){ // hill / retaining wall: crash and stop, do not fall
   const over2=upLat-(W+.95);x-=s.x*UP[k]*over2;z-=s.z*UP[k]*over2;
   const into=slideX*s.x*UP[k]+slideZ*s.z*UP[k];
   if(into>0){slideX-=s.x*UP[k]*into*1.35;slideZ-=s.z*UP[k]*into*1.35}
-  if(run&&wallCd<=0&&kmh>10){cargo=Math.max(0,cargo-5);thud();wallCd=.8}
+  if(run&&wallCd<=0&&kmh>10){hurt(2,'দেয়ালে ধাক্কায় কলা নষ্ট');thud();wallCd=.8}
   v*=Math.max(0,1-3.2*dt);lat=(x-P[k].x)*s.x+(z-P[k].z)*s.z}
  $('warn').textContent=cpMsgT>0?$('warn').textContent:pend!==null?(pend?'⏳ থামলে রিভার্স হবে':'⏳ থামলে সামনে যাবে'):!run?'':dropLat>W-.25?'⚠️ রাস্তার বাইরে! ভেতরে আসুন!':
   dropLat>W-1.3?'⚠️ খাদের ধার! আস্তে!':over>0?'⚠️ আস্তে! বাঁকে গতিসীমা '+bn(safeKmh):'';
- if(run&&dropLat>W+3.2){fall=.01;run=false;fallVy=.4;fallTilt=.30*(-UP[k]);cargo=Math.max(0,cargo-35);
+ if(run&&dropLat>W+3.2){fall=.01;run=false;fallVy=.4;fallTilt=.30*(-UP[k]);hurt(20,'পড়ে কলা নষ্ট');
   fallVx=Math.sin(h)*v*.55+slideX+s.x*(-UP[k])*5.5;
   fallVz=Math.cos(h)*v*.55+slideZ+s.z*(-UP[k])*5.5;
   if(birdState==='perched'||birdState==='in')birdFlyOff();thud();
@@ -1615,7 +1631,7 @@ let lat=(x-P[k].x)*s.x+(z-P[k].z)*s.z;
  bumpCd=Math.max(0,bumpCd-dt);let targetBump=0;
  if(run)for(const o of HOLES){const dx=x-o.x,dz=z-o.z,d2=dx*dx+dz*dz;
   if(d2<o.r*o.r){const f=1-Math.sqrt(d2)/o.r;targetBump=Math.min(targetBump,-o.depth*f);
-   if(bumpCd<=0&&kmh>16){cargo=Math.max(0,cargo-(kmh-16)*.055);thud();bumpCd=.45;
+   if(bumpCd<=0&&kmh>16){hurt((kmh-16)*.02,'গর্তে কলা নষ্ট');thud();bumpCd=.45;
     slideX+=(Math.random()-.5)*kmh*.004;slideZ+=(Math.random()-.5)*kmh*.004}
    v*=Math.max(0,1-.55*dt);break}}
  bumpY=damp(bumpY,targetBump,targetBump<bumpY?11:5.5,dt)}
@@ -1633,7 +1649,7 @@ sky.position.copy(cam.position);sun.target.position.copy(car.position);sun.posit
 camSideS=damp(camSideS,Math.max(-1,Math.min(1,TURN[idx]*5))-sa/135*.3,1.8,dt); // scenic camera: bak-er dike halka sore, drishyo dekha jay
 camDistS=damp(camDistS,(portrait?13.5:10.5)+Math.min(2.2,Math.abs(v)*.09),2.2,dt);camHgtS=damp(camHgtS,(portrait?6.4:5.0)+Math.min(1.1,Math.abs(v)*.045),2.2,dt);
 const want=new V(x-Math.sin(camH)*camDistS+Math.cos(camH)*camSideS*1.35,car.position.y+camHgtS,z-Math.cos(camH)*camDistS-Math.sin(camH)*camSideS*1.35);
-rc=damp(rc,(rev&&v<-.4&&view===0&&!intro)?1:0,2,dt); // reverse-e camera shamne giye pichon dekhay
+rc=damp(rc,(rev&&view===0&&!intro)?1:0,3.2,dt); // reverse-e camera shamne giye pichon dekhay
 if(rc>.01)want.lerp(new V(x+Math.sin(h)*10.5,car.position.y+5,z+Math.cos(h)*10.5),rc);
 const lookAhead=8*(1-2*rc);
 const lookWant=new V(x+Math.sin(h)*lookAhead+Math.cos(h)*camSideS*2.4,car.position.y+1.15+7*Math.max(...FALLS.map(f=>Math.max(0,1-Math.hypot(f.x-x,f.z-z)/110))),z+Math.cos(h)*lookAhead-Math.sin(h)*camSideS*2.4);
@@ -1645,9 +1661,12 @@ if(view===5){const f=FALLS.reduce((m,f)=>Math.hypot(f.x-x,f.z-z)<Math.hypot(m.x-
 else{const [fw,rt,up,look,ly]=[[0,-8,3.8,0,1.5],[0,8,3.8,0,1.5],[11,0,3.8,0,1.5],[2.1,0,3.3,16,1.8]][view-1];cam.position.set(x+sx*fw-sz*rt,cy+up,z+sz*fw+sx*rt);cam.lookAt(x+sx*look,cy+ly,z+sz*look)}}
 if(intro){const a=h+2.5+Math.sin(performance.now()*.0003)*.7;cam.position.set(x+Math.sin(a)*(portrait?14:11),car.position.y+(portrait?5:3.6),z+Math.cos(a)*(portrait?14:11));cam.lookAt(x,car.position.y-.3,z)}
 map2d();const kmhNow=Math.round(Math.abs(v)*3.6);
-$('spd').textContent=(rev?'R ':'')+bn(kmhNow)+'/'+bn(safeKmh)+' কিমি/ঘ';
+$('spd').textContent=(rev?'R ':'')+'গতি '+bn(kmhNow)+' · সীমা '+bn(safeKmh);
 $('spd').style.color=kmhNow>safeKmh?'#ff6b5e':'';
-$('rank').textContent='🍌 '+bn(Math.round(cargo))+'%';
+cargoWhyT=Math.max(0,cargoWhyT-dt);
+$('rank').textContent='🍌 '+bn(Math.round(cargo))+'%'+(cargoWhyT>0?' ('+cargoWhy+')':'');
+{const sd=Math.round(sa);$('steerind').textContent=Math.abs(sd)<4?'⬆ সোজা ০°':(sd>0?'➡ ডানে ':'⬅ বামে ')+bn(Math.abs(sd))+'°'}
+$('revcam').style.display=(rev&&view===0&&!intro)?'block':'none';
 $('time').textContent=bn(time.toFixed(1))+' সে';
 const pct=Math.max(0,Math.min(1,prog/N));
 if(run){const cp=Math.floor(pct*4);if(cp>cpSeen&&cp<4){cpSeen=cp;cpGates[cp-1].color.set('#2fbf71');
