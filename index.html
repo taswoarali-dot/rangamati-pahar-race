@@ -6,7 +6,7 @@
 <meta name="claude:search" content="A 3D banana delivery driving game in Bengali. Drive slowly from Rangamati to Chittagong over a winding mountain road with a load of bananas; overspeeding on bends makes the car slide and fall off the hill. On-screen steering wheel and pedals or keyboard, Rangamati scenery, minimap.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<script>if(!/[?&]v=20261228d/.test(location.search))location.replace(location.pathname+"?v=20261228d"+location.hash)</script>
+<script>if(!/[?&]v=20261228e/.test(location.search))location.replace(location.pathname+"?v=20261228e"+location.hash)</script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;overflow:hidden;background:#9fc3dc;font-family:system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -62,7 +62,7 @@ body.photo #prog,body.photo #score,body.photo #vig{display:none!important}
 </head>
 <body>
 <div id="hud"><span id="lap">রাঙামাটি → চট্টগ্রাম</span><span id="rank">🍌 ১০০%</span><span id="time">০.০ সে</span><span id="spd">০ কিমি/ঘ</span></div><div id="warn"></div>
-<div id="credits"><strong>Credits</strong><br>Pickup model: Pickup Truck by 00amza (CC BY) • Banana crate model: Banana crate by Zacxophone (Sketchfab Standard) • Tree model: Low Poly Tree Scene Free by Nicholas-3D (CC BY) • Bird model: Bird Orange by Wen Yeh (CC BY-NC-SA) • Plane model: Mikoyan Gourevitch MiG 3 by helijah (Sketchfab Standard) • Cathedral model: Cathedral by patrix (CC BY-SA) • Mill model: The Mill by cotman sam (CC BY-NC) • Taxi model: Animal Crossing Taxi - Fan Art by Trey Brown (CC BY) • Bus model: Japanese bus &quot;Nagoya City Bus&quot; (Aichi) by VRC-IW (CC BY-NC) • Farm truck model: Farm Truck (Free Raw Scan) by Renafox (CC BY) • Banana tree model: Banana Tree by Duznot (CC BY) • Pineapple model: Pineapple by vertexgrocer (CC BY)</div>
+<div id="credits"><strong>Credits</strong><br>Pickup model: Pickup Truck by 00amza (CC BY) • Banana crate model: Banana crate by Zacxophone (Sketchfab Standard) • Tree model: Low Poly Tree Scene Free by Nicholas-3D (CC BY) • Bird model: Bird Orange by Wen Yeh (CC BY-NC-SA) • Plane model: Mikoyan Gourevitch MiG 3 by helijah (Sketchfab Standard) • Cathedral model: Cathedral by patrix (CC BY-SA) • Mill model: The Mill by cotman sam (CC BY-NC) • Taxi model: Animal Crossing Taxi - Fan Art by Trey Brown (CC BY) • Bus model: Japanese bus &quot;Nagoya City Bus&quot; (Aichi) by VRC-IW (CC BY-NC) • Farm truck model: Farm Truck (Free Raw Scan) by Renafox (CC BY) • Banana tree model: Banana Tree by Duznot (CC BY) • Pineapple model: Pineapple by vertexgrocer (CC BY) • House model: old village house - indian game asset by nayan pachori (CC BY) • Cow model: Cow by kenchoo (Sketchfab Standard) • Rocks model: Low Poly Rocks by m53studio (CC BY) • Banana plants model: Banana Plants FREE Low Poly by Lady Lion Studios (CC BY) • Market stall model: Low poly Market Stall pack by assetfactory (Sketchfab Standard) • Farmer model: Low Poly Farmer Man by chroma3d (Sketchfab Standard)</div>
 <button id="creditsbtn" aria-expanded="true">Credits</button>
 <script>(()=>{const c=document.getElementById('credits'),b=document.getElementById('creditsbtn');let open=true;const show=v=>{open=v;c.classList.toggle('hide',!v);b.setAttribute('aria-expanded',String(v))};let timer=setTimeout(()=>show(false),3000);b.addEventListener('click',()=>{clearTimeout(timer);show(!open)})})();</script>
 <div id="wheel" aria-label="স্টিয়ারিং"><svg viewBox="0 0 100 100" width="100%" height="100%"><g fill="none" stroke="#161616"><circle cx="50" cy="50" r="43" stroke-width="12"/><path d="M8 50H92M50 50V92" stroke-width="9"/></g><circle cx="50" cy="50" r="49" fill="none" stroke="#fff8" stroke-width="1.5"/><circle cx="50" cy="50" r="17" fill="#2b2b2b" stroke="#ccc" stroke-width="2"/><text x="50" y="56" font-size="16" text-anchor="middle">📯</text><rect x="47" y="1" width="6" height="12" fill="#ffc235"/></svg></div>
@@ -96,7 +96,7 @@ const bn0=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const hide=()=>{if(done)return;done=true;const l=$('load');if(l){l.style.opacity='0';setTimeout(()=>l.remove(),600)}};
 lm.onProgress=(u,loaded,total)=>{const pc=total?Math.round(loaded/total*100):0;
  const f=$('loadfill'),t=$('loadpct');if(f)f.style.width=pc+'%';if(t)t.textContent=bn0(pc)+'%';
- if(loaded>=12)hide()};
+ if(loaded>=24)hide()};
 lm.onLoad=()=>setTimeout(()=>{const f=$('loadfill');if(f&&parseInt(f.style.width)>=99)hide()},800);
 lm.onError=u=>console.warn('load error',u);
 setTimeout(hide,30000)}
@@ -948,6 +948,104 @@ new T.GLTFLoader().load('banana_tree.glb?v=20261228b',g=>{
    im.setMatrixAt(idx,dummy2.matrix.clone().multiply(inner).multiply(part.matrixWorld))});
   im.castShadow=true;im.receiveShadow=true;im.frustumCulled=false;scene.add(im)}
 },undefined,e=>console.warn('Banana tree GLB load failed, procedural banana trees only',e));
+// --- Sketchfab village models (28 Dec): house, cow, rocks, banana plants,
+// market stalls, farmer. Shob halka kora (mot ~1.9 MB): house 4.0MB->312KB
+// (texture 1024px), banana plants 7.9MB->324KB (ekta gach, texture 512px),
+// market stall pack 3.6MB->578KB (3 variant, cluster decimate), farmer
+// 951KB->150KB, cow 260KB ar rocks 28KB jemon chilo. Model gula base y=0,
+// majhkhane center kora (cow/rocks chara), tai rastar pase bosano sohoj.
+const cowMixers=[];let cowLastT=0;
+{const prevAnim2=globalThis.peopleAnim;
+globalThis.peopleAnim=()=>{if(prevAnim2)prevAnim2();
+ const dt=Math.min(.05,Math.max(0,wind.value-cowLastT));cowLastT=wind.value;
+ for(const m of cowMixers)m.update(dt)}}
+const vrnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+// rastar pase jayga khuje: onno bend-er rastay jeno na pore, panite/temple-e na
+function roadSpots(count,start,step,off,clear,seed0){
+ const spots=[];
+ for(let s=0;s<count;s++){const pref=s%2?1:-1;let done=false;
+  for(const di of [0,4,-4,8,-8,13,-13,19,-19]){if(done)break;
+   const i=((start+s*step+di)%N+N)%N,sd=side(i);
+   for(const k of [pref,-pref]){if(done)break;
+    for(const extra of [0,2.5,5,8]){
+     const o=off+vrnd(seed0+s*7+extra)*2+extra,
+           x=P[i].x+sd.x*k*o,z=P[i].z+sd.z*k*o,gy=ground(x,z);
+     if(gy<-2.5||inTemple(x,z)||Math.abs(gy-P[i].y)>9)continue;
+     if(FALLS.some(f=>Math.hypot(x-f.x,z-f.z)<16))continue;
+     if(P.some(q=>(q.x-x)**2+(q.z-z)**2<clear*clear))continue;
+     spots.push({x,y:gy,z,ry:Math.atan2(-sd.x*k,-sd.z*k),k,i});done=true;break}}}}
+ return spots}
+function instancedParts(root,spots){
+ root.updateMatrixWorld(true);const parts=[];
+ root.traverse(o=>{if(o.isMesh)parts.push(o)});
+ const d=new T.Object3D();
+ for(const part of parts){
+  const im=new T.InstancedMesh(part.geometry,part.material,spots.length);
+  spots.forEach((sp,idx)=>{
+   d.position.set(sp.x,sp.y,sp.z);d.rotation.set(0,sp.ry,0);
+   d.scale.setScalar(sp.sc||1);d.updateMatrix();
+   im.setMatrixAt(idx,d.matrix.clone().multiply(part.matrixWorld))});
+  im.castShadow=true;im.receiveShadow=true;im.frustumCulled=false;scene.add(im)}}
+// gram-er ghar: 8ta, rastar dike mukh kore
+new T.GLTFLoader().load('village_house.glb?v=20261228e',g=>{
+ for(const sp of roadSpots(8,52,71,W+10.5,W+5.6,11)){
+  const m=g.scene.clone(true);
+  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+  m.position.set(sp.x,sp.y-.15,sp.z);m.rotation.y=sp.ry;
+  m.scale.setScalar(.92+vrnd(sp.i)*.3);scene.add(m)}
+},undefined,e=>console.warn('Village house GLB load failed',e));
+// bajar-er dokan: 3 rokom stall, mot 9ta, shamna rastar dike (model-er front -Z)
+for(let v=0;v<3;v++)new T.GLTFLoader().load('market_stall'+v+'.glb?v=20261228e',g=>{
+ for(const sp of roadSpots(3,88+v*23,197,W+4.4,W+2.6,31+v*17)){
+  const m=g.scene.clone(true);
+  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+  m.position.set(sp.x,sp.y-.08,sp.z);m.rotation.y=sp.ry+Math.PI;scene.add(m)}
+},undefined,e=>console.warn('Market stall GLB load failed',e));
+// farmer: dokan/ghar-er kache darano 10 jon, instanced (11 draw call)
+new T.GLTFLoader().load('farmer.glb?v=20261228e',g=>{
+ const spots=roadSpots(10,70,57,W+3.1,W+1.2,53);
+ spots.forEach((sp,i)=>{sp.y-=.03;sp.ry+=(vrnd(i*3+7)-.5)*.9;sp.sc=.96+vrnd(i*5)*.1});
+ instancedParts(g.scene,spots);
+},undefined,e=>console.warn('Farmer GLB load failed',e));
+// notun kola gach: 16ta, ager banana tree-r majhe majhe
+new T.GLTFLoader().load('banana_plant.glb?v=20261228e',g=>{
+ const spots=roadSpots(16,30,37,W+4.6,W+2.9,71);
+ spots.forEach((sp,i)=>{sp.y-=.15;sp.ry=vrnd(i*11+3)*6.283;sp.sc=.85+vrnd(i*7)*.45});
+ instancedParts(g.scene,spots);
+},undefined,e=>console.warn('Banana plant GLB load failed',e));
+// pathor: 9 rokom, mot 90ta rastar dhare/pahare chhorano, instanced
+new T.GLTFLoader().load('rocks.glb?v=20261228e',g=>{
+ g.scene.updateMatrixWorld(true);const variants=[];
+ g.scene.traverse(o=>{if(o.isMesh)variants.push(o)});
+ const spots=roadSpots(90,10,7,W+2.4,W+.7,97);
+ const d=new T.Object3D();
+ variants.forEach((part,vi)=>{
+  const mine=spots.filter((_,i)=>i%variants.length===vi);
+  if(!mine.length)return;
+  const im=new T.InstancedMesh(part.geometry,
+   new T.MeshLambertMaterial({color:'#8d8578'}),mine.length);
+  mine.forEach((sp,idx)=>{
+   d.position.set(sp.x,sp.y-.12,sp.z);
+   d.rotation.set(vrnd(idx*3+vi)*.5,vrnd(idx*7+vi)*6.283,vrnd(idx*5+vi)*.5);
+   const sc=5+vrnd(idx*13+vi)*10;d.scale.set(sc,sc*(.7+vrnd(idx+vi)*.6),sc);
+   d.updateMatrix();im.setMatrixAt(idx,d.matrix)});
+  im.castShadow=true;im.receiveShadow=true;im.frustumCulled=false;scene.add(im)});
+},undefined,e=>console.warn('Rocks GLB load failed',e));
+// goru: 6ta, ghas khay (Eating/Idle animation). Skinned model clone korle
+// skeleton bhenge jay, tai prottekta alada load (browser cache theke ashe).
+for(const sp of roadSpots(6,120,89,W+6.2,W+2.2,113)){
+ new T.GLTFLoader().load('cow.glb?v=20261228e',g=>{
+  const m=g.scene;
+  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+  m.position.set(sp.x,sp.y-.05,sp.z);
+  m.rotation.y=vrnd(sp.i*3)*6.283;m.scale.setScalar(.34);
+  scene.add(m);
+  if(g.animations&&g.animations.length){
+   const mix=new T.AnimationMixer(m);
+   const clip=g.animations[sp.i%2?0:g.animations.length-1];
+   mix.clipAction(clip).play();mix.update(vrnd(sp.i)*4);
+   cowMixers.push(mix)}
+ },undefined,e=>console.warn('Cow GLB load failed',e))}
 let planeOsc=null,planeOsc2=null,planeVol=null,planeNoise=null;
 function planeAudio(){if(!ac||planeOsc)return;try{
  planeVol=ac.createGain();planeVol.gain.value=0;
