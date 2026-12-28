@@ -6,7 +6,7 @@
 <meta name="claude:search" content="A 3D banana delivery driving game in Bengali. Drive slowly from Rangamati to Chittagong over a winding mountain road with a load of bananas; overspeeding on bends makes the car slide and fall off the hill. On-screen steering wheel and pedals or keyboard, Rangamati scenery, minimap.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<script>if(!/[?&]v=20261228h/.test(location.search))location.replace(location.pathname+"?v=20261228h"+location.hash)</script>
+<script>if(!/[?&]v=20261228i/.test(location.search))location.replace(location.pathname+"?v=20261228i"+location.hash)</script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;overflow:hidden;background:#9fc3dc;font-family:system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -62,7 +62,7 @@ body.photo #prog,body.photo #score,body.photo #vig{display:none!important}
 </head>
 <body>
 <div id="hud"><span id="lap">রাঙামাটি → চট্টগ্রাম</span><span id="rank">🍌 ১০০%</span><span id="time">০.০ সে</span><span id="spd">০ কিমি/ঘ</span></div><div id="warn"></div>
-<div id="credits"><strong>Credits</strong><br>Pickup model: Pickup Truck by 00amza (CC BY) • Banana crate model: Banana crate by Zacxophone (Sketchfab Standard) • Tree model: Low Poly Tree Scene Free by Nicholas-3D (CC BY) • Bird model: Bird Orange by Wen Yeh (CC BY-NC-SA) • Plane model: Mikoyan Gourevitch MiG 3 by helijah (Sketchfab Standard) • Cathedral model: Cathedral by patrix (CC BY-SA) • Mill model: The Mill by cotman sam (CC BY-NC) • Taxi model: Animal Crossing Taxi - Fan Art by Trey Brown (CC BY) • Bus model: Japanese bus &quot;Nagoya City Bus&quot; (Aichi) by VRC-IW (CC BY-NC) • Farm truck model: Farm Truck (Free Raw Scan) by Renafox (CC BY) • Banana tree model: Banana Tree by Duznot (CC BY) • Pineapple model: Pineapple by vertexgrocer (CC BY) • House model: old village house - indian game asset by nayan pachori (CC BY) • Cow model: Cow by kenchoo (Sketchfab Standard) • Rocks model: Low Poly Rocks by m53studio (CC BY) • Banana plants model: Banana Plants FREE Low Poly by Lady Lion Studios (CC BY) • Market stall model: Low poly Market Stall pack by assetfactory (Sketchfab Standard) • Farmer model: Low Poly Farmer Man by chroma3d (Sketchfab Standard)</div>
+<div id="credits"><strong>Credits</strong><br>Pickup model: Pickup Truck by 00amza (CC BY) • Banana crate model: Banana crate by Zacxophone (Sketchfab Standard) • Tree model: Low Poly Tree Scene Free by Nicholas-3D (CC BY) • Bird model: Bird Orange by Wen Yeh (CC BY-NC-SA) • Plane model: Mikoyan Gourevitch MiG 3 by helijah (Sketchfab Standard) • Cathedral model: Cathedral by patrix (CC BY-SA) • Mill model: The Mill by cotman sam (CC BY-NC) • Taxi model: Animal Crossing Taxi - Fan Art by Trey Brown (CC BY) • Bus model: Japanese bus &quot;Nagoya City Bus&quot; (Aichi) by VRC-IW (CC BY-NC) • Farm truck model: Farm Truck (Free Raw Scan) by Renafox (CC BY) • Banana tree model: Banana Tree by Duznot (CC BY) • Pineapple model: Pineapple by vertexgrocer (CC BY) • House model: old village house - indian game asset by nayan pachori (CC BY) • Cow model: Cow by kenchoo (Sketchfab Standard) • Rocks model: Low Poly Rocks by m53studio (CC BY) • Banana plants model: Banana Plants FREE Low Poly by Lady Lion Studios (CC BY) • Market stall model: Low poly Market Stall pack by assetfactory (Sketchfab Standard) • Farmer model: Low Poly Farmer Man by chroma3d (Sketchfab Standard) • Waterfall model: Waterfall Paradise FREE by DEDROX (CC BY) • Goat model: Goat by sambasivarao (CC BY) • Tea garden model: Tea Garden by Metazeon (CC BY) • Boat model: Boat with Oars by Kitaec312 (CC BY) • Wooden bridge model: Simple Wooden Bridge by Memorie (CC BY)</div>
 <button id="creditsbtn" aria-expanded="true">Credits</button>
 <script>(()=>{const c=document.getElementById('credits'),b=document.getElementById('creditsbtn');let open=true;const show=v=>{open=v;c.classList.toggle('hide',!v);b.setAttribute('aria-expanded',String(v))};let timer=setTimeout(()=>show(false),3000);b.addEventListener('click',()=>{clearTimeout(timer);show(!open)})})();</script>
 <div id="wheel" aria-label="স্টিয়ারিং"><svg viewBox="0 0 100 100" width="100%" height="100%"><g fill="none" stroke="#161616"><circle cx="50" cy="50" r="43" stroke-width="12"/><path d="M8 50H92M50 50V92" stroke-width="9"/></g><circle cx="50" cy="50" r="49" fill="none" stroke="#fff8" stroke-width="1.5"/><circle cx="50" cy="50" r="17" fill="#2b2b2b" stroke="#ccc" stroke-width="2"/><text x="50" y="56" font-size="16" text-anchor="middle">📯</text><rect x="47" y="1" width="6" height="12" fill="#ffc235"/></svg></div>
@@ -96,7 +96,7 @@ const bn0=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const hide=()=>{if(done)return;done=true;const l=$('load');if(l){l.style.opacity='0';setTimeout(()=>l.remove(),600)}};
 lm.onProgress=(u,loaded,total)=>{const pc=total?Math.round(loaded/total*100):0;
  const f=$('loadfill'),t=$('loadpct');if(f)f.style.width=pc+'%';if(t)t.textContent=bn0(pc)+'%';
- if(loaded>=24)hide()};
+ if(loaded>=29)hide()};
 lm.onLoad=()=>setTimeout(()=>{const f=$('loadfill');if(f&&parseInt(f.style.width)>=99)hide()},800);
 lm.onError=u=>console.warn('load error',u);
 setTimeout(hide,30000)}
@@ -1046,6 +1046,88 @@ for(const sp of roadSpots(6,120,89,W+6.2,W+2.2,113)){
    mix.clipAction(clip).play();mix.update(vrnd(sp.i)*4);
    cowMixers.push(mix)}
  },undefined,e=>console.warn('Cow GLB load failed',e))}
+
+// --- Sketchfab nature models (28 Dec, 2nd pack): waterfall, goat, tea
+// garden, boat, wooden bridge. Shob halka kora: waterfall 2.7MB/44k tri ->
+// 240KB/12k tri (cluster decimate), goat 796KB->79KB, boat 3.9MB->110KB,
+// bridge 3.0MB->84KB (texture 512px, normal/metal map bad). Tea garden
+// chilo 39MB/972k tri photogrammetry — cluster decimate (cell 4) kore
+// 427KB/21k tri, texture 512px; dure pahare bosano bole detail komleo
+// cha-baganer sobuj dhap bujha jabe. Model gula base y=0, center kora.
+// chagol: 8ta rastar pase, instanced. Model ~107 ucha, scale .01 => ~1.07.
+new T.GLTFLoader().load('goat.glb?v=20261228i',g=>{
+ const spots=roadSpots(8,145,67,W+3.6,W+1.4,131);
+ spots.forEach((sp,i)=>{sp.y-=.02;sp.ry=vrnd(i*7+3)*6.283;sp.sc=.009+vrnd(i*3)*.0025});
+ instancedParts(g.scene,spots);
+},undefined,e=>console.warn('Goat GLB load failed',e));
+// waterfall: 2ta boro jhorna rastar pase pahare, mukh rastar dike (+Z front).
+// Model 10.8x10.6x12, scale 1.45 => ~15 ucha.
+new T.GLTFLoader().load('waterfall.glb?v=20261228i',g=>{
+ for(const sp of roadSpots(2,210,270,W+15,W+10,149)){
+  const m=g.scene.clone(true);
+  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+  m.position.set(sp.x,sp.y-1.2,sp.z);m.rotation.y=sp.ry;
+  m.scale.setScalar(1.45);scene.add(m)}
+},undefined,e=>console.warn('Waterfall GLB load failed',e));
+// kather setu: 3ta, rastar paser khal/dharer upor lomba dik rastar dike.
+// Model 800x503x1070, scale .012 => 12.8 lomba, 6 ucha; pillar mati-te dubano.
+new T.GLTFLoader().load('wooden_bridge.glb?v=20261228i',g=>{
+ for(const sp of roadSpots(3,260,173,W+9.5,W+6,167)){
+  const m=g.scene.clone(true);
+  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+  m.position.set(sp.x,sp.y-1.4,sp.z);m.rotation.y=sp.ry;scene.add(m);
+  m.scale.setScalar(.012)}
+},undefined,e=>console.warn('Wooden bridge GLB load failed',e));
+// nouka: lake/panir upor 4ta, halka dheu-e dole. Model 229x138x687,
+// scale .009 => ~6.2 lomba. Pani y=-3, hull ektu dubiye bosano.
+const boatList=[];
+{const prevBoat=globalThis.peopleAnim;
+ globalThis.peopleAnim=()=>{if(prevBoat)prevBoat();const t=wind.value;
+  for(const b of boatList){b.m.position.y=b.y+Math.sin(t*.9+b.ph)*.09;
+   b.m.rotation.z=Math.sin(t*.7+b.ph)*.035;b.m.rotation.x=Math.sin(t*.55+b.ph*2)*.02}}}
+new T.GLTFLoader().load('boat.glb?v=20261228i',g=>{
+ const roadD=(x,z)=>Math.min(...P.map(q=>Math.hypot(q.x-x,q.z-z)));
+ const spots=[];
+ if(LAKES.length)for(const l of LAKES){
+  let best=null;
+  for(let dx=-l.r*.7;dx<=l.r*.7;dx+=4)for(let dz=-l.r*.7;dz<=l.r*.7;dz+=4){
+   const x=l.x+dx,z=l.z+dz;
+   if(ground(x,z)>-5.5||roadD(x,z)<20)continue;
+   const sc=Math.min(roadD(x,z),55)-Math.hypot(dx,dz)*.4;
+   if(!best||sc>best.sc)best={x,z,sc}}
+  if(best)spots.push(best)}
+ else for(let x=-300;x<=300&&spots.length<4;x+=10)for(let z=-300;z<=300&&spots.length<4;z+=10){
+  if(ground(x,z)<-7&&roadD(x,z)>28&&roadD(x,z)<95&&
+     spots.every(s=>Math.hypot(s.x-x,s.z-z)>70))spots.push({x,z})}
+ spots.slice(0,4).forEach((sp,i)=>{
+  const m=g.scene.clone(true);
+  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+  m.position.set(sp.x,-2.78,sp.z);m.rotation.order='YXZ';
+  m.rotation.y=vrnd(i*13+5)*6.283;m.scale.setScalar(.009);
+  scene.add(m);boatList.push({m,y:-2.78,ph:i*1.7})});
+},undefined,e=>console.warn('Boat GLB load failed',e));
+// cha bagan: dure pahare 2ta boro sobuj dhap. Model 250x79x244,
+// scale .24 => ~60 chowra, ~19 ucha. Rasta theke onek dure rakha jate
+// square patch-er dhar rastay na ashe; niche mati-te dubano.
+new T.GLTFLoader().load('tea_garden.glb?v=20261228i',g=>{
+ const spots=[];
+ for(let s=0;s<2;s++)for(let t=0;t<400&&spots.length<=s;t++){
+  const i=(180+s*290+t*37)%N,sd=side(i),k=(s+t)%2?1:-1,o=72+(t%5)*7,
+        x=P[i].x+sd.x*k*o,z=P[i].z+sd.z*k*o;
+  if(Math.abs(x)>285||Math.abs(z)>285||inTemple(x,z))continue;
+  if(P.some(q=>Math.hypot(q.x-x,q.z-z)<54))continue;
+  if(FALLS.some(f=>Math.hypot(f.x-x,f.z-z)<48))continue;
+  if(LAKES.some(l=>Math.hypot(l.x-x,l.z-z)<l.r+36))continue;
+  if(spots.some(q=>Math.hypot(q.x-x,q.z-z)<110))continue;
+  const ys=[ground(x,z),ground(x-24,z-24),ground(x+24,z-24),ground(x-24,z+24),ground(x+24,z+24)];
+  if(Math.min(...ys)<-2.5)continue;
+  spots.push({x,z,y:Math.min(...ys),ry:Math.atan2(-sd.x*k,-sd.z*k)})}
+ for(const sp of spots){
+  const m=g.scene.clone(true);
+  m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+  m.position.set(sp.x,sp.y-2.5,sp.z);m.rotation.y=sp.ry;
+  m.scale.setScalar(.24);scene.add(m)}
+},undefined,e=>console.warn('Tea garden GLB load failed',e));
 let planeOsc=null,planeOsc2=null,planeVol=null,planeNoise=null;
 function planeAudio(){if(!ac||planeOsc)return;try{
  planeVol=ac.createGain();planeVol.gain.value=0;
