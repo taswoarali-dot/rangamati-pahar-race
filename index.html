@@ -6,7 +6,7 @@
 <meta name="claude:search" content="A 3D banana delivery driving game in Bengali. Drive slowly from Rangamati to Chittagong over a winding mountain road with a load of bananas; overspeeding on bends makes the car slide and fall off the hill. On-screen steering wheel and pedals or keyboard, Rangamati scenery, minimap.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<script>if(!/[?&]v=20261228y/.test(location.search))location.replace(location.pathname+"?v=20261228y"+location.hash)</script>
+<script>if(!/[?&]v=20261228z/.test(location.search))location.replace(location.pathname+"?v=20261228z"+location.hash)</script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;overflow:hidden;background:#9fc3dc;font-family:system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -180,10 +180,10 @@ const palmTex=tex(256,(g,r)=>{for(let y=6;y<244;y+=5){const L=122*Math.sin(Math.
 function bush(list,parts,count){const m=scatter(clumps(parts),'#fff',count,0,list);foliage(m,leafTex);m.material.side=T.FrontSide;m.material.emissive.set('#262626');m.material.vertexColors=true;return m}
 const sky=new T.Mesh(new T.SphereGeometry(700,24,12),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,
 vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-uniforms:{uNight:{value:0},uGrey:{value:0}},fragmentShader:'uniform float uNight,uGrey;varying vec3 p;float hash(vec3 q){return fract(sin(dot(q,vec3(12.9898,78.233,37.719)))*43758.5453);}void main(){vec3 d=normalize(p);vec3 day=mix(vec3(.92,.88,.76),vec3(.62,.78,.88),smoothstep(-.04,.16,p.y));day=mix(day,vec3(.16,.42,.76),smoothstep(.14,.62,p.y));float s=max(dot(d,normalize(vec3(.6,.3,.5))),0.);day+=vec3(1.,.72,.38)*(pow(s,5.)*.20+pow(s,42.)*.38+pow(s,350.)*1.15)*(1.-uGrey*.85);day+=vec3(.55,.68,.72)*pow(1.-abs(p.y),7.)*.16*(1.-uGrey);vec3 grey=mix(vec3(.62,.66,.68),vec3(.36,.43,.50),smoothstep(0.,.5,p.y));vec3 c=mix(day,grey,uGrey);vec3 night=mix(vec3(.05,.08,.16),vec3(.01,.02,.07),smoothstep(0.,.5,p.y));float md=max(dot(d,normalize(vec3(-.45,.42,-.35))),0.);night+=vec3(.9,.95,1.)*(pow(md,900.)*1.3+pow(md,24.)*.12);float st=step(.997,hash(floor(d*110.)))*smoothstep(.06,.25,p.y);night+=vec3(st*.8);c=mix(c,night,uNight)+uGrey*uNight*vec3(.03,.035,.045);gl_FragColor=vec4(c,1.);\n#include <encodings_fragment>\n}'}));
+uniforms:{uNight:{value:0},uGrey:{value:0},uSunset:{value:0}},fragmentShader:'uniform float uNight,uGrey,uSunset;varying vec3 p;float hash(vec3 q){return fract(sin(dot(q,vec3(12.9898,78.233,37.719)))*43758.5453);}void main(){vec3 d=normalize(p);vec3 day=mix(vec3(.92,.88,.76),vec3(.62,.78,.88),smoothstep(-.04,.16,p.y));day=mix(day,vec3(.16,.42,.76),smoothstep(.14,.62,p.y));float s=max(dot(d,normalize(vec3(.6,.3,.5))),0.);day+=vec3(1.,.72,.38)*(pow(s,5.)*.20+pow(s,42.)*.38+pow(s,350.)*1.15)*(1.-uGrey*.85);day+=vec3(.55,.68,.72)*pow(1.-abs(p.y),7.)*.16*(1.-uGrey);vec3 grey=mix(vec3(.62,.66,.68),vec3(.36,.43,.50),smoothstep(0.,.5,p.y));vec3 c=mix(day,grey,uGrey);vec3 night=mix(vec3(.05,.08,.16),vec3(.01,.02,.07),smoothstep(0.,.5,p.y));float md=max(dot(d,normalize(vec3(-.45,.42,-.35))),0.);night+=vec3(.9,.95,1.)*(pow(md,900.)*1.3+pow(md,24.)*.12);float st=step(.997,hash(floor(d*110.)))*smoothstep(.06,.25,p.y);night+=vec3(st*.8);vec3 sunset=mix(vec3(1.,.45,.18),vec3(.45,.22,.48),smoothstep(0.,.55,p.y));float sd=max(dot(d,normalize(vec3(-.85,.06,.25))),0.);sunset+=vec3(1.,.55,.2)*(pow(sd,6.)*.45+pow(sd,90.)*1.2);c=mix(c,sunset,uSunset*(1.-uGrey*.7));c=mix(c,night,uNight)+uGrey*uNight*vec3(.03,.035,.045);gl_FragColor=vec4(c,1.);\n#include <encodings_fragment>\n}'}));
 sky.renderOrder=-1;scene.add(sky);ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=1.18;
 {const e=new T.Scene();e.add(new T.Mesh(new T.SphereGeometry(50,24,12),sky.material),new T.Mesh(new T.CircleGeometry(45,24).rotateX(-Math.PI/2).translate(0,-3,0),new T.MeshBasicMaterial({color:'#4a5534'})));scene.environment=new T.PMREMGenerator(ren).fromScene(e).texture}
-const N=600,W=5.4,pts=[]; // pahari rasta, aktu chowra jate aktu-tei baire na jay
+const N=600,W=COX?7.6:5.4,pts=[]; // Marine Drive chowra 4-lane // pahari rasta, aktu chowra jate aktu-tei baire na jay
 
 const MAPS=[['রাঙামাটি শহর',[[22.6531,92.1968,5,'রিজার্ভ বাজার'],[22.6472,92.1942,9,'পুলিশ সুপার অফিস'],[22.6393,92.1863,5,'তবলছড়ি বাজার'],[22.6376,92.1686,4,'আর্জেন্টিনা ব্রিজ'],[22.6379,92.1646,8,'আসামবস্তি'],[22.6544,92.1588,14,'রাঙাপানি রোড'],[22.6580,92.1536,20,'ভেদভেদী বাজার'],[22.6596,92.1557,19,''],[22.6556,92.1754,12,'ডিসি অফিস'],[22.6540,92.1786,7,'বনরূপা']]],
 ['রাঙামাটি–কাপ্তাই',[[22.6379,92.1646,10,'আসামবস্তি'],[22.5914,92.1711,18,'আই লাভ রাঙামাটি'],[22.5716,92.1805,6,'বরাদম'],[22.5040,92.2150,5,''],[22.4975,92.2085,4,'কাপ্তাই'],[22.5075,92.1452,14,'বড়ইছড়ি'],[22.6085,92.0978,22,'ঘাগড়া'],[22.6489,92.1389,18,'মানিকছড়ি'],[22.6580,92.1530,22,'ভেদভেদী'],[22.6520,92.1600,14,'']]],
@@ -235,7 +235,7 @@ function vn(x,z){const i=Math.floor(x),j=Math.floor(z),f=x-i,g=z-j,u=f*f*(3-2*f)
 function fbm(x,z){let s=0,a=.5,f=1;for(let o=0;o<5;o++){const r=1-Math.abs(vn(x*f,z*f)*2-1);s+=r*r*a;a*=.5;f*=2.1}return s}
 function hill(x,z){return Math.pow(vn(x/52,z/52),1.7)*60+vn(x/19,z/19)*9+fbm(x/30,z/30)*14-13}
 function ground(x,z){let best=1e9,k=0;for(let i=0;i<N;i+=2){const d=(P[i].x-x)**2+(P[i].z-z)**2;if(d<best){best=d;k=i}}
-const t=Math.min(1,Math.max(0,(Math.sqrt(best)-14)/45));let u=t;for(const f of FALLS)u*=Math.min(1,Math.max(0,(Math.hypot(x-f.x,z-f.z)-22)/20));const far=COX?(x<-55?-3.5:x<-25?-1.2+vn(x*.05,z*.05):1+vn(x*.04,z*.04)*3):Math.hypot(x,z)>Math.hypot(P[k].x,P[k].z)?P[k].y-56+hill(x,z)*.75:hill(x,z)-6; // niche gobhir upottoka/lake
+const t=Math.min(1,Math.max(0,(Math.sqrt(best)-14)/45));let u=t;for(const f of FALLS)u*=Math.min(1,Math.max(0,(Math.hypot(x-f.x,z-f.z)-22)/20));const far=COX?(x<-55?-3.5:x<-25?-1.2+vn(x*.05,z*.05):x>85?6+(x-85)*.22+hill(x,z)*.55:1+vn(x*.04,z*.04)*3+Math.max(0,x-45)*.06):Math.hypot(x,z)>Math.hypot(P[k].x,P[k].z)?P[k].y-56+hill(x,z)*.75:hill(x,z)-6; // niche gobhir upottoka/lake
 const sd=side(k),lat=(x-P[k].x)*sd.x+(z-P[k].z)*sd.z,cr=lat*UP[k],bench=P[k].y-1.2+(cr>5.9?Math.min(cr-5.9,22)*1.0:cr<-5.9?(COX?Math.max(cr+5.9,-6)*.35:Math.max(cr+5.9,-27)*1.08):0)
 let y=bench*(1-u)+far*u;const keep=Math.min(1,Math.max(0,(Math.sqrt(best)-12)/14));
 for(const l of LAKES)y+=(-9-y)*Math.min(1,Math.max(0,(l.r-Math.hypot(x-l.x,z-l.z))/(l.r*.35)))*keep;return y}
@@ -296,9 +296,48 @@ strip(-2.9,-1.5,.005,null,false,trackMat);strip(1.5,2.9,.005,null,false,trackMat
 const edgeLine=new T.MeshLambertMaterial({color:'#f2f2ea',transparent:true,opacity:.92,side:T.DoubleSide});
 strip(-W+.18,-W+.48,.012,null,false,edgeLine);strip(W-.48,W-.18,.012,null,false,edgeLine); // sada edge line
 strip(-.16,.16,.014,null,true,new T.MeshLambertMaterial({color:'#f5c542',transparent:true,opacity:.95,side:T.DoubleSide})); // holud dashed centre line
+if(COX){ // Marine Drive: 4 lane, majhkhane divider + double-arm lamp, somudrer dike guardrail
+const laneMat=new T.MeshLambertMaterial({color:'#ffffff',transparent:true,opacity:.9,side:T.DoubleSide});
+strip(-3.85,-3.65,.013,null,true,laneMat);strip(3.65,3.85,.013,null,true,laneMat);
+strip(-.75,-.58,.015,null,false,new T.MeshLambertMaterial({color:'#f5c542',side:T.DoubleSide}));
+strip(.58,.75,.015,null,false,new T.MeshLambertMaterial({color:'#f5c542',side:T.DoubleSide}));
+const gdM=new T.Object3D(),med=[],rail=[];
+for(let i=0;i<N;i+=3){const j=(i+3)%N,ry=Math.atan2(P[j].x-P[i].x,P[j].z-P[i].z),len=P[i].distanceTo(P[j])+.2;
+med.push({p:P[i].clone().add(P[j]).multiplyScalar(.5),ry,len});
+const sg=side(i).x>0?-1:1;rail.push({p:P[i].clone().add(P[j]).multiplyScalar(.5).addScaledVector(side(i),sg*(W+1.15)),ry,len})}
+const instM=(geo,mat,list,y)=>{const m=new T.InstancedMesh(geo,mat,list.length);
+list.forEach((r,i)=>{gdM.position.set(r.p.x,r.p.y+y,r.p.z);gdM.rotation.set(0,r.ry,0);gdM.scale.set(1,1,r.len);gdM.updateMatrix();m.setMatrixAt(i,gdM.matrix)});
+m.castShadow=m.receiveShadow=true;m.frustumCulled=false;scene.add(m)};
+instM(new T.BoxGeometry(1.05,.42,1),new T.MeshLambertMaterial({color:'#cfc9bb'}),med,.24);
+instM(new T.BoxGeometry(1.12,.14,1),new T.MeshLambertMaterial({color:'#2e7d4f'}),med,.52); // divider-e gachpala
+instM(new T.BoxGeometry(.14,.5,1),new T.MeshLambertMaterial({color:'#c8ccd0'}),rail,.62);
+instM(new T.BoxGeometry(.2,.16,1),new T.MeshLambertMaterial({color:'#e8ecee'}),rail,.92);
+for(let i=6;i<N;i+=18){const g=new T.Group(),p=P[i],ry=Math.atan2(dir(i).x,dir(i).z);
+const pole=new T.Mesh(new T.CylinderGeometry(.09,.14,7.6,8),new T.MeshLambertMaterial({color:'#3c4a52'}));
+pole.position.y=3.8;pole.castShadow=true;g.add(pole);
+for(const sg of[-1,1]){const arm=new T.Mesh(new T.CylinderGeometry(.05,.05,3.4,6),pole.material);
+arm.position.set(sg*1.55,7.35,0);arm.rotation.z=sg*1.32;g.add(arm);
+const bulb=new T.Mesh(new T.SphereGeometry(.3,10,8),new T.MeshBasicMaterial({color:'#fff3c4'}));
+bulb.position.set(sg*3.05,7.7,0);g.add(bulb)}
+g.position.set(p.x,p.y+.5,p.z);g.rotation.y=ry;scene.add(g)}
+// purbo dike pahar (Marine Drive-er dan pase), poschime somudro-beach
+for(let n=0;n<26;n++){const i=150+n*9,p=P[i],sd=side(i),sg=sd.x>=0?1:-1,d=34+(n%5)*9;
+const x=p.x+sd.x*sg*d,z=p.z+sd.z*sg*d,h=15+(n%4)*6;
+const hillM=new T.Mesh(new T.ConeGeometry(20+(n%3)*7,h,9),new T.MeshLambertMaterial({color:n%2?'#2f6b35':'#3a7a3c',flatShading:true}));
+hillM.position.set(x,Math.max(ground(x,z),0)+h/2-2,z);hillM.castShadow=true;scene.add(hillM)}
+// overhead sign gantry
+for(const[i,txt]of[[70,'কলাতলী  ←   মেরিন ড্রাইভ  →'],[300,'হিমছড়ি  →   ইনানী  →'],[470,'কক্সবাজার  →   ডলফিন মোড়  →']]){
+const g=new T.Group(),p=P[i],sd=side(i);
+for(const sg of[-1,1]){const post=new T.Mesh(new T.CylinderGeometry(.16,.2,7.4,8),new T.MeshLambertMaterial({color:'#5a646a'}));
+post.position.set(sg*(W+1),3.7,0);post.castShadow=true;g.add(post)}
+const cv=document.createElement('canvas');cv.width=1024;cv.height=128;const c2=cv.getContext('2d');
+c2.fillStyle='#0b6e4f';c2.fillRect(0,0,1024,128);c2.strokeStyle='#fff';c2.lineWidth=7;c2.strokeRect(6,6,1012,116);
+c2.fillStyle='#fff';c2.font='bold 54px sans-serif';c2.textAlign='center';c2.fillText(txt,512,84);
+const bd=new T.Mesh(new T.PlaneGeometry(15,1.9),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),side:T.DoubleSide}));
+bd.position.y=6.4;g.add(bd);g.position.set(p.x,p.y,p.z);g.rotation.y=Math.atan2(dir(i).x,dir(i).z);scene.add(g)}}
 // vanga rasta: potholes + cracked patches + loose stones, same list drives the bump physics
 const HOLES=[];{let seed=987654321;const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
-for(let n=0;n<80;n++){const i=24+Math.floor(rnd()*(N-40)),lat=(rnd()*2-1)*(W-1.15),r=.75+rnd()*1.15,
+for(let n=0;n<(COX?22:80);n++){const i=24+Math.floor(rnd()*(N-40)),lat=(rnd()*2-1)*(W-1.15),r=.75+rnd()*1.15,
 q=P[i].clone().addScaledVector(side(i),lat);q.y+=roadY(i,lat);
 HOLES.push({x:q.x,y:q.y,z:q.z,r,depth:.14+rnd()*.2,rot:Math.atan2(dir(i).x,dir(i).z)+(rnd()-.5)*1.2})}
 const gd2=new T.Object3D();
@@ -1309,7 +1348,7 @@ if(COX){
  const spot=(i,dist,sc,ryOff=0)=>{const sd=side(i),k=dist>=0?inland(i):-inland(i),d=Math.abs(dist),
   x=P[i].x+sd.x*k*d,z=P[i].z+sd.z*k*d;
   return{x,z,y:Math.max(ground(x,z),P[i].y-1.6),ry:Math.atan2(-sd.x*k,-sd.z*k)+ryOff,sc,i}};
- const loadCox=(file,spots,label)=>new T.GLTFLoader().load(file+'?v=20261228y',g=>{
+ const loadCox=(file,spots,label)=>new T.GLTFLoader().load(file+'?v=20261228z',g=>{
   instancedParts(g.scene,spots)},undefined,e=>console.warn(label+' GLB load failed',e));
  // hotel: Kolatoli dike purbo pase 6ta boro building, mukh rastar dike.
  // Model 45.6x32x31.7, scale .5-.66 => 16-21 ucha.
@@ -1324,7 +1363,7 @@ if(COX){
   spot((n*16+4)%N,n%3?-(12+vrnd(n*7)*6):11+vrnd(n*11)*4,.58+vrnd(n*13)*.2,vrnd(n*19)*6.28))
   .filter((q,n)=>n%3===0||q.x<-11),'Cox palm');
  // fishing boat: somudre 6ta, dheu-e dulbe (boatList animation).
- new T.GLTFLoader().load('cox_fishing_boat.glb?v=20261228y',g=>{
+ new T.GLTFLoader().load('cox_fishing_boat.glb?v=20261228z',g=>{
   for(let n=0;n<6;n++){const m=g.scene.clone(true);
    m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
    m.position.set(-95-vrnd(n*7)*55,-1.35,-240+n*88+vrnd(n*11)*30);
@@ -1340,7 +1379,7 @@ if(COX){
    for(const d of dolphins){if(d.mix)d.mix.update(.016);
     if(d.sea){d.m.position.y=d.y+Math.abs(Math.sin(t*.9+d.ph))*1.6;
      d.m.rotation.x=Math.cos(t*.9+d.ph)*.45}}}}
- const putDolphin=(x,y,z,len,ry,sea,ph)=>new T.GLTFLoader().load('cox_dolphin.glb?v=20261228y',g=>{
+ const putDolphin=(x,y,z,len,ry,sea,ph)=>new T.GLTFLoader().load('cox_dolphin.glb?v=20261228z',g=>{
   const m=g.scene;m.traverse(o=>{if(o.isMesh)o.castShadow=true});
   const bb=new T.Box3().setFromObject(m),sz=bb.getSize(new V()),ct=bb.getCenter(new V());
   const sc=len/Math.max(sz.x,sz.y,sz.z);m.scale.setScalar(sc);
@@ -1626,8 +1665,8 @@ function trafficFallback(t){const g=new T.Group();
  glass.position.set(0,t.h*.72,t.l-.04);g.add(glass);
  trafficLights(g,t);g.rotation.order='YXZ';scene.add(g);return g}
 // Bangladesh drives on the left: same-way traffic has a negative offset, oncoming a positive one
-const TRAFFIC=Array.from({length:5},(_,n)=>{const type=TRAFFIC_TYPES[n%4],dirn=n%2?-1:1;
- return {g:trafficFallback(type),type,w:type.w,l:type.l,sp:type.sp,cur:type.sp,dirn,s0:90+(LEN-180)*n/5,lat:-2.45*dirn,hornCd:0}});
+const TRAFFIC=Array.from({length:COX?9:5},(_,n)=>{const type=TRAFFIC_TYPES[n%4],dirn=n%2?-1:1,sp=type.sp*(COX?1.35:1);
+ return {g:trafficFallback(type),type,w:type.w,l:type.l,sp,cur:sp,dirn,s0:90+(LEN-180)*n/(COX?9:5),lat:-(COX?3.75:2.45)*dirn,hornCd:0}});
 for(const type of TRAFFIC_TYPES)new T.GLTFLoader().load(type.file,g=>{
  for(const t of TRAFFIC)if(t.type===type){
   [...t.g.children].forEach(o=>t.g.remove(o));
@@ -1910,8 +1949,8 @@ $('mapbtn').onclick=openMap;$('bigx').onclick=()=>{$('big').style.display='none'
 addEventListener('resize',()=>{if($('big').style.display==='block')bigMap()});
 
 // --- night mode + weather (clear / rain / fog / storm), buttons N and T ---
-let night=false,weather=0;
-try{night=localStorage.getItem('night')==='1';weather=Math.min(3,Math.max(0,+localStorage.getItem('weather')||0))}catch(e){}
+let night=false,sunset=COX,weather=0; // Cox-e default surjasto, button-e din/surjasto/rat
+try{night=localStorage.getItem('night')==='1';if(localStorage.getItem('sunset')!==null)sunset=localStorage.getItem('sunset')==='1'&&!night;weather=Math.min(3,Math.max(0,+localStorage.getItem('weather')||0))}catch(e){}
 const WNAMES=['☀️ পরিষ্কার','🌧️ বৃষ্টি','🌫️ কুয়াশা','⛈️ ঝড়'];
 clouds.forEach(c=>c.userData.o=c.material.opacity);
 const head=new T.SpotLight('#ffe6b0',0,82,.68,.34,1.05);scene.add(head,head.target);
@@ -1922,32 +1961,33 @@ for(let i=0;i<RAINN;i++){rainPos[i*3]=(Math.random()-.5)*95;rainPos[i*3+1]=Math.
 const rainGeo=new T.BufferGeometry();rainGeo.setAttribute('position',new T.BufferAttribute(rainPos,3));
 const rain=new T.Points(rainGeo,new T.PointsMaterial({color:'#cfe4ff',size:.15,transparent:true,opacity:.55,depthWrite:false}));
 rain.frustumCulled=false;rain.visible=false;scene.add(rain);
-let envN=night?1:0,envG=0,envWet=0,flash=0,boltT=3+Math.random()*5,rainGain=null,thunderT=-1;
-const envBtns=()=>{$('nightbtn').textContent=night?'☀️ দিন':'🌙 রাত';
+let envN=night?1:0,envS=sunset?1:0,envG=0,envWet=0,flash=0,boltT=3+Math.random()*5,rainGain=null,thunderT=-1;
+const envBtns=()=>{$('nightbtn').textContent=night?'☀️ দিন':sunset?'🌙 রাত':'🌇 সূর্যাস্ত';
 $('nightbtn').setAttribute('aria-pressed',String(night));$('weatherbtn').textContent=WNAMES[weather]};
-const setNight=v=>{night=v;try{localStorage.setItem('night',v?'1':'0')}catch(e){}envBtns()};
+const setNight=v=>{night=v;if(v)sunset=false;try{localStorage.setItem('night',v?'1':'0');localStorage.setItem('sunset',sunset?'1':'0')}catch(e){}envBtns()};
+const cycleTod=()=>{if(night){night=false;sunset=false}else if(sunset){sunset=false;night=true}else sunset=true;try{localStorage.setItem('night',night?'1':'0');localStorage.setItem('sunset',sunset?'1':'0')}catch(e){}envBtns()};
 const setWeather=v=>{weather=((v%4)+4)%4;try{localStorage.setItem('weather',weather)}catch(e){}envBtns()};
-$('nightbtn').onpointerdown=e=>{e.preventDefault();setNight(!night)};
+$('nightbtn').onpointerdown=e=>{e.preventDefault();cycleTod()};
 $('weatherbtn').onpointerdown=e=>{e.preventDefault();setWeather(weather+1)};
-addEventListener('keydown',e=>{if(e.key==='n'||e.key==='N')setNight(!night);
+addEventListener('keydown',e=>{if(e.key==='n'||e.key==='N')cycleTod();
 if(e.key==='t'||e.key==='T')setWeather(weather+1)});
 envBtns();
 const _c1=new T.Color(),_c2=new T.Color();
 function envStep(dt){
 const greyT=[0,.75,1,.92][weather],wetT=[0,1,0,1.6][weather],k=Math.min(1,dt*1.6);
-envN+=( (night?1:0)-envN)*k;envG+=(greyT-envG)*k;envWet+=(wetT-envWet)*k;
-sky.material.uniforms.uNight.value=envN;sky.material.uniforms.uGrey.value=envG;
+envN+=( (night?1:0)-envN)*k;envS+=((sunset?1:0)-envS)*k;envG+=(greyT-envG)*k;envWet+=(wetT-envWet)*k;
+sky.material.uniforms.uNight.value=envN;sky.material.uniforms.uSunset.value=envS;sky.material.uniforms.uGrey.value=envG;
 const fogNear=[115,48,12,36][weather]*(1-envN*.3),fogFar=[540,245,100,195][weather]*(1-envN*.25);
 scene.fog.near+=(fogNear-scene.fog.near)*k;scene.fog.far+=(fogFar-scene.fog.far)*k;
-_c1.set('#a9c6d8').lerp(_c2.set('#8fa0a8'),envG).lerp(_c2.set('#0b1226'),envN);
+_c1.set('#a9c6d8').lerp(_c2.set('#f2a65e'),envS*.75).lerp(_c2.set('#8fa0a8'),envG).lerp(_c2.set('#0b1226'),envN);
 scene.fog.color.copy(_c1);scene.background.copy(_c1);
 document.body.style.background='#'+_c1.getHexString();
 boltT-=dt;if(weather===3&&boltT<=0){boltT=4+Math.random()*6;flash=1;thunderT=.35+Math.random()*.7}
 flash=Math.max(0,flash-dt*7);
 sun.intensity=([1.52,.82,.60,.64][weather]*(1-envN)+.13*envN)+flash*1.5;
-sun.color.set('#ffcf87').lerp(_c2.set('#9db8ff'),envN);
+sun.color.set('#ffcf87').lerp(_c2.set('#ff7a2e'),envS).lerp(_c2.set('#9db8ff'),envN);
 hemi.intensity=([.78,.60,.54,.50][weather]*(1-envN)+.24*envN)+flash*.9;
-hemi.color.set('#e6f2ff').lerp(_c2.set('#33415e'),envN);
+hemi.color.set('#e6f2ff').lerp(_c2.set('#ffb27a'),envS*.7).lerp(_c2.set('#33415e'),envN);
 hemi.groundColor.set('#58743c').lerp(_c2.set('#10160e'),envN);
 ren.toneMappingExposure=1.18-envN*.18-envG*.08+flash*.25;
 clouds.forEach(c=>{c.material.color.set('#ffffff').lerp(_c2.set('#5a6670'),envG).lerp(_c2.set('#232d3d'),envN);
