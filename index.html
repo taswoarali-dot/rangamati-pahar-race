@@ -6,7 +6,7 @@
 <meta name="claude:search" content="A 3D banana delivery driving game in Bengali. Drive slowly from Rangamati to Chittagong over a winding mountain road with a load of bananas; overspeeding on bends makes the car slide and fall off the hill. On-screen steering wheel and pedals or keyboard, Rangamati scenery, minimap.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<script>if(!/[?&]v=20261228o/.test(location.search))location.replace(location.pathname+"?v=20261228o"+location.hash)</script>
+<script>if(!/[?&]v=20261228p/.test(location.search))location.replace(location.pathname+"?v=20261228p"+location.hash)</script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;overflow:hidden;background:#9fc3dc;font-family:system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -62,7 +62,7 @@ body.photo #prog,body.photo #score,body.photo #vig{display:none!important}
 </head>
 <body>
 <div id="hud"><span id="lap">রাঙামাটি → চট্টগ্রাম</span><span id="rank">🍌 ১০০%</span><span id="time">০.০ সে</span><span id="spd">০ কিমি/ঘ</span></div><div id="warn"></div>
-<div id="credits"><strong>Credits</strong><br>Pickup model: Pickup Truck by 00amza (CC BY) • Banana crate model: Banana crate by Zacxophone (Sketchfab Standard) • Tree model: Low Poly Tree Scene Free by Nicholas-3D (CC BY) • Bird model: Bird Orange by Wen Yeh (CC BY-NC-SA) • Plane model: Mikoyan Gourevitch MiG 3 by helijah (Sketchfab Standard) • Cathedral model: Cathedral by patrix (CC BY-SA) • Mill model: The Mill by cotman sam (CC BY-NC) • Jeep model: Jeep by rajibkc (CC BY) • Hilux model: Toyota Hilux Low Poly by sebodeweb (CC BY) • Hiace model: Low Poly 2013 Toyota Hiace by Alvin.Woodly (CC BY) • Truck model: LCT 3000 95 - Low Poly Model by Daniel Zhabotinsky (CC BY) • Banana tree model: Banana Tree by Duznot (CC BY) • Pineapple model: Pineapple by vertexgrocer (CC BY) • House model: old village house - indian game asset by nayan pachori (CC BY) • Cow model: Cow by kenchoo (Sketchfab Standard) • Rocks model: Low Poly Rocks by m53studio (CC BY) • Banana plants model: Banana Plants FREE Low Poly by Lady Lion Studios (CC BY) • Market stall model: Low poly Market Stall pack by assetfactory (Sketchfab Standard) • Farmer model: Low Poly Farmer Man by chroma3d (Sketchfab Standard) • Waterfall model: Waterfall Paradise FREE by DEDROX (CC BY) • Goat model: Goat by sambasivarao (CC BY) • Tea garden model: Tea Garden by Metazeon (CC BY) • Boat model: Boat with Oars by Kitaec312 (CC BY) • Wooden bridge model: Simple Wooden Bridge by Memorie (CC BY)</div>
+<div id="credits"><strong>Credits</strong><br>Pickup model: Pickup Truck by 00amza (CC BY) • Banana crate model: Banana crate by Zacxophone (Sketchfab Standard) • Tree model: Low Poly Tree Scene Free by Nicholas-3D (CC BY) • Bird model: Bird Orange by Wen Yeh (CC BY-NC-SA) • Plane model: Mikoyan Gourevitch MiG 3 by helijah (Sketchfab Standard) • Cathedral model: Cathedral by patrix (CC BY-SA) • Mill model: The Mill by cotman sam (CC BY-NC) • Jeep model: Jeep by rajibkc (CC BY) • Hilux model: Toyota Hilux Low Poly by sebodeweb (CC BY) • Hiace model: Low Poly 2013 Toyota Hiace by Alvin.Woodly (CC BY) • Truck model: LCT 3000 95 - Low Poly Model by Daniel Zhabotinsky (CC BY) • Banana tree model: Banana Tree by Duznot (CC BY) • Pineapple model: Pineapple by vertexgrocer (CC BY) • House model: old village house - indian game asset by nayan pachori (CC BY) • Cow model: Cow by kenchoo (Sketchfab Standard) • Rocks model: Low Poly Rocks by m53studio (CC BY) • Banana plants model: Banana Plants FREE Low Poly by Lady Lion Studios (CC BY) • Market stall model: Low poly Market Stall pack by assetfactory (Sketchfab Standard) • Farmer model: Low Poly Farmer Man by chroma3d (Sketchfab Standard) • Waterfall model: Waterfall Paradise FREE by DEDROX (CC BY) • Goat model: Goat by sambasivarao (CC BY) • Tea garden model: Tea Garden by Metazeon (CC BY) • Boat model: Boat with Oars by Kitaec312 (CC BY) • Wooden bridge model: Simple Wooden Bridge by Memorie (CC BY) • Muddy road texture: muddy road with tire tracks by SPLEEN VISION (CC BY)</div>
 <button id="creditsbtn" aria-expanded="true">Credits</button>
 <script>(()=>{const c=document.getElementById('credits'),b=document.getElementById('creditsbtn');let open=true;const show=v=>{open=v;c.classList.toggle('hide',!v);b.setAttribute('aria-expanded',String(v))};let timer=setTimeout(()=>show(false),3000);b.addEventListener('click',()=>{clearTimeout(timer);show(!open)})})();</script>
 <div id="wheel" aria-label="স্টিয়ারিং"><svg viewBox="0 0 100 100" width="100%" height="100%"><g fill="none" stroke="#161616"><circle cx="50" cy="50" r="43" stroke-width="12"/><path d="M8 50H92M50 50V92" stroke-width="9"/></g><circle cx="50" cy="50" r="49" fill="none" stroke="#fff8" stroke-width="1.5"/><circle cx="50" cy="50" r="17" fill="#2b2b2b" stroke="#ccc" stroke-width="2"/><text x="50" y="56" font-size="16" text-anchor="middle">📯</text><rect x="47" y="1" width="6" height="12" fill="#ffc235"/></svg></div>
@@ -206,14 +206,9 @@ scene.add(new T.Mesh(geo,new T.MeshLambertMaterial({vertexColors:true,map:noise}
 
 // --- pahari matir rasta: lalche-badami mati, pathor, shukna fatol, crowned + banked,
  // --- shoulder, ditch, stone retaining wall cut side-e, khuti khader dhare
-const dirtRoadTex=tex(512,(g,r)=>{g.fillStyle='#7d5a39';g.fillRect(0,0,512,512);
-for(let i=0;i<46;i++){g.fillStyle=`rgba(${118+r()*70|0},${76+r()*44|0},${40+r()*28|0},${.18+r()*.3})`;g.beginPath();g.ellipse(r()*512,r()*512,24+r()*110,14+r()*60,r()*3.14,0,6.283);g.fill()}
-for(let i=0;i<30;i++){g.fillStyle=`rgba(${62+r()*30|0},${40+r()*22|0},${24+r()*16|0},${.15+r()*.28})`;g.beginPath();g.ellipse(r()*512,r()*512,16+r()*70,10+r()*40,r()*3.14,0,6.283);g.fill()}
-for(let i=0;i<24000;i++){g.fillStyle=`hsl(${22+r()*24},${28+r()*34}%,${18+r()*42}%)`;g.fillRect(r()*512,r()*512,1+r()*3,1+r()*3)}
-for(let i=0;i<420;i++){g.fillStyle=`hsl(32,${8+r()*16}%,${34+r()*36}%)`;g.beginPath();g.ellipse(r()*512,r()*512,1.5+r()*4.5,1.2+r()*3,r()*3.14,0,6.283);g.fill()}
-g.strokeStyle='rgba(52,34,20,.55)';for(let i=0;i<12;i++){g.lineWidth=.8+r()*1.6;g.beginPath();let x=r()*512,y=r()*512;g.moveTo(x,y);for(let j=0;j<8;j++){x+=(r()-.5)*110;y+=(r()-.5)*110;g.lineTo(x,y)}g.stroke()}
-for(let i=0;i<260;i++){g.fillStyle=`hsla(${70+r()*30},42%,${26+r()*22}%,.5)`;g.fillRect(r()*512,r()*512,1.5,3+r()*6)}});
-dirtRoadTex.wrapS=dirtRoadTex.wrapT=T.RepeatWrapping;
+const dirtRoadTex=img('mud_road.jpg?v=20261228p');dirtRoadTex.encoding=T.sRGBEncoding;dirtRoadTex.anisotropy=8;
+const mudBumpTex=img('mud_road_bump.jpg?v=20261228p');mudBumpTex.anisotropy=8;
+dirtRoadTex.wrapS=dirtRoadTex.wrapT=mudBumpTex.wrapS=mudBumpTex.wrapT=T.RepeatWrapping;
 const dirtTex=tex(256,(g,r)=>{g.fillStyle='#7d5f40';g.fillRect(0,0,256,256);
 for(let i=0;i<9000;i++){g.fillStyle=`hsl(${26+r()*22},${24+r()*30}%,${20+r()*34}%)`;g.fillRect(r()*256,r()*256,1+r()*3.4,1+r()*3.4)}
 for(let i=0;i<130;i++){g.fillStyle=`hsl(30,10%,${38+r()*30}%)`;g.beginPath();g.ellipse(r()*256,r()*256,2+r()*5,1.6+r()*3.4,r()*3.14,0,6.283);g.fill()}});
@@ -233,20 +228,20 @@ function strip(a,b,lift,color,dash,mat){const v=[],uv=[],seg=Math.max(1,Math.rou
 for(let i=0;i<N;i++){if(dash&&i%4>1)continue;const j=(i+1)%N;
 for(let q=0;q<seg;q++){const o1=a+(b-a)*q/seg,o2=a+(b-a)*(q+1)/seg;
 for(const [k,o] of [[i,o1],[i,o2],[j,o1],[i,o2],[j,o2],[j,o1]]){
-const p=P[k].clone().addScaledVector(side(k),o);p.y+=lift+roadY(k,o);v.push(p.x,p.y,p.z);uv.push(o/7,CUM[k===j&&j===0?N:k]/7)}}}
+const p=P[k].clone().addScaledVector(side(k),o);p.y+=lift+roadY(k,o);v.push(p.x,p.y,p.z);uv.push(o/10.5,CUM[k===j&&j===0?N:k]/10.5)}}}
 const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));
 g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();
 const m=new T.Mesh(g,mat||new T.MeshLambertMaterial({color,side:T.DoubleSide}));
 m.receiveShadow=true;scene.add(m);return m}
-const roadMat=new T.MeshPhongMaterial({map:dirtRoadTex,shininess:2,specular:new T.Color('#1a120a'),side:T.DoubleSide});
-strip(-W-1.7,W+1.7,-.1,null,false,new T.MeshLambertMaterial({map:dirtTex,side:T.DoubleSide}));
+const roadMat=new T.MeshStandardMaterial({map:dirtRoadTex,bumpMap:mudBumpTex,bumpScale:.55,roughness:.97,metalness:0,side:T.DoubleSide});
+strip(-W-1.7,W+1.7,-.1,null,false,new T.MeshStandardMaterial({map:dirtRoadTex,bumpMap:mudBumpTex,bumpScale:.4,color:'#8a7460',roughness:1,side:T.DoubleSide}));
 strip(-W-2.8,-W-1.6,-.3,'#5b422a');strip(W+1.6,W+2.8,-.3,'#5b422a');
 strip(-W,W,-.03,null,false,roadMat);
-const trackMat=new T.MeshLambertMaterial({color:'#4a3520',transparent:true,opacity:.42,side:T.DoubleSide}); // chakar dag matite
+const trackMat=new T.MeshLambertMaterial({color:'#4a3520',transparent:true,opacity:.16,side:T.DoubleSide}); // chakar dag matite
 strip(-2.9,-1.5,.005,null,false,trackMat);strip(1.5,2.9,.005,null,false,trackMat);
-const edgeDirt=new T.MeshLambertMaterial({color:'#a07a4e',transparent:true,opacity:.55,side:T.DoubleSide});
+const edgeDirt=new T.MeshLambertMaterial({color:'#a07a4e',transparent:true,opacity:.22,side:T.DoubleSide});
 strip(-W+.15,-W+.75,.012,null,false,edgeDirt);strip(W-.75,W-.15,.012,null,false,edgeDirt);
-strip(-.38,.38,.014,null,true,new T.MeshLambertMaterial({color:'#6f7a3a',transparent:true,opacity:.5,side:T.DoubleSide})); // majhe ghas, matir rastar moto
+strip(-.38,.38,.014,null,true,new T.MeshLambertMaterial({color:'#6f7a3a',transparent:true,opacity:.16,side:T.DoubleSide})); // majhe ghas, matir rastar moto
 // vanga rasta: potholes + cracked patches + loose stones, same list drives the bump physics
 const HOLES=[];{let seed=987654321;const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
 for(let n=0;n<135;n++){const i=24+Math.floor(rnd()*(N-40)),lat=(rnd()*2-1)*(W-1.15),r=.75+rnd()*1.15,
@@ -254,9 +249,9 @@ q=P[i].clone().addScaledVector(side(i),lat);q.y+=roadY(i,lat);
 HOLES.push({x:q.x,y:q.y,z:q.z,r,depth:.14+rnd()*.2,rot:Math.atan2(dir(i).x,dir(i).z)+(rnd()-.5)*1.2})}
 const gd2=new T.Object3D();
 const patch=new T.InstancedMesh(new T.CircleGeometry(1,9).rotateX(-Math.PI/2),
-new T.MeshLambertMaterial({color:'#6b4c2e',polygonOffset:true,polygonOffsetFactor:-2}),HOLES.length);
+new T.MeshStandardMaterial({map:dirtRoadTex,color:'#7d6650',roughness:1,polygonOffset:true,polygonOffsetFactor:-2}),HOLES.length);
 const hole=new T.InstancedMesh(new T.CircleGeometry(1,8).rotateX(-Math.PI/2),
-new T.MeshLambertMaterial({color:'#38260f',polygonOffset:true,polygonOffsetFactor:-3}),HOLES.length);
+new T.MeshStandardMaterial({map:dirtRoadTex,color:'#4c3a2c',roughness:1,polygonOffset:true,polygonOffsetFactor:-3}),HOLES.length);
 HOLES.forEach((o,i)=>{gd2.rotation.set(0,o.rot,0);gd2.position.set(o.x,o.y+.015,o.z);
 gd2.scale.set(o.r*1.45,1,o.r);gd2.updateMatrix();patch.setMatrixAt(i,gd2.matrix);
 gd2.position.y+=.012;gd2.scale.set(o.r,1,o.r*.68);gd2.updateMatrix();hole.setMatrixAt(i,gd2.matrix)});
@@ -1719,7 +1714,7 @@ hemi.groundColor.set('#58743c').lerp(_c2.set('#10160e'),envN);
 ren.toneMappingExposure=1.18-envN*.18-envG*.08+flash*.25;
 clouds.forEach(c=>{c.material.color.set('#ffffff').lerp(_c2.set('#5a6670'),envG).lerp(_c2.set('#232d3d'),envN);
 c.material.opacity=c.userData.o*(1-envN*.55)*(1+envG*.15)});
-roadMat.shininess=2+envWet*32;roadMat.specular.setScalar(.02+envWet*.1); // bheja kada halka chokchok
+roadMat.roughness=.97-envWet*.42; // bheja kada halka chokchok
 const lampOn=Math.max(envN,weather===1?.45:weather===2?.6:weather===3?.7:0);
 if(isFinite(h)){const fx=Math.sin(h),fz=Math.cos(h),cx=Math.cos(h),cz=-Math.sin(h);
 head.intensity=lampOn*3.9;
