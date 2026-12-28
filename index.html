@@ -6,7 +6,7 @@
 <meta name="claude:search" content="A 3D banana delivery driving game in Bengali. Drive slowly from Rangamati to Chittagong over a winding mountain road with a load of bananas; overspeeding on bends makes the car slide and fall off the hill. On-screen steering wheel and pedals or keyboard, Rangamati scenery, minimap.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<script>if(!/[?&]v=20261228c/.test(location.search))location.replace(location.pathname+"?v=20261228c"+location.hash)</script>
+<script>if(!/[?&]v=20261228d/.test(location.search))location.replace(location.pathname+"?v=20261228d"+location.hash)</script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;overflow:hidden;background:#9fc3dc;font-family:system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -50,6 +50,14 @@ button.pedal.on{transform:scaleY(.9);filter:brightness(1.5)}
 #settings button{position:static;width:auto;height:auto;border-radius:10px;padding:9px 12px;font-size:14px;text-align:left}
 #paused{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#0007;z-index:34;font-size:34px;font-weight:800;text-shadow:0 2px 8px #000;pointer-events:none}
 body.photo #hud,body.photo #warn,body.photo #wheel,body.photo .pad,body.photo #cam,body.photo #rot,body.photo #mapbtn,body.photo #snd,body.photo #mm,body.photo #setbtn,body.photo #pausebtn,body.photo #respawnbtn,body.photo #settings,body.photo #creditsbtn,body.photo #load{display:none!important}
+
+#prog{position:fixed;top:calc(38px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(420px,52vw);height:10px;background:#0008;border:1px solid #fff8;border-radius:6px;z-index:14;pointer-events:none}
+#progfill{height:100%;width:0;background:linear-gradient(90deg,#2fbf71,#ffc235);border-radius:6px;position:relative}
+#progfill span{position:absolute;right:-11px;top:-13px;font-size:18px}
+#prog i{position:absolute;top:-2px;width:2px;height:14px;background:#fff}
+#score{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:14;background:#08150d99;border:1px solid #fff5;border-radius:20px;padding:3px 14px;font-weight:800;font-size:15px;pointer-events:none;text-shadow:0 1px 3px #000}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:12;background:radial-gradient(transparent 55%,rgba(0,0,0,.75));opacity:0}
+body.photo #prog,body.photo #score,body.photo #vig{display:none!important}
 </style>
 </head>
 <body>
@@ -62,7 +70,7 @@ body.photo #hud,body.photo #warn,body.photo #wheel,body.photo .pad,body.photo #c
 <button id="cam">ক্যামেরা: পেছন</button>
 <div id="cd"></div>
 <canvas id="mm" width="195" height="195" aria-label="ম্যাপ"></canvas>
-<div id="msg"><h1>🍌 কলা ডেলিভারি</h1><p id="info">রাঙামাটি থেকে চট্টগ্রামে কলা পৌঁছে দিন। আস্তে চালান!<br>রাস্তা আঁকাবাঁকা আর ভাঙা। রাস্তার ভেতরে থাকলে পড়বেন না, কিন্তু খাদের দিকে রাস্তার বাইরে গেলেই পড়ে যাবেন। বাঁকে আস্তে চালান, গর্তে জোরে গেলে কলা নষ্ট হবে।<br>স্টিয়ারিং আস্তে ঘোরান, গ্যাস-ব্রেক চাপুন। পেছনে যেতে ডানদিকের বড় ‘পেছনে (R)’ বোতাম চাপুন — গাড়ি থেমে রিভার্স হবে, আবার চাপলে সামনে (D)। চাকার মাঝে চাপলে হর্ন।</p><p style="font-size:12px;opacity:.8">জায়গার অবস্থান Google Maps থেকে; দুই জায়গার মাঝের রাস্তার বাঁক আন্দাজে।</p><div id="maps"></div><div id="acts"><button id="resume">চালিয়ে যান</button><button id="go">শুরু করুন</button></div></div>
+<div id="msg"><h1>🍌 কলা ডেলিভারি</h1><p id="info">রাঙামাটি থেকে চট্টগ্রামে কলা পৌঁছে দিন। আস্তে চালান!<br>রাস্তা আঁকাবাঁকা আর ভাঙা। রাস্তার ভেতরে থাকলে পড়বেন না, কিন্তু খাদের দিকে রাস্তার বাইরে গেলেই পড়ে যাবেন। বাঁকে আস্তে চালান, গর্তে জোরে গেলে কলা নষ্ট হবে।<br>স্টিয়ারিং আস্তে ঘোরান, গ্যাস-ব্রেক চাপুন। পেছনে যেতে ডানদিকের বড় ‘পেছনে (R)’ বোতাম চাপুন — গাড়ি থেমে রিভার্স হবে, আবার চাপলে সামনে (D)। চাকার মাঝে চাপলে হর্ন। রাস্তায় সোনালি কলা 🍌 পেলে কলা আর ⭐ বাড়বে, নিরাপদে চালালে 🔥 বোনাস!</p><p style="font-size:12px;opacity:.8">জায়গার অবস্থান Google Maps থেকে; দুই জায়গার মাঝের রাস্তার বাঁক আন্দাজে।</p><div id="maps"></div><div id="acts"><button id="resume">চালিয়ে যান</button><button id="go">শুরু করুন</button></div></div>
 <button id="rot">⟳ স্ক্রিন ঘোরান</button>
 <button id="mapbtn">🗺 ম্যাপ</button>
 <button id="snd" aria-label="শব্দ">🔊</button>
@@ -80,6 +88,7 @@ body.photo #hud,body.photo #warn,body.photo #wheel,body.photo .pad,body.photo #c
 <script>onerror=(m,s,l)=>{document.body.insertAdjacentHTML("beforeend",'<div style="position:fixed;top:0;left:0;right:0;z-index:999;background:#000;color:#fff;padding:8px">Error: '+m+" (line "+l+")</div>")}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>if(!window.THREE){document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;z-index:999;background:#08150d;color:#fff;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;padding:20px;font-family:system-ui"><div style="font-size:22px;font-weight:800">🍌 গেম লোড হয়নি</div><div>ইন্টারনেট ধীর বা বন্ধ থাকতে পারে।</div><button onclick="location.reload()" style="width:auto;height:auto;border-radius:12px;padding:12px 26px;background:#c62f22;font-size:17px">আবার চেষ্টা করুন</button></div>')}</script>
 <script>
 const T=THREE,V=T.Vector3,$=id=>document.getElementById(id);
 const bn0=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
@@ -1070,7 +1079,7 @@ b.onpointerdown=e=>{e.preventDefault();ptrs.add(e.pointerId);try{b.setPointerCap
 const off=e=>{ptrs.delete(e.pointerId);upd()};
 b.onpointerup=off;b.onpointercancel=off;b.onlostpointercapture=off}
 const map={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'G',ArrowDown:'B'};
-addEventListener('keydown',e=>{if(map[e.key])key[map[e.key]]=true});addEventListener('keyup',e=>{if(map[e.key])key[map[e.key]]=false});
+addEventListener('keydown',e=>{if(map[e.key]){key[map[e.key]]=true;e.preventDefault()}});addEventListener('keyup',e=>{if(map[e.key])key[map[e.key]]=false});
 
 let x,z,h,v,idx,prog,time,run=false,first=true,intro=true,done=false,boost=0,lapSeen=0,palong=0,plat=0,cdLeft=0,goT=0,wa=0,sa=0,grab=null,thr=0,brk=0,rev=false,pend=null,rc=0,revBeep=0,ax=0,cargo=100,danger=0,fall=0,fallVy=0,fallVx=0,fallVz=0,safeKmh=55,slideX=0,slideZ=0,bumpY=0,bumpCd=0,wallCd=0,rollS=0,pitchS=0,fallTilt=0,camH=0,paused=false,cpSeen=0,cpMsgT=0;
 let sensIdx=1;try{sensIdx=Math.min(2,Math.max(0,+localStorage.getItem('sens')||1))}catch(e){}
@@ -1097,7 +1106,7 @@ reset();
 let ac,osc,vol,master,muted=false;try{muted=localStorage.getItem('mute')==='1'}catch(e){}
 function audio(){try{if(!ac){ac=new AudioContext();master=ac.createGain();master.connect(ac.destination);master.gain.value=muted?0:1;osc=ac.createOscillator();vol=ac.createGain();vol.gain.value=0;osc.type='sawtooth';const f=ac.createBiquadFilter();f.frequency.value=300;osc.connect(f).connect(vol).connect(master);osc.start()}ac.resume()}catch(e){}}
 function beep(list,dur,type,level){if(!master)return;const t=ac.currentTime;for(const f of list){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(level,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(master);o.start(t);o.stop(t+dur)}}
-const horn=()=>{audio();beep([415,520],.55,'square',.09)},thud=()=>beep([65,90],.25,'triangle',.35);
+const horn=()=>{audio();beep([415,520],.55,'square',.09)},thud=()=>{beep([65,90],.25,'triangle',.35);try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}};
 const sndIcon=()=>$('snd').textContent=muted?'🔇':'🔊';sndIcon();
 $('snd').onpointerdown=e=>{e.preventDefault();muted=!muted;try{localStorage.setItem('mute',muted?'1':'0')}catch(e){}if(master)master.gain.value=muted?0:1;sndIcon()};
 addEventListener('keydown',e=>{if((e.key==='h'||e.key==='H')&&!e.repeat)horn()});
@@ -1106,7 +1115,7 @@ function menu(){const mid=!intro&&!done;$('resume').style.display=mid?'block':'n
 const frozen=()=>paused||$('big').style.display==='block'||(!intro&&$('msg').style.display!=='none');
 $('resume').onclick=()=>{audio();$('mm').style.visibility='';$('msg').style.display='none'};
 $('go').onclick=()=>{audio();$('mm').style.visibility='';reset();got=0;intro=false;run=false;cdLeft=2.4;$('cd').textContent=bn(3);$('info').innerHTML=INFO;$('msg').style.display='none'};
-const mg=$('mm').getContext('2d');$('mm').onpointerdown=menu;
+const mg=$('mm').getContext('2d');$('mm').onpointerdown=()=>{if(!run)menu()};
 function map2d(){mg.setTransform(1.5,0,0,1.5,0,0);const at=(x,z)=>[65+x*.25,65+z*.25],dot=(x,z,col,r)=>{mg.fillStyle=col;mg.beginPath();mg.arc(...at(x,z),r,0,7);mg.fill()};
 mg.fillStyle='#9cc9ea';mg.fillRect(0,0,130,130);mg.beginPath();for(let i=0;i<N;i+=4)mg.lineTo(...at(P[i].x,P[i].z));mg.closePath();
 mg.lineJoin='round';mg.strokeStyle=mg.fillStyle='#cfe6b4';mg.lineWidth=22;mg.stroke();mg.fill();mg.strokeStyle='#777';mg.lineWidth=6;mg.stroke();mg.strokeStyle='#fff';mg.lineWidth=4;mg.stroke();
@@ -1131,7 +1140,7 @@ if(fall>0){fall+=dt;fallVy-=22*dt;x+=fallVx*dt;z+=fallVz*dt;
  return}
 if(cdLeft>0){cdLeft-=dt;$('cd').textContent=cdLeft>0?bn(Math.ceil(cdLeft/.8)):'আস্তে যান!';if(cdLeft<=0){run=true;goT=.8}}else if(goT>0){goT-=dt;if(goT<=0)$('cd').textContent=''}
 boost=Math.max(0,boost-dt);
-if(vol){osc.frequency.value=40+(Math.abs(v)%14)*5+Math.abs(v)+thr*15;vol.gain.value=run?.09:0}
+if(vol){osc.frequency.value+=(45+Math.abs(v)*6.5+thr*22-osc.frequency.value)*Math.min(1,dt*7);vol.gain.value=run?.09:0}
 const kd=(key.R?1:0)-(key.L?1:0);
 if(grab===null)wa=kd?Math.max(-135,Math.min(135,wa+kd*190*SENS[sensIdx]*dt)):wa*Math.exp(-(1.05+Math.abs(v)*.07)*dt); // chharle aste aste soja, bak-e angul slip korleo hothat soja hobe na
 sa+=(wa-sa)*Math.min(1,dt*9.5); // steering druto bite kore, kintu smooth
@@ -1416,6 +1425,128 @@ $('photobtn').onpointerdown=e=>{e.preventDefault();$('settings').style.display='
   a.href=ren.domElement.toDataURL('image/png');a.click()}catch(_){}
   setTimeout(()=>document.body.classList.remove('photo'),2600)})};
 addEventListener('keydown',e=>{if(e.key==='c'||e.key==='C')$('photobtn').dispatchEvent(new PointerEvent('pointerdown'))});
+
+
+// ===== polish pack: collectible kola, safe streak, near-miss, projapoti/jonaki,
+// rainbow, confetti, progress bar, brake/reverse light, exhaust =====
+{const progEl=document.createElement('div');progEl.id='prog';
+progEl.innerHTML='<div id="progfill"><span>🍌</span></div><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i>';
+const scoreEl=document.createElement('div');scoreEl.id='score';scoreEl.textContent='⭐ ০';
+const vigEl=document.createElement('div');vigEl.id='vig';
+document.body.append(progEl,scoreEl,vigEl);
+const fillEl=progEl.firstElementChild;
+// collectible golden kola sprite
+const btex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
+g.font='96px serif';g.textAlign='center';g.textBaseline='middle';g.fillText('🍌',64,70);
+const t=new T.CanvasTexture(c);return t})();
+const bananas=[];
+for(let n=0;n<14;n++){const i=Math.floor(N*(n+.5)/14),sd=side(i),lat=(n%2?2.4:-2.4);
+const sp=new T.Sprite(new T.SpriteMaterial({map:btex,transparent:true,depthWrite:false}));
+sp.position.copy(P[i]).addScaledVector(sd,lat);sp.position.y=P[i].y+1.7;sp.scale.set(1.9,1.9,1);
+sp.userData={y:sp.position.y,got:false,ph:n*1.7};scene.add(sp);bananas.push(sp)}
+// projapoti (din) + jonaki (raat)
+function makePoints(n,size,cols){const pos=new Float32Array(n*3),col=new Float32Array(n*3),c=new T.Color();
+for(let i=0;i<n;i++){c.set(cols[i%cols.length]);col.set([c.r,c.g,c.b],i*3)}
+const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));
+g.setAttribute('color',new T.BufferAttribute(col,3));
+const m=new T.PointsMaterial({size,vertexColors:true,transparent:true,opacity:.9,depthWrite:false});
+const pts=new T.Points(g,m);pts.frustumCulled=false;scene.add(pts);return pts}
+const flies=makePoints(60,.32,['#ff8ac2','#ffc235','#7ab8ff','#ffffff','#b388ff']);
+const fire=makePoints(70,.28,['#ffe27a','#fff3a0','#ffd23f']);fire.material.opacity=0;
+// rainbow: brishtir por
+const rainbow=new T.Group();
+['#ff5a4e','#ff9f2e','#ffd23f','#4ecb5a','#3fa7ff','#8a5cff'].forEach((col,i)=>{
+const m=new T.Mesh(new T.TorusGeometry(64-i*1.6,.8,6,42,Math.PI),
+new T.MeshBasicMaterial({color:col,transparent:true,opacity:0,depthWrite:false,fog:false}));
+rainbow.add(m)});rainbow.visible=false;scene.add(rainbow);
+// confetti burst
+const CN=240,cPos=new Float32Array(CN*3),cVel=new Float32Array(CN*3);
+const confetti=makePoints(CN,.42,['#ffc235','#2fbf71','#ff5a4e','#3fa7ff','#ff8ac2']);
+confetti.geometry.setAttribute('position',new T.BufferAttribute(cPos,3));confetti.material.opacity=0;
+let confT=0;
+function burst(){for(let i=0;i<CN;i++){cPos.set([x,car.position.y+3.2,z],i*3);
+const a=Math.random()*6.283,sp=3+Math.random()*8;
+cVel.set([Math.cos(a)*sp,7+Math.random()*8,Math.sin(a)*sp],i*3)}
+confetti.geometry.attributes.position.needsUpdate=true;confT=2.2;confetti.material.opacity=1}
+// brake / reverse light glow
+const tailGlow=[-0.52,0.52].map(o=>{const sp=new T.Sprite(new T.SpriteMaterial({map:puff,color:'#ff2211',transparent:true,opacity:0,depthWrite:false}));
+sp.scale.set(1.1,1.1,1);sp.userData.o=o;scene.add(sp);return sp});
+// exhaust puffs
+const exhaust=[];for(let i=0;i<22;i++){const sp=new T.Sprite(new T.SpriteMaterial({map:puff,color:'#cfd8dc',transparent:true,opacity:0,depthWrite:false}));
+sp.userData.life=0;scene.add(sp);exhaust.push(sp)}let exI=0,exT=0;
+let score=0,safeT=0,streakLv=0,prevTime=0,prevCp=0,prevDone=false,nearCd=0,msgT=0;
+const nearSeen=new WeakSet();
+function showScore(extra){scoreEl.textContent='⭐ '+bn(score)+(streakLv>0?'  🔥 নিরাপদ ×'+bn(streakLv):'')+(extra?'  '+extra:'')}
+let last2=performance.now();
+(function polish(t){requestAnimationFrame(polish);
+const dt=Math.min(.05,Math.max(0,(t-last2)/1000));last2=t;
+const now=performance.now()*.001;
+// reset detect: notun run-e collectible/score fire ashe
+if(time<prevTime-1){score=0;safeT=0;streakLv=0;prevCp=0;prevDone=false;
+bananas.forEach(b=>{b.userData.got=false;b.visible=true});showScore()}
+prevTime=time;
+const pct=Math.max(0,Math.min(1,prog/N));
+fillEl.style.width=(pct*100)+'%';
+vigEl.style.opacity=Math.min(.85,danger*.75+Math.max(0,Math.abs(v)-13)*.02);
+// collectible kola
+for(const b of bananas){if(b.userData.got)continue;
+b.position.y=b.userData.y+Math.sin(now*2.4+b.userData.ph)*.35;
+b.material.rotation=Math.sin(now*1.8+b.userData.ph)*.35;
+if(run&&Math.hypot(b.position.x-x,b.position.z-z)<3.2){b.userData.got=true;b.visible=false;
+cargo=Math.min(100,cargo+3);score+=100;beep([880,1175,1568],.18,'square',.06);
+try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
+$('warn').textContent='🍌 সোনালি কলা! +৩% কলা, +১০০ ⭐';cpMsgT=1.8;showScore()}}
+// safe streak: nirapode chalale bonus
+if(run&&!paused&&Math.abs(v)>2){const kmh=Math.abs(v)*3.6;
+if(danger<.15&&kmh<=safeKmh+3){safeT+=dt;
+if(safeT>=20){safeT=0;streakLv++;score+=50*streakLv;cargo=Math.min(100,cargo+1);
+beep([660,880],.2,'square',.06);$('warn').textContent='🔥 নিরাপদ চালনা ×'+bn(streakLv)+'! বোনাস ⭐';cpMsgT=1.8;showScore()}}
+else if(danger>.5||kmh>safeKmh+12){safeT=0;if(streakLv>0){streakLv=0;showScore()}}}
+nearCd=Math.max(0,nearCd-dt);
+// near-miss bonus: traffic-er pas diye na lege par hole
+if(run&&nearCd<=0&&Math.abs(v)>5)for(const o of TRAFFIC){
+const d=Math.hypot(o.g.position.x-x,o.g.position.z-z);
+if(d<4.6&&d>2.2&&!nearSeen.has(o)){nearSeen.add(o);nearCd=2.5;score+=50;
+beep([990,1320],.16,'square',.055);$('warn').textContent='😲 কাছ দিয়ে পার! +৫০ ⭐';cpMsgT=1.5;showScore();break}
+if(d>26)nearSeen.delete(o)}
+// checkpoint / finish confetti
+if(cpSeen>prevCp){prevCp=cpSeen;burst();try{navigator.vibrate&&navigator.vibrate([40,40,40])}catch(e){}}
+if(done&&!prevDone&&prog>=N){burst();setTimeout(burst,450)}
+prevDone=done;
+if(confT>0){confT-=dt;for(let i=0;i<CN;i++){cVel[i*3+1]-=13*dt;
+cPos[i*3]+=cVel[i*3]*dt;cPos[i*3+1]+=cVel[i*3+1]*dt;cPos[i*3+2]+=cVel[i*3+2]*dt}
+confetti.geometry.attributes.position.needsUpdate=true;
+confetti.material.opacity=Math.min(1,confT)}
+// projapoti / jonaki garir charpashe
+const fp=flies.geometry.attributes.position.array,ff=fire.geometry.attributes.position.array;
+for(let i=0;i<60;i++){const a=now*.35+i*2.4,r=9+(i%7)*3.2;
+fp.set([x+Math.cos(a)*r,car.position.y+1.6+Math.sin(now*2.2+i*1.9)*1.1,z+Math.sin(a)*r],i*3)}
+flies.geometry.attributes.position.needsUpdate=true;
+flies.material.opacity=.9*(1-envN)*(1-envG*.7);
+for(let i=0;i<70;i++){const a=-now*.22+i*1.7,r=7+(i%9)*2.6;
+ff.set([x+Math.cos(a)*r,car.position.y+1.2+Math.sin(now*1.6+i*2.7)*1.3,z+Math.sin(a)*r],i*3)}
+fire.geometry.attributes.position.needsUpdate=true;
+fire.material.opacity=envN*(.55+.45*Math.sin(now*3.2));
+// rainbow brishti theme gele
+const rb=(weather===0&&envWet>.04)?Math.min(.5,envWet*.8)*(1-envN):0;
+rainbow.visible=rb>.02;
+if(rainbow.visible){rainbow.position.set(x+Math.sin(h)*150,car.position.y-6,z+Math.cos(h)*150);
+rainbow.rotation.y=h;rainbow.children.forEach(m=>m.material.opacity=rb)}
+// brake / reverse light
+const fx=Math.sin(h),fz=Math.cos(h),cx2=Math.cos(h),cz2=-Math.sin(h);
+for(const sp of tailGlow){sp.position.set(x-fx*2.62+cx2*sp.userData.o*1.15,car.position.y+.95,z-fz*2.62+cz2*sp.userData.o*1.15);
+sp.material.color.set(rev&&thr>.2?'#ffffff':'#ff2211');
+sp.material.opacity=brk>.25?.95:(rev&&thr>.2?.8:.18)}
+// exhaust gas dile
+exT-=dt;
+if(run&&thr>.45&&exT<=0){exT=.09;const sp=exhaust[exI++%exhaust.length];
+sp.userData.life=1;sp.position.set(x-fx*2.7,car.position.y+.35,z-fz*2.7);sp.scale.set(.5,.5,1)}
+for(const sp of exhaust){if(sp.userData.life<=0)continue;sp.userData.life-=dt*1.5;
+sp.position.y+=dt*1.1;sp.position.x-=fx*dt*2;sp.position.z-=fz*dt*2;
+const sc=.5+(1-sp.userData.life)*1.6;sp.scale.set(sc,sc,1);
+sp.material.opacity=Math.max(0,sp.userData.life)*.32}
+})(performance.now());
+}
 
 let last=performance.now();
 ren.setAnimationLoop(t=>{const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;autoQuality(dt);step(dt);if(!paused)envStep(dt);ren.render(scene,cam)});
